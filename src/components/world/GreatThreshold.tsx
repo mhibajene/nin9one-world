@@ -15,22 +15,22 @@ const courses: Course[] = [
   [1.95, 8.5, 4.7, stone.edge],
   [2.08, 8.8, 4.86, "#493323"],
   [2.22, 9.1, 4.56, stone.mid],
-  [3.45, 16.6, 4.5, stone.edge],
-  [3.55, 16.8, 5.3, "#382a23"],
-  [3.9, 17.4, 5.8, stone.upper],
-  [4.16, 18.1, 6.8, "#523a28"],
-  [4.65, 18.7, 6.5, stone.mid],
-  [4.96, 19.1, 7.7, "#392a22"],
-  [5.3, 19.6, 8.1, stone.edge],
-  [5.8, 20.4, 9.4, "#49342a"],
-  [6.4, 21.3, 8.9, stone.upper],
-  [7.4, 22.5, 4, stone.mid],
-  [8.4, 23, -1, stone.base],
+  [3.28, 21.8, 4.56, "#201b1b"],
+  [3.4, 21.8, 5.32, "#493429"],
+  [3.78, 21.8, 5.32, stone.upper],
+  [3.86, 21.8, 4.22, stone.mid],
+  [4.15, 21.8, 4.22, stone.upper],
+  [4.25, 21.8, 5.8, "#3d3029"],
+  [5.35, 21.8, 5.8, stone.edge],
+  [5.48, 21.8, 4.3, stone.upper],
+  [6.8, 21.8, 4.3, stone.mid],
+  [7.6, 21.8, 2, stone.mid],
+  [8.4, 21.8, -1, stone.base],
 ];
 
-// Sweep a stepped section around two pointed curves in one draw call.
-// The feet spread toward the water, the crown leans back into the tower.
-function portalGeometry(section: Course[]) {
+// Sample both halves from the sill to the centre. A shared spring line
+// keeps the round reveal concentric. The flat backing continues above it.
+function portalGeometry(section: Course[], facade = false) {
   const positions: number[] = [];
   const colours: number[] = [];
   const profile: number[] = [];
@@ -41,11 +41,15 @@ function portalGeometry(section: Course[]) {
       const colour = new Color(finish);
       for (let i = 0; i <= steps; i++) {
         const t = i / steps;
-        const flare = Math.max(0, width - 3) * (1 - t) ** 4;
-        const x = width * (1 - t ** 4) + flare * 0.44;
-        const z = depth + flare * 0.32 - Math.max(0, depth - 5) * t * 0.65;
+        const flat = facade && row >= 4;
+        const angle = Math.max(0, t * 2 - 1) * Math.PI / 2;
+        const leg = Math.min(1, t * 2);
+        const x = flat ? width * (1 - Math.max(0, 2 * t - 1)) : width * Math.cos(angle);
+        const y = flat
+          ? height * leg
+          : (height - width) * leg + width * Math.sin(angle);
         const n = positions.length / 3;
-        positions.push(side * x, t * height, z);
+        positions.push(side * x, y, depth);
         profile.push(row, t);
         colours.push(colour.r, colour.g, colour.b);
         if (row && i) {
@@ -112,7 +116,7 @@ const fragment = `
 `;
 
 export function GreatThreshold() {
-  const geometry = useMemo(() => portalGeometry(courses), []);
+  const geometry = useMemo(() => portalGeometry(courses, true), []);
   return (
     <mesh geometry={geometry}>
       <shaderMaterial vertexColors side={DoubleSide} vertexShader={vertex} fragmentShader={fragment} />
