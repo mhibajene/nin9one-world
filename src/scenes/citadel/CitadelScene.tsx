@@ -2,7 +2,7 @@
 
 import { Stars } from "@react-three/drei";
 import { CitadelTraversal } from "./CitadelTraversal";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { CitadelHall } from "@/components/world/CitadelHall";
 import { CitadelThreshold } from "@/components/world/CitadelThreshold";
@@ -41,6 +41,8 @@ function usePrefersReducedMotion() {
 export function CitadelScene() {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [movementCueVisible, setMovementCueVisible] = useState(true);
+  const centreRef = useRef<(() => void) | null>(null);
+  const [offAxis, setOffAxis] = useState(false);
   const [inside, setInside] = useState(false);
   const [near, setNear] = useState(false);
   const hideCue = useCallback(() => setMovementCueVisible(false), []);
@@ -116,12 +118,30 @@ export function CitadelScene() {
           canDrift={!activeLandmark && !attendedLandmarkId}
           reduced={prefersReducedMotion}
           onMove={hideCue}
+          centreRef={centreRef}
+          onOffAxis={setOffAxis}
           onInside={setInside}
           onNear={setNear}
         />
       </SceneCanvas>
 
-      {movementCueVisible && !activeLandmark && (
+      {offAxis && !activeLandmark && (
+        <button
+          type="button"
+          className="centre-view"
+          aria-label="Recentre view"
+          aria-keyshortcuts="Home"
+          onClick={() => centreRef.current?.()}
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="8" cy="8" r="5" />
+            <path d="M8 0v5m0 6v5M0 8h5m6 0h5" />
+          </svg>
+          Recentre
+        </button>
+      )}
+
+      {movementCueVisible && !offAxis && !activeLandmark && (
         <p className="movement-cue" aria-hidden="true">
           <span className="movement-cue__desktop">
             Drag to look · Scroll or ↑ ↓ to move
@@ -151,7 +171,7 @@ export function CitadelScene() {
       )}
 
       <CitadelSoundscape inside={inside} />
-      <p className="sr-only" aria-live="polite">{inside ? "Inside the Citadel. Page Up and Page Down tilt the view. Home centres it. Down arrow to retreat." : "Citadel exterior. Use arrow keys to move and look."}</p>
+      <p className="sr-only" aria-live="polite">{inside ? "Inside the Citadel. Page Up and Page Down tilt the view. Home centres it. Down arrow to retreat." : "Citadel exterior. Use arrow keys to move and look. Page Up and Page Down tilt the view. Home centres it."}</p>
 
       <p className="sr-only" aria-live="polite">
         {activeLandmark

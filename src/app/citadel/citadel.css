@@ -63,6 +63,14 @@
   right: clamp(1rem, 3vw, 3rem);
 }
 
+.centre-view {
+  position: absolute;
+  z-index: 2;
+  top: clamp(1rem, 3vw, 2.5rem);
+  left: clamp(1rem, 3vw, 3rem);
+}
+
+.centre-view,
 .soundscape__control {
   display: flex;
   align-items: center;
@@ -81,6 +89,13 @@
   transition: color 240ms ease, border-color 240ms ease;
 }
 
+.centre-view {
+  color: #f3d6a1;
+  text-shadow: 0 1px 4px #08070a;
+}
+
+.centre-view:hover,
+.centre-view:focus-visible,
 .soundscape__control:hover,
 .soundscape__control:focus-visible,
 .soundscape__control[aria-pressed="true"] {
@@ -88,6 +103,7 @@
   color: rgba(255, 238, 204, 0.86);
 }
 
+.centre-view:focus-visible,
 .soundscape__control:focus-visible {
   outline: 1px solid rgba(226, 177, 88, 0.5);
   outline-offset: 0.35rem;
@@ -258,6 +274,7 @@
 }
 
 @media (max-width: 720px), (max-height: 660px) {
+  .centre-view,
   .movement-cue {
     top: 0.75rem;
     left: 0.75rem;
@@ -318,6 +335,7 @@
   .discovery-cue,
   .lore-reveal,
   .movement-cue,
+  .centre-view,
   .soundscape__control,
   .soundscape__signal span {
     animation: none;

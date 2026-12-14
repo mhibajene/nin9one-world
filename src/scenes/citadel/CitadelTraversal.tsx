@@ -1,5 +1,5 @@
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import { MathUtils as math } from "three";
 import { hallStop as nearLimit } from "@/data/citadelHall";
 import { twoFingerGesture, type Point } from "./twoFingerGesture";
@@ -7,7 +7,7 @@ import { twoFingerGesture, type Point } from "./twoFingerGesture";
 const farLimit = 112;
 
 export function CitadelTraversal({
-  enabled, canDrift, reduced, onMove, onNear, onInside,
+  enabled, canDrift, reduced, onMove, onNear, onInside, centreRef, onOffAxis,
 }: {
   enabled: boolean;
   canDrift: boolean;
@@ -15,11 +15,13 @@ export function CitadelTraversal({
   onMove: () => void;
   onInside: (inside: boolean) => void;
   onNear: (near: boolean) => void;
+  centreRef: RefObject<(() => void) | null>;
+  onOffAxis: (offAxis: boolean) => void;
 }) {
   const canvas = useThree(s => s.gl.domElement);
   const path = useRef({
     z: farLimit, target: farLimit, intro: 0, drifting: true,
-    yaw: 0, pitch: 0, near: false, inside: false,
+    yaw: 0, pitch: 0, near: false, inside: false, offAxis: false,
   });
   const moving = useRef(new Set<string>());
 
@@ -81,13 +83,18 @@ export function CitadelTraversal({
     const suppressMultiClick = (e: MouseEvent) => {
       if (multi) e.stopPropagation();
     };
+    function centre() {
+      p.pitch = 0;
+      p.yaw = 0;
+      pair = undefined;
+    }
+    centreRef.current = centre;
     function key(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey || !["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","PageUp","PageDown","Home"].includes(e.key)) return;
       e.preventDefault();
       start();
       if (e.key === "Home") {
-        p.pitch = 0;
-        p.yaw = 0;
+        centre();
         return;
       }
       if (e.key === "PageUp" || e.key === "PageDown") {
@@ -117,6 +124,7 @@ export function CitadelTraversal({
     window.addEventListener("blur", clear);
     return () => {
       clear();
+      centreRef.current = null;
       canvas.style.touchAction = "";
       canvas.removeEventListener("wheel", wheel);
       canvas.removeEventListener("pointerdown", down);
@@ -129,7 +137,7 @@ export function CitadelTraversal({
       window.removeEventListener("keyup", release);
       window.removeEventListener("blur", clear);
     };
-  }, [canvas, enabled, onMove]);
+  }, [canvas, enabled, onMove, centreRef]);
 
   useFrame(({ camera, size }, delta) => {
     const p = path.current;
@@ -171,6 +179,12 @@ export function CitadelTraversal({
       0,
       "YXZ",
     );
+    // Keep the control out of the default composition and ignore tiny swipes.
+    const offAxis = Math.abs(p.pitch) > 0.04 || Math.abs(p.yaw * turn) > 0.04;
+    if (p.offAxis !== offAxis) {
+      p.offAxis = offAxis;
+      onOffAxis(offAxis);
+    }
     if (p.inside !== (z < 3)) {
       p.inside = z < 3;
       onInside(p.inside);
