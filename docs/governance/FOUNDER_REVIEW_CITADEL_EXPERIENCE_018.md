@@ -23,7 +23,7 @@ Codex checks on 14 December 2026
 - Local production build `SLggAVRjmpMiIdxqUvNQo` at `f3d1b81`, typecheck, all three gesture tests and whitespace checks passed.
 - Temporary mesh checks found finite, repeatable geometry and valid paving indices. The seven treads rise from −0.10 to 0.08 scene units in 0.03 increments. The nearest rock vertex is about 2.80 units from centre, outside the 2.30 half-width of the path.
 - In the desktop browser at 390 × 844 the earlier horizontal edge was absent at full retreat. At 920 × 560 I checked the shallow ascent and the join at the threshold, crossed to the Hall viewing stop and reversed. The solar window and landing were visible together. The exterior discovery controls returned. No console errors appeared.
-- The mist uses the existing reduced-motion preference. OS-level testing, frame timing for 018 and visitor observation remain open. Physical phone rehearsal is deferred until the Founder confirms the Vercel upgrade.
+- The mist uses the existing reduced-motion preference. OS-level testing and visitor observation remain open. Physical phone rehearsal is deferred until the Founder confirms the Vercel upgrade.
 
 **Canon integrity** — No lore, new locations, assets or dependencies added.
 
@@ -37,13 +37,19 @@ Codex checks on 14 December 2026
 
 ## Next autonomous direction
 
-Repeat the desktop timing comparison on this revision before adding atmosphere. Check whether the landing is legible at normal viewing height on the eventual phone rehearsal.
+Check whether the landing is legible at normal viewing height on the eventual phone rehearsal.
 
 ## Independent review
 
 The Founder relayed Hegel’s verdict on [#70 at `30c51b5`](https://github.com/mhibajene/nin9one-world/pull/70/commits/30c51b5151653711491153d76294be2ef84e6eca) — **NO OBJECTION — continue autonomous execution.** Hegel confirmed that combining the four drafts into #68, obtaining acceptance and closing the earlier drafts resolved the stack challenge.
 
 Hegel asked for a more demanding timing comparison before acceptance, consistent authorization records, a visual check of the gold line and a portrait phone rehearsal with reduced motion after the Vercel upgrade. The earlier 10 ms callback cadence in #69 may be capped. It cannot establish spare capacity for 018.
+
+## Follow-up evidence
+
+The [27-sample desktop stress test](../validation/CITADEL_FRAME_TIMING_018.md) compared main, 018 and 018 without the new mist. Crossing p95 rose from 12.3 to 13.0 ms. Removing mist did not consistently improve timing. No mobile performance claim follows.
+
+On the regular production preview at 1280 × 720 and 390 × 844, the centre highlight stayed broken and the doorway remained clear. The narrow inlays read as paving seams to me at normal height. Looking down at the landing makes the paired dashed lines resemble lane markings. They stay fixed to the steps and fade near the opening. I recommend keeping them for review and checking that impression with visitors. No visual changes were made.
 
 ## Founder decision
 
