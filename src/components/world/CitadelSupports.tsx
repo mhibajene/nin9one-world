@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { InstancedMesh, Matrix4, Mesh, type Group } from "three";
+import { Color, InstancedMesh, Matrix4, Mesh, type Group } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 // One fluted support at several scales. Coordinates relative to the path.
@@ -14,10 +14,20 @@ const courses = [
 ] as const;
 
 const placements = courses.flatMap(([x, z, width, height]) =>
-  [-1, 1].map(side => new Matrix4()
-    .makeScale(width, height, width)
-    .setPosition(side * x, 0, z)),
+  [-1, 1].map(side => ({
+    atEntrance: z > 0,
+    matrix: new Matrix4()
+      .makeScale(width, height, width)
+      .setPosition(side * x, 0, z),
+  })),
 );
+
+// Linear multipliers keep the flutes legible against the recess without
+// changing the shared gold material or adding another draw call.
+const entranceFinish = new Map([
+  ["Obsidian", new Color(2.1, 2.05, 2.3)],
+  ["Fracture", new Color(3.8, 3.5, 3.2)],
+]);
 
 function repeatSupport(model: Group) {
   const batches: InstancedMesh[] = [];
@@ -25,8 +35,10 @@ function repeatSupport(model: Group) {
   model.traverse(part => {
     if (!(part instanceof Mesh)) return;
     const batch = new InstancedMesh(part.geometry, part.material, placements.length);
-    placements.forEach((matrix, index) => {
+    const finish = entranceFinish.get(part.material.name);
+    placements.forEach(({ matrix, atEntrance }, index) => {
       batch.setMatrixAt(index, matrix.clone().multiply(part.matrixWorld));
+      if (atEntrance && finish) batch.setColorAt(index, finish);
     });
     batches.push(batch);
   });

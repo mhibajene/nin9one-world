@@ -1,6 +1,6 @@
 # Citadel Window 009 — Monumentality
 
-Class B draft, 14 December 2026. Three moves used. Hegel reviewed `ddace99`. Class B acceptance pending.
+Class B review, 14 December 2026. Three moves used. Hegel reviewed `ddace99`. Founder accepted on 14 December 2026.
 
 ## What changed
 
@@ -36,11 +36,11 @@ Base 29bef84 (Window 008, PR #57). Branch codex/citadel-009-monumentality. Final
 
 ## Next direction
 
-Retain the architectural proportions and the sequence of the Hall reveal. **The Landscape Gate remains open.** Participant observation should check whether visitors find the entrance from a distance and perceive depth in the surrounding terrain. Record the build used for each observation and keep revisions separate. No next window is open.
+Retain the architectural proportions and the sequence of the Hall reveal. **The Landscape Gate remains open.** Participant observation should check whether visitors find the entrance from a distance and perceive depth in the surrounding terrain. Record the build used for each observation and keep revisions separate.
 
 ## Founder decision
 
-The Founder [confirmed prior approval for the one-off Blender support experiment](FOUNDER_DISPOSITION_CITADEL_009.md), resolving Hegel’s question. Keep [PR #58](https://github.com/mhibajene/nin9one-world/pull/58) unmerged pending the Founder’s Class B decision on the proportions.
+The Founder [confirmed prior approval for the one-off Blender support experiment](FOUNDER_DISPOSITION_CITADEL_009.md), resolving Hegel’s question. The Founder accepted Window 009, authorized [PR #58](https://github.com/mhibajene/nin9one-world/pull/58) to merge and opened Window 010. The merged revision is `5345f5a`.
 
 ## Independent review
 
