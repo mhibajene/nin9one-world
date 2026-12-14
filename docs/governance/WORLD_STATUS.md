@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 016 — The Monolithic Façade
+Citadel Experience Window 017 — Architectural Asymmetry
 
 ## Repository Version
 
@@ -90,7 +90,11 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 016 stopped at three moves. The [016 Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_016.md) awaits Hegel review and Founder acceptance. The Landscape Gate stays open.
+WORLD-PIERS-017 — Move 1 of 3
+
+The [017 opening decision](FOUNDER_DISPOSITION_CITADEL_017.md) covers uneven pier groups, angular supports and selective illumination around the fixed centreline.
+
+Window 016 stopped at three moves. The [016 Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_016.md) awaits Hegel review and Founder acceptance. The Landscape Gate stays open.
 
 The [016 opening decision](FOUNDER_DISPOSITION_CITADEL_016.md) covers entrance geometry, solar composition and stone finish from the Window 015 draft at `ddc0791`.
 
