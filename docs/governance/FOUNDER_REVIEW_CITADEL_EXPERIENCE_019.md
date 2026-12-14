@@ -49,7 +49,19 @@ Stop at three moves. Physical portrait rehearsal with reduced motion remains def
 
 ## Independent review
 
-Hegel’s verdict for 019 is pending.
+The Founder relayed Hegel’s **NO OBJECTION — continue autonomous execution** for [#71](https://github.com/mhibajene/nin9one-world/pull/71) at [`431b3af`](https://github.com/mhibajene/nin9one-world/commit/431b3afa99eff06918f87a4abf57361da93b0603). Hegel found the pools stayed within the existing Hall and recommended checking phone performance before further Hall or atmosphere work.
+
+Median desktop render cost rose about 5% at the crossing and 15% at the stop. The crossing outliers warrant investigation. The warmed samples cannot establish whether a hitch happens only on first entry or whether the pools cause it.
+
+## Physical phone checks
+
+Pending Founder confirmation of the Vercel upgrade. Use a physical phone in portrait with OS reduced motion enabled. Record the device, OS, browser, preview URL and revision. Run the same 019 build throughout.
+
+1. From a fresh load, cross into the Hall, walk to the stop, retreat and re-enter without reloading. Record any visible hitch separately at first entry, repeat entry and the stop. Capture frame intervals if available.
+2. Follow one pier base as you move forward and back. Check whether its reflected shape slides away from the base independently of the ripples. Confirm water motion stops at rest.
+3. Recentre at the stop. Record what draws the eye first and whether the cool wash competes with the solar window. The Founder decides whether the cool colour belongs in the obsidian and gold palette.
+
+Physical performance, OS reduced motion and uninvolved visitor evidence remain unverified. The Landscape Gate stays open.
 
 ## Founder decision
 

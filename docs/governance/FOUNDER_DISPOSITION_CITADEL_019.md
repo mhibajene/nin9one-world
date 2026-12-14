@@ -1,6 +1,6 @@
 # Window 019 — The Reflecting Hall
 
-On 14 December 2026 Codex proposed three moves in one integrated draft. The Founder replied “you got it chief - happy to proceed”. The following is Codex’s summary of the approved implementation scope.
+On 14 December 2026 Codex proposed three moves in one integrated draft. The Founder replied “you got it chief - happy to proceed”. The Founder authorized proceeding. Codex chose the implementation details summarized below. The reply does not establish separate approval of each detail or acceptance of the result.
 
 1. WORLD-POOLS-019 — dark, shallow pools on both sides of the dry aisle with gentle ripples, intermittent gold highlights and fixed water under reduced motion.
 2. WORLD-AISLE-019 — polished obsidian, fractured gold, a broken solar reflection and subtle edge detailing.
