@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 017 — Architectural Asymmetry
+Citadel integrated façade review — development paused
 
 ## Repository Version
 
@@ -90,21 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 017 stopped at three moves. The [017 Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_017.md) awaits Hegel review and Founder acceptance. The Landscape Gate stays open.
-
-The [017 opening decision](FOUNDER_DISPOSITION_CITADEL_017.md) covers uneven pier groups, angular supports and selective illumination around the fixed centreline.
-
-Window 016 stopped at three moves. The [016 Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_016.md) awaits Hegel review and Founder acceptance. The Landscape Gate stays open.
-
-The [016 opening decision](FOUNDER_DISPOSITION_CITADEL_016.md) covers entrance geometry, solar composition and stone finish from the Window 015 draft at `ddc0791`.
-
-Window 015 stopped at three moves. The [015 Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_015.md) awaits Hegel review and Founder acceptance.
-
-The [015 opening decision](FOUNDER_DISPOSITION_CITADEL_015.md) covers the façade, solar relief and material response on `codex/citadel-015-celestial-facade`. Preserve the entrance scale and passage.
-
-Window 014 stopped at three moves. The [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_014.md) awaits independent Hegel review and Founder acceptance.
-
-The [Window 014 disposition](FOUNDER_DISPOSITION_CITADEL_014.md) covers the entrance scale, relief and dark crossing. PR #64 merged into main at `0d41225`. The Landscape Gate stays open.
+None. The Founder is happy with the 017 result. Review [Windows 014–017 together](CITADEL_FACADE_REVIEW_014_017.md) in [#68](https://github.com/mhibajene/nin9one-world/pull/68) against main. Hegel issued CHALLENGE at `3864b4d`. Physical phone rehearsal and frame timing remain outstanding. No merge or release. The Landscape Gate stays open.
 
 ## Completed
 

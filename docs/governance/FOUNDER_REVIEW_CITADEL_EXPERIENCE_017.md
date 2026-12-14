@@ -40,4 +40,4 @@ Review the combined approach before another façade change. On a phone, check wh
 
 ## Founder decision
 
-Does the façade now share the tower’s character while keeping the centre easy to follow? Independent Hegel review and Founder acceptance pending. No merge or release.
+Does the façade now share the tower’s character while keeping the centre easy to follow? Hegel issued CHALLENGE at `3864b4d`. The Founder expressed satisfaction with the result. See the [combined decision and outstanding checks](CITADEL_FACADE_REVIEW_014_017.md). No merge or release.

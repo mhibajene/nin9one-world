@@ -1,5 +1,7 @@
 # Window 016 — The Monolithic Façade
 
+Codex summary of the agreed direction. Codex selected the implementation details. See the [integrated review](CITADEL_FACADE_REVIEW_014_017.md).
+
 On 14 December 2026 the Founder approved three moves to reduce the Gothic character of the entrance while retaining its scale, veined obsidian piers and solar centrepiece.
 
 1. Round the entrance and replace the local pinnacles with stepped obsidian planes and deep recesses.
