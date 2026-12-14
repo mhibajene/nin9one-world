@@ -86,7 +86,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-MOTION-001 — Move 3 of 3 on `codex/citadel-013-look-and-return`.
+None. Window 013 stopped at 3 of 3 moves on `codex/citadel-013-look-and-return`. The [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_013.md) awaits Hegel review and Founder acceptance. The Landscape Gate remains open.
 
 ## Completed
 
