@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-FACADE-STONE-001 — Move 3 of 3
+None. Window 015 stopped at three moves. The [015 Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_015.md) awaits Hegel review and Founder acceptance.
 
 The [015 opening decision](FOUNDER_DISPOSITION_CITADEL_015.md) covers the façade, solar relief and material response on `codex/citadel-015-celestial-facade`. Preserve the entrance scale and passage.
 
