@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 013 — Look and Return
+Citadel integrated experience — rehearsal and observation
 
 ## Repository Version
 
@@ -88,7 +88,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 013 stopped at 3 of 3 moves on `codex/citadel-013-look-and-return`. The [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_013.md) records Hegel’s NO OBJECTION on [#64](https://github.com/mhibajene/nin9one-world/pull/64) at `af046d3`. Founder acceptance and physical phone testing remain pending. The Landscape Gate remains open.
+None. Window 013 stopped at 3 of 3 moves on `codex/citadel-013-look-and-return`. The [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_013.md) records Hegel’s NO OBJECTION on [#64](https://github.com/mhibajene/nin9one-world/pull/64) at `af046d3`. On 14 December 2026 the Founder [accepted the scope and authorized merging #64](FOUNDER_DISPOSITION_CITADEL_013.md#founder-acceptance). The Founder will test on a physical phone separately. The Landscape Gate remains open.
 
 ## Completed
 

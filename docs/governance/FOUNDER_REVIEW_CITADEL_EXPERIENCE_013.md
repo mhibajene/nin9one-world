@@ -50,4 +50,4 @@ Hegel found that gesture locking addressed the tilt and pinch ambiguity raised i
 
 ## Founder decision
 
-Does Recentre make it comfortable to explore above the skyline while keeping the approach clear enough to accept Window 013? Founder scope confirmation and acceptance remain pending. No merge or release.
+On 14 December 2026 the Founder [accepted all three moves](FOUNDER_DISPOSITION_CITADEL_013.md#founder-acceptance) and authorized merging #64. The Founder will test on a physical phone separately. The Landscape Gate remains open.
