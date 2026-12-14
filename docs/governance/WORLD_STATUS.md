@@ -68,9 +68,11 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 012 stopped at 3/3 on `codex/citadel-012-expanse`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_012.md) awaits Hegel’s independent review and the Founder’s Class B decision. No further implementation or merge authorized.
+[WORLD-SKY-002](FOUNDER_DISPOSITION_CITADEL_SKY_002.md) — one bounded upper atmosphere adjustment on `codex/citadel-sky-002-ethereal`.
 
-On 14 December 2026 the Founder [authorized one bounded upper sky correction](FOUNDER_DISPOSITION_CITADEL_SKY_001.md) on the integrated draft at `10a865b`. [WORLD-SKY-001](FOUNDER_REVIEW_CITADEL_SKY_001.md) stopped after that correction at runtime `439fb50`. Hegel returned no objection on `771f20c` for PR #61 only. The full-tilt sky choice and Class B acceptance remain with the Founder. The correction granted no merge authority.
+Window 012 stopped at 3/3 on `codex/citadel-012-expanse`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_012.md) awaits Hegel’s independent review and the Founder’s Class B decision. No further implementation or merge authorized.
+
+On 14 December 2026 the Founder [authorized one bounded upper sky correction](FOUNDER_DISPOSITION_CITADEL_SKY_001.md) on the integrated draft at `10a865b`. [WORLD-SKY-001](FOUNDER_REVIEW_CITADEL_SKY_001.md) stopped after that correction at runtime `439fb50`. Hegel returned no objection on `771f20c` for PR #61 only. The Founder chose faint detail at full tilt in WORLD-SKY-002. Class B acceptance remains pending. The correction granted no merge authority.
 
 Window 011 stopped at 3/3 on `codex/citadel-011-monumental-hall`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_011.md) awaits Hegel’s independent challenge and the Founder’s Class B decision. No additional 011 moves or merge authorized.
 

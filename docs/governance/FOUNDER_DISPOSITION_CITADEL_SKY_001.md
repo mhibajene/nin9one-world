@@ -4,4 +4,4 @@ On 14 December 2026 the Founder responded to the [desktop rehearsal](../validati
 
 This authorized one correction to the visible line above the exterior on the integrated draft at `10a865b`. The change preserves camera travel, tilt limits, the central composition and the Hall. It adds no further window, canon, dependency or merge authority.
 
-The [sky review](FOUNDER_REVIEW_CITADEL_SKY_001.md) records the result. The Founder still decides whether to retain the near-black sky at maximum tilt or request a separate adjustment. The Landscape Gate remains open.
+The [sky review](FOUNDER_REVIEW_CITADEL_SKY_001.md) records the result. The Founder subsequently chose [a separate atmospheric adjustment](FOUNDER_DISPOSITION_CITADEL_SKY_002.md). The Landscape Gate remains open.
