@@ -1,6 +1,6 @@
 # Founder Disposition — Citadel Exterior Readiness & Spatial Experience Direction
 
-> See the [December amendment](FOUNDER_DISPOSITION_CITADEL_008.md) for current sequencing, skill activation and bounded Hall authority.
+> See the [008 amendment](FOUNDER_DISPOSITION_CITADEL_008.md) for the initial Hall window and the [integrated experience disposition](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md) for the subsequent 4–6 week sequencing exception. The exterior evidence requirements remain in force.
 
 **Status:** Founder-approved strategic disposition
 

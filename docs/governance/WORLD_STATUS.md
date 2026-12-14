@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 010 — Light on the Approach
+Citadel Experience Window 011 — Monumental Interior Scale
 
 ## Repository Version
 
@@ -24,13 +24,23 @@ Exterior → threshold → Citadel Hall
 
 Bounded agent authority remains governed by [`AGENT_AUTONOMY.md`](AGENT_AUTONOMY.md) and the current Founder disposition.
 
-On 14 December 2026 the Founder accepted [Window 009](FOUNDER_REVIEW_CITADEL_EXPERIENCE_009.md), authorized the merge of [PR #58](https://github.com/mhibajene/nin9one-world/pull/58) at `5345f5a` and opened [Window 010](FOUNDER_DISPOSITION_CITADEL_010.md) for up to three moves. Hegel’s 009 verdict applies to `ddace99`.
+On 14 December 2026 the Founder [approved Window 011](FOUNDER_DISPOSITION_CITADEL_011.md) following the [Window 010 review draft](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md). The Hall draft started from `9488462`. The [010 disposition](FOUNDER_DISPOSITION_CITADEL_010.md) records the earlier opening decision. Hegel’s no-objection verdict on `9488462` covers [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) only. Its sky-edge decision and Class B acceptance remain outstanding.
 
-1. WORLD-OBSIDIAN-001 — distinguish the nearest pair of supports.
-2. WORLD-WATER-001 — soften the reflection edges around a continuous central trace.
-3. WORLD-BASIN-001 — separate the rock banks through light and shade.
+### Approved 4–6 week integrated experience plan
 
-Use the [spatial skill](../skills/nin9one-spatial-experience/SKILL.md). Preserve the Hall, reversible threshold, discovery, gold accents and canon. No external assets, dependencies, general asset pipeline, auto-merge or release. The Landscape Gate remains open. Keep each revision’s evidence separate.
+The [Founder’s 14 December decision](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md) amends exterior-first sequencing for separately approved work on the existing Hall during this build period. Additional rooms are outside scope. The Landscape Gate remains open.
+
+Rehearse one continuous route from fresh entry through exterior discovery, the reversible threshold and the Hall viewing stop, then back outside. Target a freeze on 11 January 2027. By 25 January, freeze one identified candidate for uninvolved visitors or return outstanding gaps to the Founder. The schedule grants no new moves, merge or release.
+
+### Window 011 scope
+
+Use the [spatial skill](../skills/nin9one-spatial-experience/SKILL.md). The third Founder mockup guides relative scale, with a long aisle, successive pointed arches and a high solar light above a small, quiet destination. The other two inform vertical light and floor reflections. These are presentation references only.
+
+1. WORLD-HALL-003 — extend the single Hall, raise the solar window and preserve reversible traversal.
+2. WORLD-VAULT-001 — repeated pointed bays and depth at the far end.
+3. WORLD-HALL-LIGHT-001 — overhead light, atmosphere and broken reflections.
+
+Defer the glass trophy and its meaning. No additional room, recording, new dependency, imported asset, canon change, auto-merge or release. The Landscape Gate remains open.
 
 Window 007 closeout package: [`FOUNDER_REVIEW_CITADEL_EXPERIENCE_007.md`](FOUNDER_REVIEW_CITADEL_EXPERIENCE_007.md). The Founder reports and accepts Hegel's challenge to the proposed gate. The independent review text was not supplied; no broader Window 007 verdict is inferred.
 
@@ -48,7 +58,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 010 stopped at 3/3 on `codex/citadel-010-light-on-the-approach`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md) records Hegel’s no-objection verdict on `9488462`. Hold PR #59 for the Founder’s sky-edge and Class B decisions. Window 011 is a separate draft on PR #60.
+None. Window 011 stopped at 3/3 on `codex/citadel-011-monumental-hall`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_011.md) awaits Hegel’s independent challenge and the Founder’s Class B decision. No further moves or merge authorized.
 
 ## Completed
 
@@ -837,7 +847,7 @@ Move 1 defined on 2026-09-05 under the Founder disposition; observation and the 
 
 ## Upcoming
 
-Post-sprint evidence remains outstanding.
+The [desktop rehearsal at 12dc07b](../validation/CITADEL_REHEARSAL_12dc07b.md) covered all five route checks and reproduced the sky edge. Physical phone, reduced-motion and uninvolved visitor evidence remain outstanding. Follow the [integrated experience plan](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md) before freezing a candidate.
 
 1. WORLD-READINESS-002: conduct the authorized first-contact observation when uninvolved participants and verified access are available. Preserve the experience throughout the batch.
 2. WORLD-READINESS-003: synthesize the collected evidence and counterexamples for Founder review, recommending only PASS, PASS WITH ONE BOUNDED CORRECTION, or NOT YET. Distinguish missing evidence from observed failure.
