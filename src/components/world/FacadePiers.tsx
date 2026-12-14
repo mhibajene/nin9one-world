@@ -16,20 +16,30 @@ const levels = [
   [.985, .79, "#302a28"], [1, .71, "#53412e"],
 ] as const;
 
-const piers = [
-  // Centre, depth, half width, foot, top
-  [3.95, 6.24, .58, 0, 26.4], [5.36, 6.78, .93, 0, 23],
-  [6.82, 5.44, .66, 0, 19.2], [8.9, 4.2, 1.56, 0, 16.2],
-  [7.45, 7.6, .69, 0, 11.8], [9.66, 6.9, 1.11, 0, 8.5],
-  [10.9, 3.5, .68, 0, 6.4], [2.3, 3.38, 1.15, 19, 28.6],
-  [.56, 3.28, .6, 19, 31],
+type Pier = [offset: number, depth: number, radius: number, foot: number, top: number];
+
+// Follow the tower's handedness. The nearer left shoulder carries more
+// weight, while the right rises in narrower, staggered sections.
+const left: Pier[] = [
+  [4.04, 6.34, .65, 0, 22.8], [6.14, 7.08, 1.58, 0, 18.6],
+  [8.85, 5.65, 1.24, 0, 15], [9.67, 8.04, 1.42, 0, 7.6],
+  [10.97, 4.18, .72, 0, 5.4], [2.36, 3.27, 1.26, 19, 26.1],
+  [.65, 3.15, .69, 19, 29.5],
+];
+
+const right: Pier[] = [
+  [3.89, 6.12, .52, 0, 27.2], [4.91, 5.38, .46, 0, 23.4],
+  [5.85, 6.68, .56, 0, 24.8], [7.11, 4.53, .85, 0, 19.8],
+  [8.43, 5.2, .54, 0, 17.3], [9.75, 4.1, .92, 0, 11.9],
+  [10.95, 5.27, .48, 0, 8.2], [2.55, 3.25, .9, 19, 28.6],
+  [.85, 3.2, .86, 19, 31],
 ];
 
 function buildPiers() {
   const positions: number[] = [];
   const colours: number[] = [];
   const indices: number[] = [];
-  for (const side of [-1, 1]) {
+  for (const [side, piers] of [[-1, left], [1, right]] as const) {
     for (const [x, z, radius, foot, tip] of piers) {
       const start = positions.length / 3;
       levels.forEach(([t, scale, finish], row) => {
