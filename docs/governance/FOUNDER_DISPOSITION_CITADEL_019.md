@@ -1,0 +1,9 @@
+# Window 019 — The Reflecting Hall
+
+On 14 December 2026 Codex proposed three moves in one integrated draft. The Founder replied “you got it chief - happy to proceed”. The following is Codex’s summary of the approved implementation scope.
+
+1. WORLD-POOLS-019 — dark, shallow pools on both sides of the dry aisle with gentle ripples, intermittent gold highlights and fixed water under reduced motion.
+2. WORLD-AISLE-019 — polished obsidian, fractured gold, a broken solar reflection and subtle edge detailing.
+3. WORLD-LIGHT-019 — overhead shafts, cool peripheral light and a faint response from the water on the lower architecture. Preserve the warm destination.
+
+Use the second image for peripheral contrast and the first for shafts. These guide presentation only. No new lore or physical connection between waters is established. Preserve the exterior, crossing, Hall dimensions, controls and stop. No trophy, recording, rooms, imported assets or dependencies. Compare frame timing before acceptance. The Landscape Gate remains open and physical phone rehearsal stays deferred pending Founder confirmation of the Vercel upgrade. No merge or release.
