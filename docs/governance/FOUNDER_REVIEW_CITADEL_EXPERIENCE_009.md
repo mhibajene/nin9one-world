@@ -1,6 +1,6 @@
 # Citadel Window 009 — Monumentality
 
-Class B draft, 14 December 2026. Three moves used. Independent World Steward review and Founder disposition pending.
+Class B draft, 14 December 2026. Three moves used. Hegel reviewed `ddace99`. Founder disposition pending.
 
 ## What changed
 
@@ -40,8 +40,14 @@ Retain the architectural proportions and the sequence of the Hall reveal. **The 
 
 ## Founder decision
 
-After Hegel’s independent review, decide whether to retain these proportions. Keep [PR #58](https://github.com/mhibajene/nin9one-world/pull/58) unmerged pending that review and the Founder’s Class B decision.
+Keep [PR #58](https://github.com/mhibajene/nin9one-world/pull/58) unmerged pending confirmation of the Blender experiment’s scope and the Founder’s Class B decision on the proportions.
 
 ## Independent review
 
-Pending. Hegel reports directly to the Founder following PR activity. Record the actual response with reviewer identity and reviewed revision when supplied. No inferred verdict from CI, PR activity or silence. The Founder-authorized independent Codex review applied to Window 008 only.
+Hegel, independent World Steward, reviewed PR #58 at `ddace99`. The Founder relayed this verdict for that revision.
+
+> NO OBJECTION — continue autonomous execution.
+
+Hegel confirmed three moves and no canon changes. The review distinguished Codex’s own checks from independent evidence and kept the Landscape Gate open. Hegel considered the tight portrait framing resolved. The risk of a generic temple appearance remains partly unresolved, particularly in the fluted columns and branching vault.
+
+Before merge, Hegel asked the Founder to confirm and document the one-off Blender support experiment. The [008 disposition](FOUNDER_DISPOSITION_CITADEL_008.md) excluded a Blender pipeline. [WORLD_STATUS.md](WORLD_STATUS.md) listed the experiment at `09293c8`, before implementation at `4ca2992`. The verdict grants no merge authority or additional moves.
