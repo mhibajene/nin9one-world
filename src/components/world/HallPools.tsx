@@ -29,7 +29,7 @@ void main() {
   float ripple = (swell-.5)*.59 + detail*((wave-.5)*.71+(crest-.5)*.39);
   float reach = clamp((9.875-x)/max(.1,abs(ray.x)),0.,4.);
   float z = p.y + ray.y*reach + ripple*3.;
-  float bay = abs(mod(z-${hallBays[0].toFixed(1)}+5.,10.)-5.);
+  float bay = abs(mod(z - (${hallBays[0].toFixed(1)})+5.,10.)-5.);
   float pier = smoothstep(1.2,2.5,bay);
   float lamp = exp(-bay*2.8)*exp(-abs(x-3.1)*.42);
   float edge = exp(-abs(x-${(aisleWidth/2).toFixed(1)})*5.);
