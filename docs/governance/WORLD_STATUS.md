@@ -58,7 +58,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-SKY-001 — On 14 December 2026 the Founder authorized one bounded correction to the upper sky boundary on the integrated draft at `10a865b`. Preserve camera travel, tilt, exterior composition and Hall. No merge or further window authorized.
+None. On 14 December 2026 the Founder authorized one bounded upper sky correction on the integrated draft at `10a865b`. [WORLD-SKY-001](FOUNDER_REVIEW_CITADEL_SKY_001.md) stopped after that correction at runtime `439fb50`. Independent review and Class B acceptance remain pending. No merge or further window authorized.
 
 Window 011 stopped at 3/3 on `codex/citadel-011-monumental-hall`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_011.md) awaits Hegel’s independent challenge and the Founder’s Class B decision. No additional 011 moves or merge authorized.
 
