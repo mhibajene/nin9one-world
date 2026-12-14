@@ -71,11 +71,11 @@ function portalGeometry(section: Course[], facade = false) {
 // fine cutting at distance so it resolves only as the visitor advances.
 const vertex = `
   varying vec3 stone, point;
-  varying vec2 course;
+  varying float course;
   void main() {
     stone = color;
     point = position;
-    course = uv;
+    course = uv.x;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
   }
 `;
@@ -83,31 +83,37 @@ const vertex = `
 const fragment = `
   ${facadeStone}
   varying vec3 stone, point;
-  varying vec2 course;
+  varying float course;
   float line(float d, float width) {
-    float aa = max(fwidth(d), .0001);
-    return 1. - smoothstep(width - aa, width + aa, abs(d));
+    float aa = max(fwidth(d)*.5, .0001);
+    return (1. - smoothstep(width - aa, width + aa, abs(d))) * min(1., width/aa);
   }
   void main() {
-    float x = course.x;
+    float x = course;
     float y = point.y;
     float r = length(point.xy - vec2(0.,11.716));
     float grain = fract(sin(dot(floor(point.xy*105.), vec2(17.3,91.7))) * 4721.91);
     float light = .44 + 1.7*exp(-y*.32) + 1.2*exp(-abs(r-2.)*.9);
     vec3 base = obsidian(point, stone * light);
-    float ridge = line(x-1.86,.076) + .48*line(x-5.12,.042) + .19*line(x-10.98,.035);
-    float fillet = line(x-2.25,.03) + line(x-6.8,.035) + line(x-9.2,.04);
-    float braid = line(abs(x-8.)-.39*abs(sin(33.*course.y*3.14159)),.045);
-    float detail = 1. - smoothstep(.02,.15,fwidth(x));
-    float warm = ridge*(.38+.4*grain) + detail*(.18*fillet+.064*braid);
-    warm += .045*exp(-abs(r-1.75)*2.) + .022*exp(-abs(x-2.)*1.8);
-    // Interlaced arcs echo the existing circular mark without changing its strokes.
-    vec2 disc = point.xy - vec2(0.,11.716);
-    float angle = atan(disc.y, disc.x);
-    float petal = abs(r-1.31) - .46*cos(12.*angle);
-    float lace = line(petal,.018) + line(petal+.92*cos(12.*angle),.018);
-    warm += .26*line(r-1.76,.024) + .09*line(r-2.04,.016);
-    warm += .13*lace*(1.-smoothstep(.03,.16,fwidth(r)));
+    // Cut fine channels in the same plane as the solar relief. Stop the
+    // engraving at the rim so the doorway stays open and dark.
+    float u = abs(point.x);
+    float nearDetail = 1.-smoothstep(22.,61.,distance(cameraPosition,point));
+    float rim = length(vec2(u,max(0.,y-6.88)));
+    float arch = line(x-1.85,.07) + .28*line(x-2.6,.04);
+    float warm = arch*(.43+.34*grain) + .032*exp(-2.*abs(rim-2.06));
+    float panel = smoothstep(2.2,2.26,rim)*(1.-smoothstep(3.15,3.25,u));
+    float rails = line(u-2.93,.014)+.42*line(u-3.02,.009);
+    float above = smoothstep(13.8,16.,y);
+    float spine = line(u-.095,.014)+.33*line(u-.29,.009);
+    float facet = abs(y-11.716) + u;
+    float incisions = line(facet-3.0,.016)+line(facet-3.14,.009);
+    float bevel = line(r-2.06,.012) + .5*line(r-2.14,.009);
+    warm += panel*(.22*rails + above*.19*spine + nearDetail*(.11*bevel+.085*incisions));
+    // Recessed pinholes trace the semicircle without continuing down the jambs.
+    float angle = atan(u,y-6.88);
+    float pins = line(rim-2.14,.032) * line(sin(32.*angle),.37) * step(6.89,y);
+    warm += nearDetail*pins*.65;
     vec3 gold = vec3(1.,.47,.105);
     gl_FragColor = vec4(mix(base + gold*warm, vec3(.002), smoothstep(45.,155.,distance(cameraPosition,point))*.77),1.);
     #include <tonemapping_fragment>
