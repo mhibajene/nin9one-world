@@ -65,4 +65,4 @@ Physical performance, OS reduced motion and uninvolved visitor evidence remain u
 
 ## Founder decision
 
-Pending. Does the water make the Hall feel larger while keeping attention on the warm destination? No merge or release authorized.
+The Founder [accepted Window 019 as presented](FOUNDER_DISPOSITION_CITADEL_019.md#founder-acceptance) on 14 December 2026 at `8e14d06`. Physical phone checks remain outstanding. No merge or release authorized.
