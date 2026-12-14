@@ -16,11 +16,21 @@ const levels = [
   [.985, .79, "#302a28"], [1, .71, "#53412e"],
 ] as const;
 
-type Pier = [offset: number, depth: number, radius: number, foot: number, top: number];
+type Pier = [offset: number, depth: number, radius: number, foot: number, top: number,
+  joint?: [offset: number, depth: number]];
+
+// Use the same folded cross-section for the braces. Concentrate the
+// bend near the foot and let the shoulder disappear into its host pier.
+const braceLevels = [
+  [0, 1.28, "#29201d"], [.06, 1.2, "#443530"], [.065, 1.08, "#171419"],
+  [.18, .92, "#302626"], [.36, .72, "#3d3129"], [.57, .62, "#231e20"],
+  [.83, .52, "#372b23"], [.84, .54, "#775338"], [1, .4, "#201919"],
+] as const;
 
 // Follow the tower's handedness. The nearer left shoulder carries more
 // weight, while the right rises in narrower, staggered sections.
 const left: Pier[] = [
+  [8.44, 11.55, 1.03, 0, 16.8, [4.08, 6.18]],
   [4.04, 6.34, .65, 0, 22.8], [6.14, 7.08, 1.58, 0, 18.6],
   [8.85, 5.65, 1.24, 0, 15], [9.67, 8.04, 1.42, 0, 7.6],
   [10.97, 4.18, .72, 0, 5.4], [2.36, 3.27, 1.26, 19, 26.1],
@@ -28,6 +38,8 @@ const left: Pier[] = [
 ];
 
 const right: Pier[] = [
+  [9.81, 9.57, .56, 0, 20.3, [5.84, 6.57]],
+  [6.75, 10.35, .46, 0, 11.4, [3.92, 6.1]],
   [3.89, 6.12, .52, 0, 27.2], [4.91, 5.38, .46, 0, 23.4],
   [5.85, 6.68, .56, 0, 24.8], [7.11, 4.53, .85, 0, 19.8],
   [8.43, 5.2, .54, 0, 17.3], [9.75, 4.1, .92, 0, 11.9],
@@ -40,14 +52,17 @@ function buildPiers() {
   const colours: number[] = [];
   const indices: number[] = [];
   for (const [side, piers] of [[-1, left], [1, right]] as const) {
-    for (const [x, z, radius, foot, tip] of piers) {
+    for (const [x, z, radius, foot, tip, joint] of piers) {
       const start = positions.length / 3;
-      levels.forEach(([t, scale, finish], row) => {
+      const profile = joint ? braceLevels : levels;
+      profile.forEach(([t, scale, finish], row) => {
+        const bend = 1 - (1 - t) ** 2;
+        const centre = joint ? x + (joint[0] - x) * bend : x;
+        const depth = joint ? z + (joint[1] - z) * t : z - .36 * t;
         folds.forEach(([u, v], column) => {
           const n = positions.length / 3;
           const y = foot + t * (tip - foot);
-          const depth = z - .36 * t;
-          positions.push(side * (x + u * scale * radius), y, depth + v * scale * radius);
+          positions.push(side * (centre + u * scale * radius), y, depth + v * scale * radius);
           const colour = new Color(finish).multiplyScalar(v < .7 ? .15 : column === 2 ? 1.35 : .78);
           colours.push(colour.r, colour.g, colour.b);
           if (row && column) {
@@ -57,7 +72,7 @@ function buildPiers() {
         });
       });
       // Cap each end with a strip from the folded face to the back.
-      for (const row of [0, levels.length - 1]) {
+      for (const row of [0, profile.length - 1]) {
         const front = start + row * folds.length;
         const back = positions.length / 3;
         for (let i = 1; i <= folds.length - 2; i++) {
