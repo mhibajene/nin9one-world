@@ -50,7 +50,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-HALL-002 — Move 3 of 3. Landscape and architectural relief implemented. One Blender support exported and inspected offline.
+None. Window 009 stopped at 3/3 on codex/citadel-009-monumentality. [Draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_009.md) awaits Hegel’s actual response via the Founder, integrated browser review and Class B disposition. No further implementation authorized.
 
 ## Completed
 
@@ -830,6 +830,12 @@ Move 1 defined on 2026-09-05 under the Founder disposition; observation and the 
 - WORLD-TRAVERSAL-001 — 62523c6
 - WORLD-THRESHOLD-001 — 4ab5d8a
 - WORLD-HALL-001 — 352ed04
+
+### Window 009 — branch implementation pending review
+
+- WORLD-SCALE-001 — 7c1b02f
+- WORLD-ARCHITECTURE-001 — 4ca2992
+- WORLD-HALL-002 — 938bba0
 
 ## Upcoming
 
