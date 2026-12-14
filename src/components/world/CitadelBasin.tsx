@@ -4,6 +4,7 @@ import { Color, MathUtils } from "three";
 import { materialLanguage } from "@/data/materials/nin9oneMaterialLanguage";
 
 import { BasinRockMaterial, basinNoise } from "./BasinRockMaterial";
+import { UpperAtmosphere } from "./UpperAtmosphere";
 import { BasinCliffs } from "./BasinCliffs";
 
 // Offset each crest in depth so the banks separate on approach.
@@ -74,6 +75,7 @@ export function CitadelBasin() {
   }), [far]);
   return (
     <>
+      <UpperAtmosphere />
       <BasinCliffs />
       <mesh position={[0, 48, -235]}>
         <planeGeometry args={[940, 610]} />
