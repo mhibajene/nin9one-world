@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-CAUSEWAY-018 — Move 1 of 3
+WORLD-AIR-018 — Move 2 of 3
 
 The [018 opening decision](FOUNDER_DISPOSITION_CITADEL_018.md) follows the [desktop rehearsal and frame measurements in #69](https://github.com/mhibajene/nin9one-world/pull/69). Phone rehearsal remains deferred until the Founder confirms the Vercel upgrade. The Landscape Gate stays open.
 

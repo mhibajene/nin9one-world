@@ -3,6 +3,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { AdditiveBlending, CanvasTexture, FogExp2, type Points } from "three";
+import { basinNoise } from "@/components/world/BasinRockMaterial";
 import { materialLanguage } from "@/data/materials/nin9oneMaterialLanguage";
 
 type HazePlane = {
@@ -120,32 +121,58 @@ function HazeCurtains() {
   );
 }
 
-function LowMistBanks() {
+// Offset the two shores in depth so the nearer veil slips past first.
+// The inner edge of every bank stays clear of the centre of Black Water.
+const banks = [
+  [-21, 15, 32, 4.1, .32],
+  [24, 12, 39, 3.2, .36],
+  [-52, -12, 65, 8, .21],
+  [59, -34, 81, 9, .23],
+  [-76, -89, 112, 16, .16],
+  [81, -108, 120, 19, .18],
+] as const;
+
+const mistVertex = `
+  varying vec2 v;
+  varying vec3 point;
+  void main() {
+    v = uv;
+    point = (modelMatrix * vec4(position,1.)).xyz;
+    gl_Position = projectionMatrix * viewMatrix * vec4(point,1.);
+  }
+`;
+const mistFragment = `
+  ${basinNoise}
+  uniform float drift, density;
+  varying vec2 v;
+  varying vec3 point;
+  void main() {
+    vec2 q = point.xy*vec2(.18,.71) + point.z*.33;
+    float roll = haze(q+vec2(drift*.09,0.));
+    float curl = haze(q*2.3 + vec2(-drift*.13,roll));
+    float edge = smoothstep(0.,.24,min(v.x,1.-v.x));
+    float height = v.y + .17*(.5-curl) + .25*(.5-roll);
+    float air = (1.-smoothstep(.08,.77,height))*smoothstep(0.,.09,v.y);
+    float fade = smoothstep(2.,14.,cameraPosition.z-point.z);
+    gl_FragColor = vec4(vec3(.63,.43,.26), density*fade*edge*air*(.3+.7*roll));
+  }
+`;
+
+function LowMistBanks({ motionEnabled }: MotionProps) {
+  const materials = useMemo(() => {
+    const drift = { value: 0 };
+    return banks.map(bank => ({ drift, density: { value: bank[4] } }));
+  }, []);
+  useFrame((_, delta) => {
+    if (motionEnabled) materials[0].drift.value += Math.min(delta, .08);
+  });
   return (
     <group>
-      {[
-        { position: [-42, 2.2, -10] as const, scale: [38, 5.2, 1] as const, opacity: 0.12 },
-        { position: [38, 2.6, -26] as const, scale: [45, 6.4, 1] as const, opacity: 0.1 },
-        { position: [0, 2.9, -56] as const, scale: [82, 9.4, 1] as const, opacity: 0.16 },
-        { position: [-82, 3.3, -104] as const, scale: [88, 12, 1] as const, opacity: 0.13 },
-        { position: [84, 3.1, -116] as const, scale: [96, 12.8, 1] as const, opacity: 0.14 },
-        { position: [0, 3.9, -162] as const, scale: [168, 18, 1] as const, opacity: 0.18 },
-      ].map((bank) => (
-        <mesh
-          key={bank.position.join("-")}
-          position={bank.position}
-          rotation={[-Math.PI / 2, 0, 0]}
-          scale={bank.scale}
-          renderOrder={-4}
-        >
-          <circleGeometry args={[1, 96]} />
-          <meshBasicMaterial
-            color={materialLanguage.atmosphericMatter.mistWarm}
-            transparent
-            opacity={bank.opacity}
-            depthWrite={false}
-            fog={false}
-          />
+      {banks.map(([x,z,w,h],i) => (
+        <mesh key={z} position={[x,h/2-.24,z]} renderOrder={2}>
+          <planeGeometry args={[w,h]} />
+          <shaderMaterial uniforms={materials[i]} vertexShader={mistVertex}
+            fragmentShader={mistFragment} transparent depthWrite={false} blending={AdditiveBlending} />
         </mesh>
       ))}
     </group>
@@ -166,6 +193,13 @@ function createParticlePositions(count: number) {
     const y = 2.5 + Math.abs(Math.sin(seed * 0.017)) * (distanceBand === 2 ? 52 : 38);
     const z = depthCenter + Math.sin(seed * 0.019) * depthRange;
 
+    // Reuse a few existing particles along the banks, outside the path.
+    if (index % 7 === 0) {
+      positions[index * 3] = (index % 2 ? 1 : -1) * (6 + 22 * Math.abs(Math.sin(seed)));
+      positions[index * 3 + 1] = .48 + 4.2 * Math.abs(Math.sin(seed * .37));
+      positions[index * 3 + 2] = 10 + 12 * Math.cos(seed * .8);
+      continue;
+    }
     positions[index * 3] = x;
     positions[index * 3 + 1] = y;
     positions[index * 3 + 2] = z;
@@ -223,7 +257,7 @@ export function CitadelFog({ motionEnabled }: MotionProps) {
   return (
     <>
       <HazeCurtains />
-      <LowMistBanks />
+      <LowMistBanks motionEnabled={motionEnabled} />
       <AmbientParticles motionEnabled={motionEnabled} />
     </>
   );
