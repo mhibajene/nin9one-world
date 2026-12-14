@@ -30,6 +30,7 @@ const courses: Course[] = [
 function portalGeometry() {
   const positions: number[] = [];
   const colours: number[] = [];
+  const profile: number[] = [];
   const indices: number[] = [];
   const steps = 48;
   for (const side of [-1, 1]) {
@@ -42,6 +43,7 @@ function portalGeometry() {
         const z = depth + flare * 0.32 - Math.max(0, depth - 5) * t * 0.65;
         const n = positions.length / 3;
         positions.push(side * x, t * height, z);
+        profile.push(row, t);
         colours.push(colour.r, colour.g, colour.b);
         if (row && i) {
           const back = n - steps - 1;
@@ -53,15 +55,68 @@ function portalGeometry() {
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
   geometry.setAttribute("color", new Float32BufferAttribute(colours, 3));
+  geometry.setAttribute("uv", new Float32BufferAttribute(profile, 2));
   geometry.setIndex(indices);
   return geometry;
 }
+
+// Profile coordinates keep inlays attached around the crown. Filter the
+// fine cutting at distance so it resolves only as the visitor advances.
+const vertex = `
+  varying vec3 stone, point;
+  varying vec2 course;
+  void main() {
+    stone = color;
+    point = position;
+    course = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+  }
+`;
+
+const fragment = `
+  varying vec3 stone, point;
+  varying vec2 course;
+  float line(float d, float width) {
+    float aa = max(fwidth(d), .0001);
+    return 1. - smoothstep(width - aa, width + aa, abs(d));
+  }
+  void main() {
+    float x = course.x;
+    float y = point.y;
+    float r = length(point.xy - vec2(0.,11.716));
+    float grain = fract(sin(dot(floor(point.xy*105.), vec2(17.3,91.7))) * 4721.91);
+    float vein = sin(y*4. + point.x*8. + sin(point.x*15. + y*2.) + .3*sin(y*23.));
+    float light = .44 + 1.7*exp(-y*.32) + 1.2*exp(-abs(r-2.)*.9);
+    vec3 base = stone * light * (.68+.5*grain+.23*vein);
+    float ridge = line(x-1.86,.076) + .48*line(x-5.12,.042) + .19*line(x-10.98,.035);
+    float fillet = line(x-2.25,.03) + line(x-6.8,.035) + line(x-9.2,.04);
+    float braid = line(abs(x-8.)-.39*abs(sin(33.*course.y*3.14159)),.045);
+    float detail = 1. - smoothstep(.02,.15,fwidth(x));
+    float warm = ridge*(.38+.4*grain) + detail*(.18*fillet+.064*braid);
+    warm += .045*exp(-abs(r-1.75)*2.) + .022*exp(-abs(x-2.)*1.8);
+    // Interlaced arcs echo the existing circular mark without changing its strokes.
+    vec2 disc = point.xy - vec2(0.,11.716);
+    float angle = atan(disc.y, disc.x);
+    float petal = abs(r-1.31) - .46*cos(12.*angle);
+    float lace = line(petal,.018) + line(petal+.92*cos(12.*angle),.018);
+    warm += .26*line(r-1.76,.024) + .09*line(r-2.04,.016);
+    warm += .13*lace*(1.-smoothstep(.03,.16,fwidth(r)));
+    vec3 gold = vec3(1.,.47,.105);
+    gl_FragColor = vec4(mix(base + gold*warm, vec3(.002), smoothstep(45.,155.,distance(cameraPosition,point))*.77),1.);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }
+`;
 
 export function GreatThreshold() {
   const geometry = useMemo(portalGeometry, []);
   return (
     <mesh geometry={geometry}>
-      <meshBasicMaterial vertexColors side={DoubleSide} />
+      <shaderMaterial vertexColors side={DoubleSide} vertexShader={vertex} fragmentShader={fragment} />
+      <mesh position={[0,11.716,4.72]}>
+        <torusGeometry args={[1.85,0.095,8,96]} />
+        <meshStandardMaterial color={palette.celestialGold.trace} metalness={0.55} roughness={0.39} />
+      </mesh>
     </mesh>
   );
 }

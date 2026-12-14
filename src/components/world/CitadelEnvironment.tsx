@@ -298,7 +298,7 @@ const solariBanners: SolariBanner[] = [
 ];
 
 const solarMarks: SolarMark[] = [
-  { position: [0, 7.4, 10.2], rotation: [0, 0, 0], scale: 2.9, opacity: 0.82, tier: "primary" },
+  { position: [0, 7.4, 22.96], rotation: [0, 0, 0], scale: 1.68, opacity: 0.5, tier: "primary" },
   { position: [0, 14.2, 4.92], rotation: [0, 0, 0], scale: 1.15, opacity: 0.36, tier: "architectural" },
   { position: [-5.1, 7.7, 5.92], rotation: [0, -0.08, 0], scale: 0.42, opacity: 0.2, tier: "decorative" },
   { position: [5.1, 7.7, 5.92], rotation: [0, 0.08, 0], scale: 0.42, opacity: 0.2, tier: "decorative" },
