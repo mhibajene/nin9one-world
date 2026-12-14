@@ -29,10 +29,12 @@ On 14 December 2026 the Founder accepted the five stacked Class B changes and au
 | PR | Accepted scope | Hegel review on record |
 | --- | --- | --- |
 | [#59](https://github.com/mhibajene/nin9one-world/pull/59) | [Light on the Approach](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md) | No objection at `9488462` |
-| [#60](https://github.com/mhibajene/nin9one-world/pull/60) | [Monumental Interior Scale](FOUNDER_REVIEW_CITADEL_EXPERIENCE_011.md) | No verdict supplied at acceptance |
+| [#60](https://github.com/mhibajene/nin9one-world/pull/60) | [Monumental Interior Scale](FOUNDER_REVIEW_CITADEL_EXPERIENCE_011.md) | No objection · reviewed head unspecified |
 | [#61](https://github.com/mhibajene/nin9one-world/pull/61) | [Upper sky boundary](FOUNDER_REVIEW_CITADEL_SKY_001.md) | No objection at `771f20c` |
 | [#62](https://github.com/mhibajene/nin9one-world/pull/62) | [The Expanse](FOUNDER_REVIEW_CITADEL_EXPERIENCE_012.md) | No objection at `27cdb6f` |
-| [#63](https://github.com/mhibajene/nin9one-world/pull/63) | [Upper atmosphere](FOUNDER_REVIEW_CITADEL_SKY_002.md) | No verdict supplied at acceptance |
+| [#63](https://github.com/mhibajene/nin9one-world/pull/63) | [Upper atmosphere](FOUNDER_REVIEW_CITADEL_SKY_002.md) | No objection · reviewed head unspecified |
+
+On 14 December 2026 the Founder relayed Hegel’s confirmation of NO OBJECTION for #60 and #63. Hegel reported final checks on #60 and #62 still in progress.
 
 The Founder selected faint atmospheric detail at maximum tilt after the sky boundary correction. The [010](FOUNDER_DISPOSITION_CITADEL_010.md), [011](FOUNDER_DISPOSITION_CITADEL_011.md), [first sky](FOUNDER_DISPOSITION_CITADEL_SKY_001.md), [012](FOUNDER_DISPOSITION_CITADEL_012.md) and [second sky](FOUNDER_DISPOSITION_CITADEL_SKY_002.md) dispositions preserve the original scope of each change.
 
@@ -86,7 +88,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 013 stopped at 3 of 3 moves on `codex/citadel-013-look-and-return`. The [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_013.md) awaits Hegel review and Founder acceptance. The Landscape Gate remains open.
+None. Window 013 stopped at 3 of 3 moves on `codex/citadel-013-look-and-return`. The [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_013.md) records Hegel’s NO OBJECTION on [#64](https://github.com/mhibajene/nin9one-world/pull/64) at `af046d3`. Founder acceptance and physical phone testing remain pending. The Landscape Gate remains open.
 
 ## Completed
 
