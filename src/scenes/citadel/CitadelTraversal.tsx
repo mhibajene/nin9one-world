@@ -2,7 +2,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import { MathUtils as math } from "three";
 
-const nearLimit = -28;
+const nearLimit = -24;
 const farLimit = 112;
 
 export function CitadelTraversal({
@@ -57,19 +57,30 @@ export function CitadelTraversal({
       touches.set(e.pointerId, [e.clientX, e.clientY]);
       start();
       if (oldSpan) {
+        // Parallel two-finger drag tilts the view while a pinch changes distance.
+        if (p.inside) p.pitch = math.clamp(p.pitch + (e.clientY - previous[1]) * 0.002, -0.32, 1.12);
         advance((span()-oldSpan)*0.14);
         return;
       }
       p.yaw = math.clamp(p.yaw + (e.clientX-previous[0])*0.003, -1, 1);
       const dy = e.clientY-previous[1];
       if (e.pointerType === "touch") advance(-dy*0.10);
-      else p.pitch = math.clamp(p.pitch + dy*0.002, -0.32, 0.62);
+      else p.pitch = math.clamp(p.pitch + dy*0.002, -0.32, 1.12);
     }
     const up = (e: PointerEvent) => touches.delete(e.pointerId);
     function key(e: KeyboardEvent) {
-      if (e.metaKey || e.ctrlKey || e.altKey || !["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || !["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","PageUp","PageDown","Home"].includes(e.key)) return;
       e.preventDefault();
       start();
+      if (e.key === "Home") {
+        p.pitch = 0;
+        p.yaw = 0;
+        return;
+      }
+      if (e.key === "PageUp" || e.key === "PageDown") {
+        p.pitch = math.clamp(p.pitch + (e.key === "PageUp" ? 0.12 : -0.12), -0.32, 1.12);
+        return;
+      }
       keys.add(e.key);
       if (!e.repeat) {
         if (e.key === "ArrowUp") advance(5);
@@ -123,13 +134,24 @@ export function CitadelTraversal({
     // Preserve the distant portrait composition, converging on one physical path.
     const distant = math.smoothstep(p.z, 14, 92);
     const portrait = size.height > size.width;
-    const z = p.z + (portrait ? distant * math.lerp(58,46,math.smoothstep(p.z,92,112)) : 0);
+    const interior = math.smoothstep(-p.z, 6, 24);
+    const portraitOffset = distant * math.lerp(58, 46, math.smoothstep(p.z, 92, 112)) + 4 * interior;
+    const z = p.z + (portrait ? portraitOffset : 0);
     const y = math.lerp(1.85, portrait ? 1.1 : 0.85, distant);
-    const x = 1.8 * Math.sin(p.intro*0.15) * distant;
-    camera.position.set(x,y,z);
-    const elevation = math.lerp(0.07 + 0.15 * math.smoothstep(-z, 5, 27),Math.atan2(28-y,z+18),math.smoothstep(z,14,77));
-    const turn = math.lerp(0.62,0.16,distant);
-    camera.rotation.set(elevation+p.pitch, Math.atan2(x,Math.max(1,z+18))+p.yaw*turn,0,"YXZ");
+    const x = 1.8 * Math.sin(p.intro * 0.15) * distant;
+    camera.position.set(x, y, z);
+    const elevation = math.lerp(
+      0.07 + 0.19 * interior,
+      Math.atan2(28 - y, z + 18),
+      math.smoothstep(z, 14, 77),
+    );
+    const turn = math.lerp(0.62, 0.16, distant);
+    camera.rotation.set(
+      Math.min(elevation + p.pitch, 1.48),
+      Math.atan2(x, Math.max(1, z + 18)) + p.yaw * turn,
+      0,
+      "YXZ",
+    );
     if (p.inside !== (z < 3)) {
       p.inside = z < 3;
       onInside(p.inside);
