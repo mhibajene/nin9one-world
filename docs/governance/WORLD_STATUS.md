@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel integrated experience — development paused
+Citadel Experience Window 018 — The Procession
 
 ## Repository Version
 
@@ -89,6 +89,12 @@ Operating roles:
 Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWARD.md`](GROKBOT_WORLD_STEWARD.md) before they are presented together to the Founder. Grokbot may return `NO OBJECTION — continue autonomous execution`, but cannot approve canon, approve a merge, or expand or reset the three-move budget.
 
 ## Active Ticket
+
+WORLD-CAUSEWAY-018 — Move 1 of 3
+
+The [018 opening decision](FOUNDER_DISPOSITION_CITADEL_018.md) follows the [desktop rehearsal and frame measurements in #69](https://github.com/mhibajene/nin9one-world/pull/69). Phone rehearsal remains deferred until the Founder confirms the Vercel upgrade. The Landscape Gate stays open.
+
+### Previous closeout at #68
 
 None. On 14 December 2026 the Founder accepted the [integrated façade](CITADEL_FACADE_REVIEW_014_017.md) and authorized merging [#68](https://github.com/mhibajene/nin9one-world/pull/68) and closing #65–#67 as superseded. Hegel’s CHALLENGE at `3864b4d` remains on record. The Founder will test on a physical phone separately. Frame timing remains outstanding before further stone work. The Landscape Gate stays open. No release or new window is authorized.
 
