@@ -68,7 +68,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-EXPANSE-001 — Move 1 of 3 on `codex/citadel-012-expanse`.
+WORLD-EXPANSE-002 — Move 2 of 3 on `codex/citadel-012-expanse`.
 
 On 14 December 2026 the Founder authorized one bounded upper sky correction on the integrated draft at `10a865b`. [WORLD-SKY-001](FOUNDER_REVIEW_CITADEL_SKY_001.md) stopped after that correction at runtime `439fb50`. Independent review and Class B acceptance remain pending. The correction granted no merge authority.
 

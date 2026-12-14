@@ -1,15 +1,16 @@
 import { useMemo } from "react";
 import { useThree } from "@react-three/fiber";
-import { BasinCliffs } from "./BasinCliffs";
-import { Color } from "three";
+import { Color, MathUtils } from "three";
 import { materialLanguage } from "@/data/materials/nin9oneMaterialLanguage";
+
+import { BasinCliffs } from "./BasinCliffs";
 
 // Offset each crest in depth so the banks separate on approach.
 const banks = [
-  { z: -134, width: 280, gap: 24, height: 55, shade: "#49352e" },
-  { z: -75, width: 205, gap: 29, height: 39, shade: "#291d1e" },
-  { z: -23, width: 117, gap: 26, height: 21, shade: "#161118" },
-  { z: 32, width: 76, gap: 19, height: 9, shade: "#0c0b10" },
+  { z: -134, saddles: [150, 173], width: 280, gap: 24, height: 55, shade: "#49352e" },
+  { z: -75, saddles: [119, 133], width: 205, gap: 29, height: 39, shade: "#291d1e" },
+  { z: -23, saddles: [89, 94], width: 117, gap: 26, height: 21, shade: "#161118" },
+  { z: 32, saddles: [54, 56], width: 76, gap: 19, height: 9, shade: "#0c0b10" },
 ];
 
 function buildBanks() {
@@ -25,7 +26,11 @@ function buildBanks() {
         const x = bank.gap + (bank.width - bank.gap) * t;
         const fold = Math.sin(i * 0.48 + phase);
         const cut = Math.sin(i * 37.25 + phase);
-        const crest = bank.height * Math.min(1, t * 4.8) *
+        // Stagger the low points in world space. The banks overlap again
+        // as the visitor advances, closing the sightline without a camera cue.
+        const offset = Math.abs(x - bank.saddles[side < 0 ? 0 : 1]);
+        const relief = MathUtils.lerp(.16, 1, MathUtils.smoothstep(offset, 2, bank.width * .15));
+        const crest = bank.height * relief * Math.min(1, t * 4.8) *
           (0.8 + 0.27 * Math.sin(i * 0.13 + phase) + 0.1 * fold + 0.06 * cut);
         const z = bank.z + bank.height * (0.22 * fold + 0.055 * cut);
         // The sun catches inward-facing shoulders. Let the light fall away

@@ -41,7 +41,7 @@ type RockBlockout = {
 type DistantSilhouette = {
   position: Vec3;
   scale: Vec3;
-  shape: "spire" | "tower" | "island" | "ruin" | "monument";
+  shape: "spire" | "tower" | "island" | "ruin";
   opacity: number;
 };
 
@@ -159,15 +159,15 @@ const rockFormations: RockBlockout[] = [
   { position: [42, 2.05, -70], scale: [9.1, 5.1, 8.8], rotation: [0.2, -0.5, 0.14] },
 ];
 
+// Keep the fragments in front of the sky (z = -235) and behind the
+// nearest banks. The two groups appear through different breaks in the rock.
 const distantSilhouettes: DistantSilhouette[] = [
-  { position: [-168, 1.6, -238], scale: [11, 32, 9], shape: "spire", opacity: 0.12 },
-  { position: [-132, 1.1, -286], scale: [31, 10, 23], shape: "island", opacity: 0.1 },
-  { position: [-96, 1.3, -216], scale: [8, 25, 8], shape: "tower", opacity: 0.13 },
-  { position: [-58, 1.1, -258], scale: [18, 18, 13], shape: "ruin", opacity: 0.105 },
-  { position: [74, 1.2, -248], scale: [9, 35, 9], shape: "spire", opacity: 0.115 },
-  { position: [116, 1.1, -302], scale: [12, 27, 11], shape: "monument", opacity: 0.095 },
-  { position: [158, 1, -226], scale: [32, 12, 24], shape: "island", opacity: 0.1 },
-  { position: [206, 1.5, -276], scale: [7, 22, 7], shape: "tower", opacity: 0.085 },
+  { position: [-174, 0, -171], scale: [23, 13, 15], shape: "island", opacity: 0.65 },
+  { position: [-169, 7, -167], scale: [12, 31, 9], shape: "ruin", opacity: 0.84 },
+  { position: [-182, 5, -173], scale: [6, 31, 6], shape: "spire", opacity: 0.76 },
+  { position: [197, 0, -164], scale: [21, 15, 13], shape: "island", opacity: 0.68 },
+  { position: [193, 8, -159], scale: [8, 39, 7], shape: "tower", opacity: 0.87 },
+  { position: [205, 6, -163], scale: [5, 22, 5], shape: "spire", opacity: 0.74 },
 ];
 
 const horizonMasses: HorizonMass[] = [
@@ -179,11 +179,8 @@ const horizonMasses: HorizonMass[] = [
 ];
 
 const realmLightSignals: RealmLightSignal[] = [
-  { position: [-144, 10.5, -232], scale: [1.1, 1.1, 1], opacity: 0.24, color: materialLanguage.celestialGold.signalWarm },
-  { position: [-61, 8.8, -258], scale: [0.8, 0.8, 1], opacity: 0.18, color: materialLanguage.celestialGold.signalMuted },
-  { position: [88, 13.5, -250], scale: [1.05, 1.05, 1], opacity: 0.22, color: materialLanguage.celestialGold.signalWarm },
-  { position: [121, 6.7, -304], scale: [0.7, 0.7, 1], opacity: 0.16, color: materialLanguage.celestialGold.reflectedDeep },
-  { position: [190, 9.2, -278], scale: [0.75, 0.75, 1], opacity: 0.15, color: materialLanguage.celestialGold.signalMuted },
+  { position: [-168, 32, -165], scale: [1.2, 1.7, 1], opacity: 0.43, color: materialLanguage.celestialGold.signalMuted },
+  { position: [193, 33, -156], scale: [1.1, 2.2, 1], opacity: 0.48, color: materialLanguage.celestialGold.signalWarm },
 ];
 
 const waterInterruptions: WaterInterruption[] = [
@@ -891,21 +888,6 @@ function DistantStructure({ position, scale, shape, opacity }: DistantSilhouette
           <mesh position={[0.43, 0.34, 0]} rotation={[-0.02, -0.04, 0.16]}>
             <boxGeometry args={[0.22, 0.68, 0.22]} />
             <meshBasicMaterial color={materialLanguage.weatheredRemnants.near} transparent opacity={opacity * 0.78} depthWrite={false} fog={false} />
-          </mesh>
-        </>
-      ) : shape === "monument" ? (
-        <>
-          <mesh position={[0, 0.35, 0]}>
-            <cylinderGeometry args={[0.34, 0.48, 0.7, 5]} />
-            <meshBasicMaterial color={materialLanguage.weatheredRemnants.mutedWarm} transparent opacity={opacity} depthWrite={false} fog={false} />
-          </mesh>
-          <mesh position={[0, 0.86, 0]}>
-            <boxGeometry args={[0.58, 0.72, 0.38]} />
-            <meshBasicMaterial color={materialLanguage.weatheredRemnants.far} transparent opacity={opacity * 0.82} depthWrite={false} fog={false} />
-          </mesh>
-          <mesh position={[0, 1.33, 0]}>
-            <coneGeometry args={[0.34, 0.66, 5]} />
-            <meshBasicMaterial color={materialLanguage.weatheredRemnants.near} transparent opacity={opacity * 0.68} depthWrite={false} fog={false} />
           </mesh>
         </>
       ) : (
