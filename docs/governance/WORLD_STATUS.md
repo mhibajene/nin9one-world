@@ -24,7 +24,7 @@ Exterior → threshold → Citadel Hall
 
 Bounded agent authority remains governed by [`AGENT_AUTONOMY.md`](AGENT_AUTONOMY.md) and the current Founder disposition.
 
-On 14 December 2026 the Founder accepted [Window 009](FOUNDER_REVIEW_CITADEL_EXPERIENCE_009.md), authorized the merge of [PR #58](https://github.com/mhibajene/nin9one-world/pull/58) at `5345f5a` and opened [Window 010](../vision/CITADEL_MATERIAL_STUDIES.md) for up to three moves. Hegel’s 009 verdict applies to `ddace99`.
+On 14 December 2026 the Founder accepted [Window 009](FOUNDER_REVIEW_CITADEL_EXPERIENCE_009.md), authorized the merge of [PR #58](https://github.com/mhibajene/nin9one-world/pull/58) at `5345f5a` and opened [Window 010](FOUNDER_DISPOSITION_CITADEL_010.md) for up to three moves. Hegel’s 009 verdict applies to `ddace99`.
 
 1. WORLD-OBSIDIAN-001 — distinguish the nearest pair of supports.
 2. WORLD-WATER-001 — soften the reflection edges around a continuous central trace.
@@ -48,7 +48,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 010 stopped at 3/3 on `codex/citadel-010-light-on-the-approach`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md) awaits Hegel’s independent challenge and the Founder’s Class B decision. No further moves or merge authorized.
+None. Window 010 stopped at 3/3 on `codex/citadel-010-light-on-the-approach`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md) records Hegel’s no-objection verdict on `9488462`. Hold PR #59 for the Founder’s sky-edge and Class B decisions. Window 011 is a separate draft on PR #60.
 
 ## Completed
 
@@ -829,7 +829,7 @@ Move 1 defined on 2026-09-05 under the Founder disposition; observation and the 
 - WORLD-THRESHOLD-001 — 4ab5d8a
 - WORLD-HALL-001 — 352ed04
 
-### Window 009 — branch implementation pending review
+### Window 009 — accepted and merged via PR #58 at `5345f5a`
 
 - WORLD-SCALE-001 — 7c1b02f
 - WORLD-ARCHITECTURE-001 — 4ca2992
