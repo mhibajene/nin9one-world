@@ -2,6 +2,7 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, type Group } from "three";
 import { materialLanguage as palette } from "@/data/materials/nin9oneMaterialLanguage";
+import { HallRecess } from "./HallRecess";
 import { HallVault } from "./HallVault";
 import { Stone } from "./CitadelThreshold";
 
@@ -120,7 +121,7 @@ export function CitadelHall() {
           <Stone at={[18,hallHeight/2,hallCentre]} size={[1,hallHeight,hallLength]} />
           <Stone at={[2.28,0.09,hallCentre]} size={[0.025,0.01,hallLength]} color={gold.trace} />
           <Stone at={[2.42,0.09,hallCentre]} size={[0.012,0.01,hallLength]} color={gold.signalWarm} />
-          <pointLight position={[5,8,-76]} intensity={420} distance={52} color={gold.halo} />
+          <pointLight position={[5,8,-82]} intensity={420} distance={52} color={gold.halo} />
         </group>
       ))}
       <mesh position={[0,0.08,hallCentre]} rotation-x={-Math.PI/2}>
@@ -131,6 +132,7 @@ export function CitadelHall() {
         <HallVault bays={bays} />
         {bays.map(z => <HallBay key={z} z={z} />)}
       </group>
+      <HallRecess />
       <SolarWindow />
       <points>
         <bufferGeometry>

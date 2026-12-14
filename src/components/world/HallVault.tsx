@@ -30,7 +30,7 @@ function branches(bays: number[]) {
         rib(fork, [side * 12, 27, z], 0.8),
         rib([side * 9.7, 7, z], [side * 10.5, 34, z], 0.52),
       );
-      for (const offset of [-3, 3]) {
+      for (const offset of [-5, 5]) {
         stone.push(
           rib(elbow, [0, 33, z + offset], 0.61),
           rib(fork, [side * 7, 23, z + offset], 0.48),
@@ -40,7 +40,7 @@ function branches(bays: number[]) {
       seams.push(
         rib([side * 8.02, 1, z + 0.6], [side * 7.22, 10, z + 0.35], 0.032),
         rib([side * 7.22, 10, z + 0.35], [side * 4.48, 20, z + 0.23], 0.04),
-        rib([side * 4.48, 20, z + 0.23], [0, 33, z + 3], 0.035),
+        rib([side * 4.48, 20, z + 0.23], [0, 33, z + 5], 0.035),
       );
     }
   }
@@ -70,7 +70,7 @@ export function HallVault({ bays }: { bays: number[] }) {
         <cylinderGeometry args={[0.5, 1, 1, 5]} />
         <meshBasicMaterial color={palette.celestialGold.signalMuted} />
       </instancedMesh>
-      <pointLight position={[0, 25, -29]} intensity={850} distance={34} color={palette.celestialGold.halo} />
+      <pointLight position={[0, 25, -51]} intensity={1450} distance={57} color={palette.celestialGold.halo} />
     </>
   );
 }
