@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Color } from "three";
-
 import { BasinRockMaterial } from "./BasinRockMaterial";
 
 // World-space outcrops. Overlapping shelves break up the skyline at different
@@ -35,7 +34,9 @@ function buildCliffs() {
       const u = seed + i;
       const terrace = Math.floor(t * 9);
       const fold = Math.sin(u * .32) + .45 * Math.cos(u * .97);
-      const crest = height * (.77 + .09 * Math.sin(u * .11)
+      // Return both exposed ends below the waterline, even in oblique views.
+      const taper = Math.min(1, i / 5, (count - i) / 5);
+      const crest = taper * height * (.77 + .09 * Math.sin(u * .11)
         + .17 * sample(terrace + seed) + .035 * sample(u))
         * Math.min(1, .35 + t * 4, .3 + (1 - t) * 5);
       const start = positions.length / 3;
