@@ -48,7 +48,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-BASIN-001 — Move 3 of 3 on `codex/citadel-010-light-on-the-approach`.
+None. Window 010 stopped at 3/3 on `codex/citadel-010-light-on-the-approach`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md) awaits Hegel’s independent challenge and the Founder’s Class B decision. No further moves or merge authorized.
 
 ## Completed
 
