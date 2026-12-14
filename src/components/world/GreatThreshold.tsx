@@ -28,8 +28,8 @@ const courses: Course[] = [
   [8.4, 21.8, -1, stone.base],
 ];
 
-// Sample both halves from the sill to the centre. A shared spring line
-// keeps the round reveal concentric. The flat backing continues above it.
+// Sample both halves from the sill to the centre. A circular crown
+// joins the straight jambs tangentially. The flat backing continues above it.
 function portalGeometry(section: Course[], facade = false) {
   const positions: number[] = [];
   const colours: number[] = [];
@@ -52,6 +52,9 @@ function portalGeometry(section: Course[], facade = false) {
         positions.push(side * x, y, depth);
         profile.push(row, t);
         colours.push(colour.r, colour.g, colour.b);
+        // Only the central panel spans the top. Sweeping the side
+        // channels across it would overlap coplanar strips at full tilt.
+        if (flat && row > 4 && t > .5) continue;
         if (row && i) {
           const back = n - steps - 1;
           indices.push(back - 1, n - 1, n, back - 1, n, back);

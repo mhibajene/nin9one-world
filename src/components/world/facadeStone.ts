@@ -22,12 +22,18 @@ export const facadeStone = `
     float seam = crack * broken * closeUp * (.009 / (.009+span));
     vec3 n = normalize(cross(dFdx(p),dFdy(p)));
     vec3 eye = normalize(cameraPosition-p);
-    float glint = pow(max(0.,dot(n,normalize(eye+vec3(-.8,.34,.58)))),22.);
+    // Narrow bevels pick up a sharper sky reflection than the broad faces.
+    float polish = smoothstep(.05,.4,abs(n.x))*(1.-smoothstep(.86,1.,abs(n.x)));
+    float halfLight = max(0.,dot(n,normalize(eye+vec3(-.8,.34,.58))));
+    float glint = pow(halfLight,mix(10.,38.,polish));
     float rim = pow(1.-clamp(dot(n,eye),0.,1.),3.);
-    float pool = exp(-p.y*.52 - abs(abs(p.x)-3.1)*.84);
+    float pool = exp(-p.y*.55 - abs(abs(p.x)-2.52)*.74);
     vec3 gold = vec3(1.,.46,.135);
-    vec3 cut = stone*(.52+.46*fault+.28*fleck);
-    cut += vec3(.10,.073,.053)*(glint+.42*rim)*(.45+.55*fleck);
-    return cut + gold*(seam*(.42+fleck) + pool*(.10+.15*fault));
+    float strata = mineralNoise(uv*vec2(.9,3.2));
+    float rough = .22+.5*fault+.26*fleck+.32*strata;
+    vec3 cut = stone*mix(rough,.68,polish);
+    cut += vec3(.19,.137,.085)*(glint+.29*rim)*mix(.17,.92,polish);
+    float bounce = pool*(.16+.19*strata+.08*fleck);
+    return cut + gold*(seam*(.44+fleck)+bounce);
   }
 `;
