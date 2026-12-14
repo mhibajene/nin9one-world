@@ -365,7 +365,7 @@ function LandmarkTarget({
 
   const handleClick = (event: ThreeEvent<MouseEvent>) => {
     event.stopPropagation();
-    onActivate(landmark.id);
+    if (event.delta <= 4) onActivate(landmark.id);
   };
 
   return (

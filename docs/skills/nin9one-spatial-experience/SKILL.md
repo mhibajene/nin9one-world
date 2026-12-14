@@ -1,15 +1,13 @@
 ---
 name: nin9one-spatial-experience
-description: Translate authorized NIN9ONE spatial experience intent into composition and bounded technical choices. Prepared draft; activation is deferred until a Founder exterior PASS, before separate authorization of Threshold + First Authored Encounter.
+description: Translate authorized NIN9ONE spatial experience intent into composition and bounded technical choices. Use for authorized Citadel traversal, threshold and Hall work.
 ---
 
 # NIN9ONE_SPATIAL_EXPERIENCE
 
-## Preparation and Activation
+## Activation
 
-Prepared under the [Founder Exterior Readiness Disposition](../../governance/FOUNDER_DISPOSITION_CITADEL_EXTERIOR_READINESS_001.md), sections 10–13. This repo-native draft lives outside skill discovery directories. It is not installed or active. Its lowercase package name preserves the working title above.
-
-Preparation is permitted now. Before activation, verify that a Founder exterior PASS is recorded in [WORLD_STATUS.md](../../governance/WORLD_STATUS.md) and its linked disposition. The activation point is after exterior PASS and before authorization of Threshold + First Authored Encounter. Skill activation does not authorize that implementation. Until then, use this file only to review or refine the discipline itself; do not use it to start speculative interior work.
+Active by [Founder decision](../../governance/FOUNDER_DISPOSITION_CITADEL_008.md) on 14 December 2026. Resolve links from docs/skills/nin9one-spatial-experience. Check WORLD_STATUS before each move. Activation confers no additional authority.
 
 ## Authority
 
@@ -63,5 +61,3 @@ Before proposing an asset, identify the perceptual purpose, relevant canon/mater
 Keep output proportional: one visitor-facing intention, the supporting observation, a spatial explanation or small diagram if useful, the bounded technical approach, relevant authority limits, and the evidence that will distinguish success from failure.
 
 When implementation is authorized, inspect rendered approach, rest, movement extremes and relevant transitions on intended devices. Use technical checks to verify stability and visitor evidence to assess experience; neither alone declares the landscape complete. State separately whether the work preserves confirmed meaning (canon integrity) and advances the adopted experience without dilution or excess scope (product integrity).
-
-Do not create geometry, acquire assets or change runtime behavior to demonstrate this prepared draft. The current permitted work is the [Landscape Completion Gate Protocol and observation sequence](../../validation/CITADEL_LANDSCAPE_COMPLETION_GATE_PROTOCOL.md).

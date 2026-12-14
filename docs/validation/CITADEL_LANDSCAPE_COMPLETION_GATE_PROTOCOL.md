@@ -6,7 +6,9 @@ Version 1 — defined under Move 1 of the [Founder Exterior Readiness Dispositio
 
 Purpose: collect first-contact evidence for a Founder exterior decision. The six visitor signals are necessary but not independently sufficient; the four readiness conditions must also be considered. This protocol supplies no scoring system, implementation authority, or gate verdict.
 
-Observation baseline: repository `main` revision `5e54427cd4ad57c3fad27f06b6b36996831f87b5`, containing Window 007's final implementation at `69a5480b4ed76332fb9ec1a2fcd475d087e94b34`. Documentation-only descendants may be used if the served experience is verified unchanged and the actual served revision is recorded. An unverified URL is not an identified baseline.
+[December amendment](../governance/FOUNDER_DISPOSITION_CITADEL_008.md) — observe the frozen post-sprint revision and record its URL and commit. Capture exterior legibility before crossing, distinguish spontaneous Hall observations and collect memory after exit. No coaching or interruption at the boundary. Keep builds separate.
+
+Historical Observation baseline: repository `main` revision `5e54427cd4ad57c3fad27f06b6b36996831f87b5`, containing Window 007's final implementation at `69a5480b4ed76332fb9ec1a2fcd475d087e94b34`. Documentation-only descendants may be used if the served experience is verified unchanged and the actual served revision is recorded. An unverified URL is not an identified baseline.
 
 Current evidence state: no participant sessions recorded. The Landscape Completion Gate remains not yet met. The protocol is ready to use; Move 2 requires actual uninvolved participants and verified access to this experience. Move 3 follows evidence collection.
 
@@ -144,4 +146,4 @@ Absent sessions are a collection dependency, not a completed Move 3 verdict. No 
 
 [WORLD_CANON.md](../governance/WORLD_CANON.md) remains sole lore authority. The [experience vision](../vision/CITADEL_EXPERIENCE_VISION.md) and Founder disposition govern intent. Exterior Threshold Legibility concerns plausible entry and anticipation; Threshold Transformation belongs to a separately authorized interior proof. Progressive revelation allows implied inaccessible space while the current first visit must remain coherent. Mystery is not automatically a defect.
 
-This observation work adds no lore, assets, runtime instrumentation, redesigned experience, chamber, publication, or general implementation window. The [spatial skill draft](../skills/nin9one-spatial-experience/SKILL.md) remains prepared with activation deferred until after exterior PASS.
+This observation work adds no lore, assets, runtime instrumentation, redesigned experience, chamber, publication, or general implementation window.

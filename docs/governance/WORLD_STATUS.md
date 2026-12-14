@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Exterior Readiness — First-Contact Evidence
+Citadel Experience Window 008 — Closed after independent review
 
 ## Repository Version
 
@@ -18,7 +18,7 @@ Citadel Exterior Readiness — First-Contact Evidence
 
 ### Milestone
 
-Founder Exterior Disposition after First-Contact Observation
+Exterior → threshold → Citadel Hall
 
 ## Operating Mode
 
@@ -26,13 +26,7 @@ Bounded agent authority remains governed by [`AGENT_AUTONOMY.md`](AGENT_AUTONOMY
 
 Citadel Experience Window 007: Closed at Move 3 of 3.
 
-Current authority: [`FOUNDER_DISPOSITION_CITADEL_EXTERIOR_READINESS_001.md`](FOUNDER_DISPOSITION_CITADEL_EXTERIOR_READINESS_001.md), supplied on 2026-09-05 against repository `main` revision `5e54427`. It accepts the completed exterior as a strong foundation and Hegel's challenge to the proposed gate, and authorizes only protocol → uninvolved observation → Founder exterior disposition, plus deferred spatial-skill preparation.
-
-Evidence sequence: Move 1 defined; Move 2 awaiting participants and verified session access; Move 3 awaiting collected evidence. No participant sessions or exterior verdict are recorded. The Landscape Completion Gate is not yet met.
-
-Autonomous implementation and auto-merge windows: Closed. The three authorized evidence moves do not reopen Window 007 or authorize exterior corrections, interiors, assets, or runtime changes.
-
-Eligible pull requests may use native squash auto-merge under the gates in `AGENT_AUTONOMY.md`. The repository-level capability does not override ticket, canon, Class C, review, or validation boundaries.
+Current authority under the [14 December Founder decision](FOUNDER_DISPOSITION_CITADEL_008.md) covers three moves. Spatial skill active. Auto-merge closed. Landscape Gate unmet, no participant evidence recorded. Observation deferred until after this sprint.
 
 Current accepted exterior foundation: the completed Window 007 implementation at `69a5480`, closed through PR #55 at `5e54427` and accepted by the current Founder disposition. Acceptance as a foundation is not exterior PASS.
 
@@ -52,16 +46,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-READINESS-002 — Uninvolved First-Contact Observation
-
-Authorized Move 2 of the bounded exterior evidence sequence. Awaiting actual uninvolved participants and verified access to the unchanged baseline; no sessions have been conducted or synthesized.
-
-- Use [`CITADEL_LANDSCAPE_COMPLETION_GATE_PROTOCOL.md`](../validation/CITADEL_LANDSCAPE_COMPLETION_GATE_PROTOCOL.md): six visitor signals plus four readiness conditions, including actual intended-device evidence.
-- Record the served revision and preserve raw evidence before interpretation. Do not redesign during observation or substitute builder/automated observations for uninvolved visitors.
-- Exterior Threshold Legibility means plausible entry and anticipation; Threshold Transformation remains outside this gate. Memory means what remains after this visit, not retention, residue or return cadence.
-- WORLD-READINESS-003 will synthesize actual evidence and recommend only PASS, PASS WITH ONE BOUNDED CORRECTION, or NOT YET for Founder disposition. It cannot implement a correction or open an interior window.
-- [`NIN9ONE_SPATIAL_EXPERIENCE`](../skills/nin9one-spatial-experience/SKILL.md) is prepared outside automatic skill discovery. Activation remains deferred until after Founder exterior PASS and before separate first-encounter authorization.
-- `WORLD_CANON.md`, the adopted vision, material language, runtime behavior and assets remain unchanged by this evidence preparation.
+None. Window 008 closed at 3 of 3. [Independent challenge and Founder disposition](FOUNDER_REVIEW_CITADEL_EXPERIENCE_008.md) recorded. Window 009 is approved for activation after integration. Auto-merge remains closed.
 
 ## Completed
 
@@ -836,13 +821,21 @@ Move 1 defined on 2026-09-05 under the Founder disposition; observation and the 
 - Uses no weighted score or numerical pass threshold. Participant feature requests remain evidence, not creative authority.
 - Supplies a session-note template and three-outcome synthesis guide without inventing participant sessions, declaring PASS, or implementing a correction.
 
+### Window 008 — original local implementation references
+
+- WORLD-TRAVERSAL-001 — 62523c6
+- WORLD-THRESHOLD-001 — 4ab5d8a
+- WORLD-HALL-001 — 352ed04
+
 ## Upcoming
+
+Post-sprint evidence remains outstanding.
 
 1. WORLD-READINESS-002: conduct the authorized first-contact observation when uninvolved participants and verified access are available. Preserve the experience throughout the batch.
 2. WORLD-READINESS-003: synthesize the collected evidence and counterexamples for Founder review, recommending only PASS, PASS WITH ONE BOUNDED CORRECTION, or NOT YET. Distinguish missing evidence from observed failure.
 3. Record the Founder's exterior disposition. Any correction requires its own bounded authorization and reconsideration of the relevant condition; no general polish window follows.
 
-Only after exterior PASS may the prepared spatial skill activate before separate consideration of Threshold + First Authored Encounter. PASS alone authorizes no interior. Trophy Room remains a preferred non-canonical hypothesis; Throne Room meaning, function and occupant remain unresolved.
+Test the frozen post-sprint candidate. Keep threshold transformation and later musical encounter evidence separate from exterior findings. No further rooms authorized.
 
 ## District Registry
 

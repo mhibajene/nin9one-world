@@ -1,5 +1,7 @@
 # Founder Disposition — Citadel Exterior Readiness & Spatial Experience Direction
 
+> See the [December amendment](FOUNDER_DISPOSITION_CITADEL_008.md) for current sequencing, skill activation and bounded Hall authority.
+
 **Status:** Founder-approved strategic disposition
 
 **Recorded:** 2026-09-05, from the Founder's supplied disposition
