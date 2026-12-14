@@ -32,6 +32,8 @@ ${basinNoise}
 void main() {
   vec2 p = vec2(point.x + .42 * point.z, point.y);
   float distanceFade = smoothstep(75., 315., length(cameraPosition - point));
+  // Leave the near bank dark enough to read in front of the spire bases.
+  distanceFade *= mix(.12, 1., smoothstep(32., 112., -point.z));
   float strata = haze(p * vec2(.74,.14));
   float grain = haze(p * vec2(3.4,1.5) + strata * 3.);
   float vein = smoothstep(.72,.94,grain) * smoothstep(.49,.83,strata);
