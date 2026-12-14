@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel integrated experience — rehearsal and observation
+Citadel Experience Window 014 — The Great Threshold
 
 ## Repository Version
 
@@ -78,7 +78,9 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Windows 010, 011 and 012 each stopped at three moves. The two sky adjustments each used one separate authorization. No new ticket is active.
+WORLD-PORTAL-001 — Move 1 of 3
+
+The [Window 014 disposition](FOUNDER_DISPOSITION_CITADEL_014.md) authorizes entrance scale, relief and the dark crossing on `codex/citadel-014-great-threshold` from main `b5ab247`. [Window 013](https://github.com/mhibajene/nin9one-world/pull/64) remains under separate review. The Landscape Gate stays open.
 
 ## Completed
 
