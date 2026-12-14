@@ -1,5 +1,7 @@
 import { useMemo } from "react";
-import { Color, DoubleSide } from "three";
+import { Color } from "three";
+
+import { BasinRockMaterial } from "./BasinRockMaterial";
 
 // World-space outcrops. Overlapping shelves break up the skyline at different
 // depths without moving the silhouettes with the camera.
@@ -71,7 +73,7 @@ export function BasinCliffs() {
         <bufferAttribute attach="attributes-color" args={[cliffs.colors, 3]} />
         <bufferAttribute attach="index" args={[cliffs.indices, 1]} />
       </bufferGeometry>
-      <meshBasicMaterial vertexColors side={DoubleSide} fog={false} />
+      <BasinRockMaterial />
     </mesh>
   );
 }

@@ -3,6 +3,7 @@ import { useThree } from "@react-three/fiber";
 import { Color, MathUtils } from "three";
 import { materialLanguage } from "@/data/materials/nin9oneMaterialLanguage";
 
+import { BasinRockMaterial, basinNoise } from "./BasinRockMaterial";
 import { BasinCliffs } from "./BasinCliffs";
 
 // Offset each crest in depth so the banks separate on approach.
@@ -91,17 +92,7 @@ export function CitadelBasin() {
             varying vec2 skyUv;
             uniform vec3 backgroundColor;
             uniform float farDistance;
-            float hash(vec2 q) {
-              vec3 v = fract(q.xyx * .1031);
-              v += dot(v, v.yzx + 33.33);
-              return fract((v.x + v.y) * v.z);
-            }
-            float haze(vec2 q) {
-              vec2 i = floor(q), f = fract(q);
-              f = f*f*(3.-2.*f);
-              return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
-                         mix(hash(i+vec2(0,1)),hash(i+1.),f.x), f.y);
-            }
+            ${basinNoise}
             void main() {
               vec2 q = p * vec2(.017,.048);
               float mist = .56*haze(q)+.28*haze(q*2.7)+.16*haze(q*7.3);
@@ -109,6 +100,7 @@ export function CitadelBasin() {
               float rim = exp(-abs(p.y)*.021) * exp(-abs(p.x)*.004);
               vec3 sky = vec3(.003,.002,.004) +
                 vec3(.62,.27,.071) * (light*light + .45*rim) * (.33+mist);
+              sky += vec3(.72,.37,.15) * rim * (.36 + mist) * smoothstep(65.,145.,abs(p.x));
               gl_FragColor = vec4(sky,1.);
               #include <tonemapping_fragment>
               // Match the unlit clear colour before the top, sides or far
@@ -128,7 +120,7 @@ export function CitadelBasin() {
           <bufferAttribute attach="attributes-color" args={[banks.colors, 3]} />
           <bufferAttribute attach="index" args={[banks.indices, 1]} />
         </bufferGeometry>
-        <meshBasicMaterial vertexColors fog={false} />
+        <BasinRockMaterial />
       </mesh>
     </>
   );
