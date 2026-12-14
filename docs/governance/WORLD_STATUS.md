@@ -24,7 +24,7 @@ Exterior → threshold → Citadel Hall
 
 Bounded agent authority remains governed by [`AGENT_AUTONOMY.md`](AGENT_AUTONOMY.md) and the current Founder disposition.
 
-On 14 December 2026 the Founder approved Window 011 following the [Window 010 review draft](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md). The Hall draft started from `9488462`. The [010 disposition](FOUNDER_DISPOSITION_CITADEL_010.md) records the earlier opening decision. Hegel’s no-objection verdict on `9488462` covers [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) only. Its sky-edge decision and Class B acceptance remain outstanding.
+On 14 December 2026 the Founder [approved Window 011](FOUNDER_DISPOSITION_CITADEL_011.md) following the [Window 010 review draft](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md). The Hall draft started from `9488462`. The [010 disposition](FOUNDER_DISPOSITION_CITADEL_010.md) records the earlier opening decision. Hegel’s no-objection verdict on `9488462` covers [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) only. Its sky-edge decision and Class B acceptance remain outstanding.
 
 ### Approved 4–6 week integrated experience plan
 
