@@ -48,7 +48,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-WATER-001 — Move 2 of 3 on `codex/citadel-010-light-on-the-approach`.
+WORLD-BASIN-001 — Move 3 of 3 on `codex/citadel-010-light-on-the-approach`.
 
 ## Completed
 

@@ -25,11 +25,21 @@ function buildBanks() {
         const crest = bank.height * Math.min(1, t * 4.8) *
           (0.8 + 0.27 * Math.sin(i * 0.13 + phase) + 0.1 * fold + 0.06 * cut);
         const z = bank.z + bank.height * (0.22 * fold + 0.055 * cut);
+        // The sun catches inward-facing shoulders. Let the light fall away
+        // across several folds so the banks don't read as identical pleats.
+        const facing = Math.max(0, Math.cos(i * 0.48 + phase));
+        const exposure = 0.62 + 0.38 * Math.sin(i * 0.115 + phase);
+        const shoulder = facing * facing * exposure * (1 - 0.65 * t);
         const n = positions.length / 3;
         for (const h of [0, 0.38, 1]) {
           positions.push(side * (x + h * crest * 0.24), h * crest - 0.6, z - h * h * crest);
-          const light = (1.3 - h * 0.7) * (1.05 + 0.24 * cut + 0.17 * fold);
-          colors.push(base.r * light, base.g * light, base.b * light);
+          const light = (1.3 - h * 0.55) * (1.05 + 0.12 * cut + 0.17 * fold);
+          const warmth = shoulder * h * (0.054 - 0.012 * layer);
+          colors.push(
+            base.r * light + warmth,
+            base.g * light + warmth * 0.58,
+            base.b * light + warmth * 0.31,
+          );
         }
         if (i === 0) continue;
         for (const k of [n, n + 1]) {
