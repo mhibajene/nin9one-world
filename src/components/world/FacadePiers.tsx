@@ -107,7 +107,19 @@ const pierFragment = `
   ${facadeStone}
   varying vec3 p, tint;
   void main() {
+    // Only the outer stone receives this grazing light. Let the left
+    // shoulder catch it low and the narrow right ribs catch it higher up.
+    float outer = smoothstep(3.35,4.5,abs(p.x));
+    float band = p.x < 0. ? p.y + .78*p.x : p.y - 1.85*p.x;
+    float exposure = exp(-.045*band*band);
+    float recess = smoothstep(4.5,7.8,p.z);
+    vec3 n = normalize(cross(dFdx(p),dFdy(p)));
+    float bevel = smoothstep(.12,.45,abs(n.x))*(1.-smoothstep(.74,.98,abs(n.x)));
+    float light = exposure * (.28 + .72*recess);
     vec3 finish = obsidian(p, tint);
+    finish *= mix(1., .47 + .41*recess + .81*light, outer);
+    float grain = mineralNoise(p.xy*vec2(3.,5.));
+    finish += vec3(.115,.054,.016)*outer*light*(.045+bevel)*(.3+.7*grain);
     float haze = smoothstep(40.,155.,distance(cameraPosition,p));
     gl_FragColor = vec4(mix(finish,vec3(.002),.85*haze),1.);
     #include <tonemapping_fragment>

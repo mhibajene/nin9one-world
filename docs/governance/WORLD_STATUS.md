@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-BUTTRESS-017 — Move 2 of 3
+WORLD-PIER-LIGHT-017 — Move 3 of 3
 
 The [017 opening decision](FOUNDER_DISPOSITION_CITADEL_017.md) covers uneven pier groups, angular supports and selective illumination around the fixed centreline.
 
