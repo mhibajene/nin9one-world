@@ -50,7 +50,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-ARCHITECTURE-001 — Move 2 of 3. WORLD-SCALE-001 implemented. Checked the opening projections at desktop and portrait sizes.
+WORLD-HALL-002 — Move 3 of 3. Landscape and architectural relief implemented. One Blender support exported and inspected offline.
 
 ## Completed
 

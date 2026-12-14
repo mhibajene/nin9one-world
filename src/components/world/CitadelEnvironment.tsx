@@ -1,6 +1,7 @@
 "use client";
 
 import { CitadelBasin } from "./CitadelBasin";
+import { CitadelSupports } from "./CitadelSupports";
 import { CitadelApproach } from "./CitadelApproach";
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -1116,6 +1117,7 @@ export function CitadelEnvironment({
       <RealmLightSignals />
       <RealmWaterInterruptions />
       <CentralCitadel />
+      <CitadelSupports />
       <CitadelApproach />
 
       {supportingSpires.map((spire) => (
