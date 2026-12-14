@@ -53,4 +53,4 @@ On the regular production preview at 1280 × 720 and 390 × 844, the centre high
 
 ## Founder decision
 
-Does the shallow rise feel like an arrival while preserving the pull of the dark doorway? Founder acceptance pending. No merge or release.
+On 14 December 2026 the Founder accepted Window 018 as presented at `feeba20`, including the current mist, gold inlays and shallow rise. The runtime matches Hegel’s reviewed head `30c51b5`. Physical phone rehearsal remains deferred until the Founder confirms the Vercel upgrade. The Landscape Gate stays open.

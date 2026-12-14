@@ -9,3 +9,7 @@ Codex summarised the agreed scope below and chose the ticket names and technical
 3. WORLD-ARRIVAL-018 — introduce a broad, shallow ascent, asymmetrical stone edges and warmer reflected light that recedes at the dark crossing.
 
 Preserve the accepted façade, skyline, Hall, traversal controls and canon. Trees, trophy, music, additional rooms, imported assets and dependencies are outside scope. Phone rehearsal stays deferred pending the Founder’s confirmation of the Vercel upgrade. The Landscape Gate stays open. No merge or release.
+
+## Acceptance
+
+On 14 December 2026, after the desktop stress test and gold inlay review, the Founder replied “I’m happy to accept as is 👍🏾”. This accepts [Window 018](FOUNDER_REVIEW_CITADEL_EXPERIENCE_018.md#founder-decision) at `feeba20` without visual revisions. The phone rehearsal remains separate.
