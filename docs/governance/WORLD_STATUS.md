@@ -26,11 +26,13 @@ Bounded agent authority remains governed by [`AGENT_AUTONOMY.md`](AGENT_AUTONOMY
 
 On 14 December 2026 the Founder approved Window 011 following the [Window 010 review draft](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md). The Hall draft started from `9488462`. The [010 disposition](FOUNDER_DISPOSITION_CITADEL_010.md) records the earlier opening decision. Hegel’s no-objection verdict on `9488462` covers [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) only. Its sky-edge decision and Class B acceptance remain outstanding.
 
-The Founder authorized 011 before the 010 feedback arrived. The single Hall was already built on [PR #60](https://github.com/mhibajene/nin9one-world/pull/60) when Hegel advised on visitor timing. The [5 September decision](FOUNDER_DISPOSITION_CITADEL_EXTERIOR_READINESS_001.md) set exterior-first sequencing. The [December exception](FOUNDER_DISPOSITION_CITADEL_008.md) expressly covered 008. The later individual approvals for 009 and 011 grant no standing interior permission.
+### Approved 4–6 week integrated experience plan
 
-### Proposed 4–6 week plan
+The [Founder’s 14 December decision](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md) amends exterior-first sequencing for separately approved work on the existing Hall during this build period. Additional rooms are outside scope. The Landscape Gate remains open.
 
-Pending Founder confirmation of scope and timing. Review each separately approved window against its stated purpose. At the end of the build period, freeze one identified candidate for [uninvolved visitor sessions](../validation/CITADEL_LANDSCAPE_COMPLETION_GATE_PROTOCOL.md). Record whether visitors find the doorway without coaching before they cross. Assess the Hall separately and keep different builds’ evidence apart. No visitor results or gate verdict are implied. The proposal itself grants no exception to exterior-first sequencing.
+Rehearse one continuous route from fresh entry through exterior discovery, the reversible threshold and the Hall viewing stop, then back outside. Target a freeze on 11 January 2027. By 25 January, freeze one identified candidate for uninvolved visitors or return outstanding gaps to the Founder. The schedule grants no new moves, merge or release.
+
+### Window 011 scope
 
 Use the [spatial skill](../skills/nin9one-spatial-experience/SKILL.md). The third Founder mockup guides relative scale, with a long aisle, successive pointed arches and a high solar light above a small, quiet destination. The other two inform vertical light and floor reflections. These are presentation references only.
 
@@ -845,7 +847,7 @@ Move 1 defined on 2026-09-05 under the Founder disposition; observation and the 
 
 ## Upcoming
 
-Post-sprint evidence remains outstanding.
+The [five route checks and device rehearsal](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md) precede visitor observation. Participant evidence remains outstanding.
 
 1. WORLD-READINESS-002: conduct the authorized first-contact observation when uninvolved participants and verified access are available. Preserve the experience throughout the batch.
 2. WORLD-READINESS-003: synthesize the collected evidence and counterexamples for Founder review, recommending only PASS, PASS WITH ONE BOUNDED CORRECTION, or NOT YET. Distinguish missing evidence from observed failure.
