@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-AISLE-019 — Move 2 of 3
+WORLD-LIGHT-019 — Move 3 of 3
 
 The [019 opening decision](FOUNDER_DISPOSITION_CITADEL_019.md) authorizes the pools, aisle and light in the existing Hall from main `c7348cd`. Keep the Landscape Gate open.
 

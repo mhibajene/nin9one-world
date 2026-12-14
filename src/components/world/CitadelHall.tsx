@@ -3,7 +3,7 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, type Group } from "three";
 import { materialLanguage as palette } from "@/data/materials/nin9oneMaterialLanguage";
-import { HallLight, hallVertex, mineral } from "./HallLight";
+import { HallLight, HallPlinth, hallVertex, mineral } from "./HallLight";
 import { HallRecess } from "./HallRecess";
 import { HallVault } from "./HallVault";
 import { Stone } from "./CitadelThreshold";
@@ -53,7 +53,7 @@ function HallBay({ z }: { z: number }) {
         <group key={side} scale-x={side}>
           <Stone at={[12.8,16,0]} size={[1.6,32,2.2]} color={palette.obsidianMatter.low} />
           <Stone at={[12,18,0]} size={[0.035,15,0.22]} color={gold.trace} />
-          <Stone at={[10,0.5,0]} size={[4.7,1,3.5]} />
+          <HallPlinth />
           <Stone at={[8,1.04,0]} size={[0.08,0.06,3.45]} color={gold.body} />
           <mesh position={[7.9,3,0]} scale={[0.07,1.2,0.07]}>
             <octahedronGeometry args={[1]} />
