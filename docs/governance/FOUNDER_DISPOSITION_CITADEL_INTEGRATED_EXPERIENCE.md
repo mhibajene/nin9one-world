@@ -18,6 +18,10 @@ One identified build must support one continuous visit from a fresh start throug
 
 Rehearse the five checks on desktop with pointer and keyboard and on a physical phone with touch. Record each result as observed, blocked or untested, with the device, browser and build. Check portrait and landscape framing, reduced motion, and sound off → on → off. Record stalls, input trouble or discomfort. A blocker that prevents completing the route needs a decision before freezing. Report missing coverage explicitly. Browser emulation cannot establish physical touch usability.
 
+## Physical phone rehearsal
+
+On 14 December 2026 the Founder deferred the physical phone rehearsal until they confirm that the Vercel upgrade is complete. Until then, record mobile coverage as untested at the 28 December checkpoint. The remaining checkpoints and Landscape Gate evidence requirements stay in place.
+
 ## Planning checkpoints
 
 The dates and rehearsal checks translate the approved duration into a working plan. Dates are measured from 14 December 2026 in Perth. They do not grant tickets or establish acceptance.
