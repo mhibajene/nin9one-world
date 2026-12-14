@@ -1,3 +1,4 @@
+import { HallPools } from "./HallPools";
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, type Group } from "three";
@@ -6,7 +7,7 @@ import { HallLight, hallVertex } from "./HallLight";
 import { HallRecess } from "./HallRecess";
 import { HallVault } from "./HallVault";
 import { Stone } from "./CitadelThreshold";
-import { hallBays as bays, hallCentre, hallEnd, hallHeight, hallLength } from "@/data/citadelHall";
+import { aisleWidth, hallBays as bays, hallCentre, hallEnd, hallHeight, hallLength } from "@/data/citadelHall";
 
 const gold = palette.celestialGold;
 
@@ -17,7 +18,7 @@ float grain(vec2 p) {
   return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);
 }
 void main() {
-  vec2 p = (v-.5)*vec2(36.,${hallLength.toFixed(1)});
+  vec2 p = (v-.5)*vec2(${aisleWidth.toFixed(1)},${hallLength.toFixed(1)});
   float n = grain(floor(p*vec2(37.,112.)));
   float ripple = grain(floor(p*vec2(1.8,78.)));
   float x = abs(p.x + (ripple-.5)*.43);
@@ -95,7 +96,7 @@ function SolarWindow() {
   );
 }
 
-export function CitadelHall() {
+export function CitadelHall({ motionEnabled }: { motionEnabled: boolean }) {
   const hall = useRef<Group>(null);
   useFrame(({camera}) => {
     if (hall.current) hall.current.visible = camera.position.z < 3;
@@ -121,8 +122,10 @@ export function CitadelHall() {
           <pointLight position={[5,8,-82]} intensity={420} distance={52} color={gold.halo} />
         </group>
       ))}
+      <HallPools motionEnabled={motionEnabled} />
+      <Stone at={[0,-.04,hallCentre]} size={[aisleWidth,.22,hallLength]} />
       <mesh position={[0,0.08,hallCentre]} rotation-x={-Math.PI/2}>
-        <planeGeometry args={[36,hallLength]} />
+        <planeGeometry args={[aisleWidth,hallLength]} />
         <shaderMaterial vertexShader={hallVertex} fragmentShader={floorShader} />
       </mesh>
       <group scale={[1.25,1.95,1]}>

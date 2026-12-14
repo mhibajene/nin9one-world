@@ -1,0 +1,61 @@
+import { useMemo } from "react";
+import { useFrame } from "@react-three/fiber";
+import { hallCentre, hallLength, aisleWidth, hallBays } from "@/data/citadelHall";
+import { mineral } from "./HallLight";
+
+const vertex = `
+varying vec3 surface;
+void main() {
+  vec4 world = modelMatrix * vec4(position,1.);
+  surface = world.xyz;
+  gl_Position = projectionMatrix * viewMatrix * world;
+}`;
+
+// Project the bay lights onto the water along the reflected sightline.
+// Stretch their reflections across wavelets without rendering the Hall twice.
+const water = `
+varying vec3 surface;
+uniform float time;
+${mineral}
+void main() {
+  vec2 p = surface.xz;
+  vec2 ray = p - cameraPosition.xz;
+  float x = abs(p.x);
+  float detail = 1.-smoothstep(.08,.65,fwidth(p.y));
+  vec2 q = p * vec2(1.9,12.);
+  float swell = noise2(q*.29 + vec2(time*.13,time*.27));
+  float wave = noise2(q + vec2(swell*2.,-time*.46));
+  float crest = noise2(q*2.3 + vec2(time*.32,wave*2.));
+  float ripple = (swell-.5)*.59 + detail*((wave-.5)*.71+(crest-.5)*.39);
+  float reach = clamp((9.875-x)/max(.1,abs(ray.x)),0.,4.);
+  float z = p.y + ray.y*reach + ripple*3.;
+  float bay = abs(mod(z-${hallBays[0].toFixed(1)}+5.,10.)-5.);
+  float pier = smoothstep(1.2,2.5,bay);
+  float lamp = exp(-bay*2.8)*exp(-abs(x-3.1)*.42);
+  float edge = exp(-abs(x-${(aisleWidth/2).toFixed(1)})*5.);
+  float fleck = smoothstep(.12,.52,ripple);
+  vec3 c = vec3(.006,.012,.015)*(.6+swell*.65);
+  c += vec3(.045,.084,.094)*pier*(.28+fleck*2.)*(.55+wave*detail);
+  c += vec3(1.,.48,.14)*((.046+fleck*1.45)*(lamp+edge*.38)+fleck*.063);
+  gl_FragColor = vec4(c,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+
+export function HallPools({ motionEnabled }: { motionEnabled: boolean }) {
+  const uniforms = useMemo(() => ({ time: { value: 0 } }), []);
+  useFrame(({ camera }, delta) => {
+    if (motionEnabled && camera.position.z < 3) uniforms.time.value += Math.min(delta, .08);
+  });
+  const width = 18 - aisleWidth / 2;
+  return (
+    <>
+      {[-1, 1].map(side => (
+        <mesh key={side} position={[side * (18 - width / 2), .005, hallCentre]} rotation-x={-Math.PI/2}>
+          <planeGeometry args={[width, hallLength]} />
+          <shaderMaterial uniforms={uniforms} vertexShader={vertex} fragmentShader={water} />
+        </mesh>
+      ))}
+    </>
+  );
+}

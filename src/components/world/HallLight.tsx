@@ -8,7 +8,7 @@ void main() {
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
 }`;
 
-const mineral = `
+export const mineral = `
 float hash(vec2 p) {
   vec3 q = fract(p.xyx * vec3(.1031,.103,.0973));
   q += dot(q, q.yzx+33.33);
