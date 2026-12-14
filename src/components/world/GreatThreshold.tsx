@@ -1,3 +1,4 @@
+import { FacadePiers } from "./FacadePiers";
 import { useMemo } from "react";
 import { BufferGeometry, Color, DoubleSide, Float32BufferAttribute } from "three";
 import { materialLanguage as palette } from "@/data/materials/nin9oneMaterialLanguage";
@@ -113,6 +114,7 @@ export function GreatThreshold() {
   return (
     <mesh geometry={geometry}>
       <shaderMaterial vertexColors side={DoubleSide} vertexShader={vertex} fragmentShader={fragment} />
+      <FacadePiers />
       <mesh position={[0,11.716,4.72]}>
         <torusGeometry args={[1.85,0.095,8,96]} />
         <meshStandardMaterial color={palette.celestialGold.trace} metalness={0.55} roughness={0.39} />
