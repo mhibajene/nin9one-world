@@ -50,7 +50,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-VAULT-001 — Move 2 of 3 on `codex/citadel-011-monumental-hall`.
+WORLD-HALL-LIGHT-001 — Move 3 of 3 on `codex/citadel-011-monumental-hall`.
 
 ## Completed
 

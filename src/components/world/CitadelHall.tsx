@@ -2,20 +2,13 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, type Group } from "three";
 import { materialLanguage as palette } from "@/data/materials/nin9oneMaterialLanguage";
+import { HallLight, hallVertex } from "./HallLight";
 import { HallRecess } from "./HallRecess";
 import { HallVault } from "./HallVault";
 import { Stone } from "./CitadelThreshold";
-
 import { hallBays as bays, hallCentre, hallEnd, hallHeight, hallLength } from "@/data/citadelHall";
 
 const gold = palette.celestialGold;
-
-const vertexShader = `
-varying vec2 v;
-void main() {
-  v = uv;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
-}`;
 
 // A broken highlight on the polished aisle without a second scene render.
 const floorShader = `
@@ -24,17 +17,21 @@ float grain(vec2 p) {
   return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);
 }
 void main() {
-  vec2 p = (v-.5)*vec2(36.,96.);
+  vec2 p = (v-.5)*vec2(36.,${hallLength.toFixed(1)});
   float n = grain(floor(p*vec2(37.,112.)));
   float ripple = grain(floor(p*vec2(1.8,78.)));
   float x = abs(p.x + (ripple-.5)*.43);
-  float falloff = pow(v.y,1.6);
+  float falloff = .14 + pow(v.y,1.4);
   float streak = exp(-x*2.3) + .32*exp(-x*.52);
-  float edge = exp(-abs(x-7.6)*1.5);
+  float edge = exp(-abs(x-9.8)*1.5);
+  float pools = pow(.5+.5*cos((p.y+3.)*.6283),3.);
+  float glint = exp(-abs(x-2.34)*9.) + (.18+pools)*exp(-abs(x-6.)*.65);
+  float reflection = exp(-x*.78)*(.24+.76*ripple) + .09*glint;
   vec2 joint = abs(fract(p/vec2(4.,3.)+.5)-.5);
   float seam = smoothstep(.001,.005,min(.5-joint.x,.5-joint.y));
   vec3 c = vec3(.009,.007,.009) * (.3+n*.65);
   c += vec3(1.,.47,.105) * (falloff*streak+.11*edge)*(.04+n*n*.75)*(.27+ripple);
+  c += vec3(1.,.55,.22)*reflection*falloff*(.035+.25*n*n);
   gl_FragColor = vec4(c*(.24+.76*seam),1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -77,7 +74,7 @@ function SolarWindow() {
       <mesh position-z={0.3}>
         <planeGeometry args={[25,25]} />
         <shaderMaterial transparent blending={AdditiveBlending} depthWrite={false}
-          vertexShader={vertexShader} fragmentShader={haloShader} />
+          vertexShader={hallVertex} fragmentShader={haloShader} />
       </mesh>
       {[1.16,1.26,3.58,3.87,4.02,5.1].map((r,i) => (
         <mesh key={r}>
@@ -126,19 +123,20 @@ export function CitadelHall() {
       ))}
       <mesh position={[0,0.08,hallCentre]} rotation-x={-Math.PI/2}>
         <planeGeometry args={[36,hallLength]} />
-        <shaderMaterial vertexShader={vertexShader} fragmentShader={floorShader} />
+        <shaderMaterial vertexShader={hallVertex} fragmentShader={floorShader} />
       </mesh>
       <group scale={[1.25,1.95,1]}>
         <HallVault bays={bays} />
         {bays.map(z => <HallBay key={z} z={z} />)}
       </group>
+      <HallLight />
       <HallRecess />
       <SolarWindow />
       <points>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[dust,3]} />
         </bufferGeometry>
-        <pointsMaterial size={0.029} color={gold.signalWarm} opacity={0.55} transparent depthWrite={false} />
+        <pointsMaterial size={0.042} color={gold.signalWarm} opacity={0.55} transparent depthWrite={false} />
       </points>
     </group>
   );
