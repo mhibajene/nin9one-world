@@ -24,7 +24,13 @@ Exterior → threshold → Citadel Hall
 
 Bounded agent authority remains governed by [`AGENT_AUTONOMY.md`](AGENT_AUTONOMY.md) and the current Founder disposition.
 
-On 14 December 2026 the Founder approved Window 011 following the [Window 010 review draft](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md). Stack the Hall work on `9488462` so [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) remains separate. The Founder endorsed the approach light and ripples. Hegel’s 010 challenge and merge authority remain outstanding.
+On 14 December 2026 the Founder approved Window 011 following the [Window 010 review draft](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md). The Hall draft started from `9488462`. The [010 disposition](FOUNDER_DISPOSITION_CITADEL_010.md) records the earlier opening decision. Hegel’s no-objection verdict on `9488462` covers [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) only. Its sky-edge decision and Class B acceptance remain outstanding.
+
+The Founder authorized 011 before the 010 feedback arrived. The single Hall was already built on [PR #60](https://github.com/mhibajene/nin9one-world/pull/60) when Hegel advised on visitor timing. The [5 September decision](FOUNDER_DISPOSITION_CITADEL_EXTERIOR_READINESS_001.md) set exterior-first sequencing. The [December exception](FOUNDER_DISPOSITION_CITADEL_008.md) expressly covered 008. The later individual approvals for 009 and 011 grant no standing interior permission.
+
+### Proposed 4–6 week plan
+
+Pending Founder confirmation of scope and timing. Review each separately approved window against its stated purpose. At the end of the build period, freeze one identified candidate for [uninvolved visitor sessions](../validation/CITADEL_LANDSCAPE_COMPLETION_GATE_PROTOCOL.md). Record whether visitors find the doorway without coaching before they cross. Assess the Hall separately and keep different builds’ evidence apart. No visitor results or gate verdict are implied. The proposal itself grants no exception to exterior-first sequencing.
 
 Use the [spatial skill](../skills/nin9one-spatial-experience/SKILL.md). The third Founder mockup guides relative scale, with a long aisle, successive pointed arches and a high solar light above a small, quiet destination. The other two inform vertical light and floor reflections. These are presentation references only.
 
@@ -831,7 +837,7 @@ Move 1 defined on 2026-09-05 under the Founder disposition; observation and the 
 - WORLD-THRESHOLD-001 — 4ab5d8a
 - WORLD-HALL-001 — 352ed04
 
-### Window 009 — branch implementation pending review
+### Window 009 — accepted and merged via PR #58 at `5345f5a`
 
 - WORLD-SCALE-001 — 7c1b02f
 - WORLD-ARCHITECTURE-001 — 4ca2992

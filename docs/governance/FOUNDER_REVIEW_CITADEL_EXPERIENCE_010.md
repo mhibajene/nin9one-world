@@ -1,6 +1,6 @@
 # Window 010 — Light on the Approach
 
-Class B draft, 14 December 2026. Hegel’s independent review is pending.
+Class B draft, 14 December 2026. Hegel reviewed `9488462`. Founder acceptance remains pending.
 
 ## What changed
 
@@ -34,6 +34,20 @@ The water shader holds its time input at zero under reduced motion. A live reduc
 
 Stop at three moves. Keep the Landscape Gate open. Check the upper sky boundary and observe whether visitors identify the doorway before considering more changes. Keep observations tied to individual builds.
 
+## Independent review
+
+Hegel, independent World Steward, reviewed [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) at `9488462`. The Founder relayed the verdict for that revision.
+
+> NO OBJECTION — continue autonomous execution.
+
+Hegel found three atmospheric moves, no lore or asset additions, no Blendkit imports and an accurate account of Codex’s evidence. The Landscape Gate remains open. Hegel also noted the removal of the stale PR #58 hold.
+
+Hegel requested a [record of the Founder’s authorization](FOUNDER_DISPOSITION_CITADEL_010.md) and raised the backdrop edge as an untested explanation for the upper sky line. Hegel initially recommended visitor sessions before 011, then clarified that the proposed 4–6 week plan should guide reviews and that any exception to exterior-first sequencing needs an explicit record. This verdict covers 010 alone.
+
+## Codex follow-up
+
+At `9488462` the backdrop ends at y = 353, z = −235. With the far landscape camera centred at (0, 0.85, 112), a 54° vertical field of view and two Page Up steps (+0.24 radians), Three.js projects the top midpoint to row 90 of 620 at 1100 × 620. At rest it projects above the viewport. This supports the backdrop hypothesis. It is a geometry check, not a new browser reproduction or a verified correction.
+
 ## Founder decision
 
-After independent review, decide whether to retain the exterior changes as a set. No merge or further window is authorized.
+The Founder opened 010 and subsequently authorized the separate 011 Hall draft. PR #59 remains unmerged pending a Class B decision and a choice to accept the visible sky edge for now or authorize a bounded correction. No additional implementation follows from Hegel’s verdict.

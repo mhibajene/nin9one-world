@@ -16,7 +16,7 @@ The narrow passage opens onto a longer walk. The illuminated wall appears betwee
 
 ## Repository and evidence
 
-Branch `codex/citadel-011-monumental-hall` builds on [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) at `9488462`. Final runtime `b04d5ed`. Review the 011 diff against that base. Neither PR has merge authority. The Landscape Gate remains open.
+Branch `codex/citadel-011-monumental-hall` builds on [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) at `9488462`. Final runtime `b04d5ed`. The stacked base subsequently advanced to `689c64e` for 010 documentation only. Compare 011 against that base. Neither PR has merge authority. The Landscape Gate remains open.
 
 Codex ran TypeScript checks at each move and a production build at the final runtime. Local development preview on port 3149, keyboard and simulated viewport sizes only. No console errors observed during the final walk. Physical touch, reduced motion, sustained performance and participant interpretation remain unverified. The validation workflow targets main, so the stacked draft may have no hosted check.
 
