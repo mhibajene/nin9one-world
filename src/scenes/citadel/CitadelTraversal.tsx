@@ -2,6 +2,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import { MathUtils as math } from "three";
 import { hallStop as nearLimit } from "@/data/citadelHall";
+import { twoFingerGesture, type Point } from "./twoFingerGesture";
 
 const farLimit = 112;
 
@@ -26,7 +27,9 @@ export function CitadelTraversal({
     if (!enabled) return;
     const p = path.current;
     const keys = moving.current;
-    const touches = new Map<number, [number, number]>();
+    const touches = new Map<number, Point>();
+    let pair: ReturnType<typeof twoFingerGesture> | undefined;
+    let multi = false;
     const start = () => {
       p.drifting = false;
       onMove();
@@ -44,30 +47,40 @@ export function CitadelTraversal({
     function down(e: PointerEvent) {
       if (e.button !== 0) return;
       canvas.setPointerCapture(e.pointerId);
+      if (!touches.size) multi = false;
       touches.set(e.pointerId, [e.clientX, e.clientY]);
-    }
-    function span() {
-      const [a,b] = Array.from(touches.values());
-      return Math.hypot(a[0]-b[0], a[1]-b[1]);
+      if (touches.size === 2) {
+        multi = true;
+        const [a, b] = touches.values();
+        pair = twoFingerGesture(a, b, p.pitch, p.target);
+        start();
+      }
     }
     function drag(e: PointerEvent) {
       const previous = touches.get(e.pointerId);
       if (!previous) return;
-      const oldSpan = touches.size === 2 ? span() : 0;
       touches.set(e.pointerId, [e.clientX, e.clientY]);
-      start();
-      if (oldSpan) {
-        // Parallel two-finger drag tilts the view while a pinch changes distance.
-        if (p.inside) p.pitch = math.clamp(p.pitch + (e.clientY - previous[1]) * 0.002, -0.32, 1.12);
-        advance((span()-oldSpan)*0.14);
+      if (multi) {
+        // Ignore trailing movement after one finger lifts.
+        if (!pair || touches.size !== 2) return;
+        const [a, b] = touches.values();
+        const change = pair(a, b);
+        if (change?.pitch !== undefined) p.pitch = math.clamp(change.pitch, -0.32, 1.12);
+        if (change?.target !== undefined) p.target = math.clamp(change.target, nearLimit, farLimit);
         return;
       }
+      start();
       p.yaw = math.clamp(p.yaw + (e.clientX-previous[0])*0.003, -1, 1);
       const dy = e.clientY-previous[1];
       if (e.pointerType === "touch") advance(-dy*0.10);
       else p.pitch = math.clamp(p.pitch + dy*0.002, -0.32, 1.12);
     }
-    const up = (e: PointerEvent) => touches.delete(e.pointerId);
+    const up = (e: PointerEvent) => {
+      if (touches.delete(e.pointerId)) pair = undefined;
+    };
+    const suppressMultiClick = (e: MouseEvent) => {
+      if (multi) e.stopPropagation();
+    };
     function key(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey || !["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","PageUp","PageDown","Home"].includes(e.key)) return;
       e.preventDefault();
@@ -95,6 +108,9 @@ export function CitadelTraversal({
     canvas.addEventListener("wheel", wheel, { passive: false });
     canvas.addEventListener("pointerdown", down);
     canvas.addEventListener("pointermove", drag);
+    canvas.addEventListener("pointerup", up);
+    canvas.addEventListener("pointercancel", up);
+    canvas.addEventListener("click", suppressMultiClick, true);
     canvas.addEventListener("lostpointercapture", up);
     window.addEventListener("keydown", key);
     window.addEventListener("keyup", release);
@@ -105,6 +121,9 @@ export function CitadelTraversal({
       canvas.removeEventListener("wheel", wheel);
       canvas.removeEventListener("pointerdown", down);
       canvas.removeEventListener("pointermove", drag);
+      canvas.removeEventListener("pointerup", up);
+      canvas.removeEventListener("pointercancel", up);
+      canvas.removeEventListener("click", suppressMultiClick, true);
       canvas.removeEventListener("lostpointercapture", up);
       window.removeEventListener("keydown", key);
       window.removeEventListener("keyup", release);

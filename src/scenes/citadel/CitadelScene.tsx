@@ -127,7 +127,7 @@ export function CitadelScene() {
             Drag to look · Scroll or ↑ ↓ to move
           </span>
           <span className="movement-cue__touch">
-            Swipe ↑ ↓ to move · ↔ to look
+            Swipe ↑ ↓ to move · ↔ to look<br />Two fingers ↑ ↓ to tilt
           </span>
         </p>
       )}
