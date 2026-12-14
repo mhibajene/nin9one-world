@@ -34,7 +34,7 @@ Rehearse one continuous route from fresh entry through exterior discovery, the r
 
 ### Window 012 — The Expanse
 
-On 14 December 2026 the Founder approved proceeding with three exterior moves while Hegel catches up on draft reviews. The starting point is [PR #61](https://github.com/mhibajene/nin9one-world/pull/61) at `771f20c`. The earlier drafts retain their own review and acceptance requirements. No verdict is inferred.
+On 14 December 2026 the Founder [approved three exterior moves](FOUNDER_DISPOSITION_CITADEL_012.md) while Hegel caught up on draft reviews. The starting point is [PR #61](https://github.com/mhibajene/nin9one-world/pull/61) at `771f20c`. The earlier drafts retain their own review and acceptance requirements. No verdict is inferred.
 
 1. WORLD-EXPANSE-001 — use geological scale to frame the Citadel.
 2. WORLD-EXPANSE-002 — reveal peripheral silhouettes through movement.
@@ -68,7 +68,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 012 stopped at 3/3 on `codex/citadel-012-expanse`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_012.md) awaits Hegel’s independent review and the Founder’s Class B decision. No further implementation or merge authorized.
+None. Window 012 stopped at 3/3 on `codex/citadel-012-expanse`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_012.md) records Hegel’s no-objection verdict on `27cdb6f` for PR #62 only. Physical phone assessment of the side openings and doorway, and the Founder’s Class B decision, remain outstanding. No further implementation or merge authorized.
 
 On 14 December 2026 the Founder [authorized one bounded upper sky correction](FOUNDER_DISPOSITION_CITADEL_SKY_001.md) on the integrated draft at `10a865b`. [WORLD-SKY-001](FOUNDER_REVIEW_CITADEL_SKY_001.md) stopped after that correction at runtime `439fb50`. Hegel returned no objection on `771f20c` for PR #61 only. The full-tilt sky choice and Class B acceptance remain with the Founder. The correction granted no merge authority.
 
