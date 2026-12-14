@@ -68,7 +68,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-[WORLD-SKY-002](FOUNDER_DISPOSITION_CITADEL_SKY_002.md) — one bounded upper atmosphere adjustment on `codex/citadel-sky-002-ethereal`.
+None. [WORLD-SKY-002](FOUNDER_DISPOSITION_CITADEL_SKY_002.md) stopped after one bounded adjustment at runtime `3406bbe`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_SKY_002.md) awaits independent challenge and Class B acceptance. No further implementation or merge authorized.
 
 Window 012 stopped at 3/3 on `codex/citadel-012-expanse`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_012.md) awaits Hegel’s independent review and the Founder’s Class B decision. No further implementation or merge authorized.
 
