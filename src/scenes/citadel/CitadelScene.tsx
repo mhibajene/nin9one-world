@@ -1,14 +1,11 @@
 "use client";
 
-import { OrbitControls, Stars } from "@react-three/drei";
-import { useFrame, useThree } from "@react-three/fiber";
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ComponentRef,
-} from "react";
-import { MathUtils } from "three";
+import { Stars } from "@react-three/drei";
+import { CitadelTraversal } from "./CitadelTraversal";
+import { useCallback, useEffect, useState } from "react";
+
+import { CitadelHall } from "@/components/world/CitadelHall";
+import { CitadelThreshold } from "@/components/world/CitadelThreshold";
 import { CitadelFog } from "@/components/atmosphere/CitadelFog";
 import { CitadelLighting } from "@/components/atmosphere/CitadelLighting";
 import { CitadelSoundscape } from "@/components/atmosphere/CitadelSoundscape";
@@ -23,19 +20,6 @@ import {
 } from "@/data/landmarks/citadelLandmarks";
 import { useLandmarkDiscovery } from "@/systems/discovery/useLandmarkDiscovery";
 
-const landscapeCameraAzimuthLimit = Math.PI * 0.05;
-const portraitCameraAzimuthLimit = Math.PI * 0.035;
-const landscapeCameraMinPolarAngle = Math.PI * 0.49;
-const landscapeCameraMaxPolarAngle = Math.PI * 0.565;
-const portraitCameraMinPolarAngle = Math.PI * 0.5;
-const portraitCameraMaxPolarAngle = Math.PI * 0.545;
-const citadelCameraTarget = [0, 21, -18] as const;
-const introDriftDurationSeconds = 10;
-const introDriftAzimuthRatio = 0.6;
-const landscapeCameraRest = { y: 0.85, z: 92 } as const;
-const portraitCameraRest = { y: 1.1, z: 150 } as const;
-const landscapeCameraApproachStartZ = 112;
-const portraitCameraApproachStartZ = 158;
 const movementCueDurationMilliseconds = 8000;
 
 function usePrefersReducedMotion() {
@@ -54,130 +38,12 @@ function usePrefersReducedMotion() {
   return prefersReducedMotion;
 }
 
-function CitadelCameraControls({
-  enabled,
-  canDrift,
-  prefersReducedMotion,
-  onInteractionStart,
-}: {
-  enabled: boolean;
-  canDrift: boolean;
-  prefersReducedMotion: boolean;
-  onInteractionStart: () => void;
-}) {
-  const size = useThree((state) => state.size);
-  const camera = useThree((state) => state.camera);
-  const isPortrait = size.height > size.width;
-  const azimuthLimit = isPortrait
-    ? portraitCameraAzimuthLimit
-    : landscapeCameraAzimuthLimit;
-  const cameraRest = isPortrait
-    ? portraitCameraRest
-    : landscapeCameraRest;
-  const approachStartZ = isPortrait
-    ? portraitCameraApproachStartZ
-    : landscapeCameraApproachStartZ;
-  const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
-  const introStartedAt = useRef<number | null>(null);
-  const introInitialized = useRef(false);
-  const [introDriftActive, setIntroDriftActive] = useState(true);
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setIntroDriftActive(false);
-      return;
-    }
-
-    if (introInitialized.current) {
-      return;
-    }
-
-    introInitialized.current = true;
-
-    camera.position.set(0, cameraRest.y, approachStartZ);
-    camera.lookAt(...citadelCameraTarget);
-    controlsRef.current?.update();
-  }, [approachStartZ, camera, cameraRest, prefersReducedMotion]);
-
-  useEffect(() => {
-    if (introDriftActive && (!enabled || !canDrift)) {
-      setIntroDriftActive(false);
-    }
-  }, [canDrift, enabled, introDriftActive]);
-
-  useFrame(({ clock }) => {
-    if (
-      !enabled ||
-      !canDrift ||
-      !introDriftActive ||
-      prefersReducedMotion
-    ) {
-      return;
-    }
-
-    introStartedAt.current ??= clock.elapsedTime;
-
-    const elapsed = clock.elapsedTime - introStartedAt.current;
-    const progress = MathUtils.clamp(
-      elapsed / introDriftDurationSeconds,
-      0,
-      1,
-    );
-    const easedProgress = MathUtils.smoothstep(progress, 0, 1);
-    const azimuth =
-      azimuthLimit * introDriftAzimuthRatio * easedProgress;
-    const forwardOffset =
-      MathUtils.lerp(approachStartZ, cameraRest.z, easedProgress) -
-      citadelCameraTarget[2];
-
-    camera.position.set(
-      Math.sin(azimuth) * forwardOffset,
-      cameraRest.y,
-      citadelCameraTarget[2] + Math.cos(azimuth) * forwardOffset,
-    );
-    camera.lookAt(...citadelCameraTarget);
-    controlsRef.current?.update();
-
-    if (progress === 1) {
-      setIntroDriftActive(false);
-    }
-  });
-
-  return (
-    <OrbitControls
-      ref={controlsRef}
-      target={citadelCameraTarget}
-      minDistance={isPortrait ? 118 : 58}
-      maxDistance={isPortrait ? 178 : 132}
-      minAzimuthAngle={-azimuthLimit}
-      maxAzimuthAngle={azimuthLimit}
-      minPolarAngle={
-        isPortrait
-          ? portraitCameraMinPolarAngle
-          : landscapeCameraMinPolarAngle
-      }
-      maxPolarAngle={
-        isPortrait
-          ? portraitCameraMaxPolarAngle
-          : landscapeCameraMaxPolarAngle
-      }
-      enablePan={false}
-      rotateSpeed={0.48}
-      zoomSpeed={0.62}
-      dampingFactor={0.08}
-      enableDamping
-      onStart={() => {
-        setIntroDriftActive(false);
-        onInteractionStart();
-      }}
-      enabled={enabled}
-    />
-  );
-}
-
 export function CitadelScene() {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [movementCueVisible, setMovementCueVisible] = useState(true);
+  const [inside, setInside] = useState(false);
+  const [near, setNear] = useState(false);
+  const hideCue = useCallback(() => setMovementCueVisible(false), []);
   const {
     discoveryState,
     activeLandmarkId,
@@ -202,6 +68,13 @@ export function CitadelScene() {
     return () => window.clearTimeout(timeoutId);
   }, []);
 
+  useEffect(() => {
+    if (near && attendedLandmarkId) {
+      blurLandmark(attendedLandmarkId);
+      unhoverLandmark(attendedLandmarkId);
+    }
+  }, [near, attendedLandmarkId, blurLandmark, unhoverLandmark]);
+
   const handleDismiss = () => {
     const dismissedLandmarkId = activeLandmarkId;
     dismissLandmark();
@@ -220,41 +93,46 @@ export function CitadelScene() {
   return (
     <div className="citadel-experience">
       <SceneCanvas>
-        <CitadelFog />
-        <CitadelLighting />
-        <Stars radius={380} depth={180} count={1700} factor={3} saturation={0} fade speed={0.06} />
-        <CitadelEnvironment
-          reflectionMotionEnabled={!prefersReducedMotion}
-        />
-        <LandmarkInteraction
-          landmarks={citadelLandmarks}
-          discoveryState={discoveryState}
-          attendedLandmarkId={attendedLandmarkId}
-          responseMotionEnabled={!prefersReducedMotion}
-          onAttend={hoverLandmark}
-          onLeave={unhoverLandmark}
-          onActivate={activateLandmark}
-        />
-        <CitadelCameraControls
+        <CitadelThreshold>
+          <CitadelFog />
+          <CitadelLighting />
+          <Stars radius={380} depth={180} count={1700} factor={3} saturation={0} fade speed={0.06} />
+          <CitadelEnvironment
+            reflectionMotionEnabled={!prefersReducedMotion}
+          />
+          {!near && <LandmarkInteraction
+            landmarks={citadelLandmarks}
+            discoveryState={discoveryState}
+            attendedLandmarkId={attendedLandmarkId}
+            responseMotionEnabled={!prefersReducedMotion}
+            onAttend={hoverLandmark}
+            onLeave={unhoverLandmark}
+            onActivate={activateLandmark}
+          />}
+        </CitadelThreshold>
+        <CitadelHall />
+        <CitadelTraversal
           enabled={!activeLandmark}
           canDrift={!activeLandmark && !attendedLandmarkId}
-          prefersReducedMotion={prefersReducedMotion}
-          onInteractionStart={() => setMovementCueVisible(false)}
+          reduced={prefersReducedMotion}
+          onMove={hideCue}
+          onInside={setInside}
+          onNear={setNear}
         />
       </SceneCanvas>
 
       {movementCueVisible && !activeLandmark && (
         <p className="movement-cue" aria-hidden="true">
           <span className="movement-cue__desktop">
-            Drag to look · Scroll to approach
+            Drag to look · Scroll or ↑ ↓ to move
           </span>
           <span className="movement-cue__touch">
-            Drag to look · Pinch to approach
+            Swipe ↑ ↓ to move · ↔ to look
           </span>
         </p>
       )}
 
-      {!activeLandmark && (
+      {!near && !activeLandmark && (
         <DiscoveryPrompt
           landmarks={citadelLandmarks}
           discoveryState={discoveryState}
@@ -272,7 +150,8 @@ export function CitadelScene() {
         />
       )}
 
-      <CitadelSoundscape />
+      <CitadelSoundscape inside={inside} />
+      <p className="sr-only" aria-live="polite">{inside ? "Inside the Citadel. Down arrow to retreat." : "Citadel exterior. Use arrow keys to move and look."}</p>
 
       <p className="sr-only" aria-live="polite">
         {activeLandmark

@@ -6,6 +6,7 @@ type SoundscapeSource = OscillatorNode | AudioBufferSourceNode;
 
 type CitadelSoundscapeGraph = {
   context: AudioContext;
+  enclosure: BiquadFilterNode;
   master: GainNode;
   sources: SoundscapeSource[];
 };
@@ -46,7 +47,11 @@ function createCitadelSoundscape(): CitadelSoundscapeGraph {
 
   master.gain.value = 0;
   master.connect(spatialField);
-  spatialField.connect(context.destination);
+  const enclosure = context.createBiquadFilter();
+  enclosure.type = "lowpass";
+  enclosure.frequency.value = 16000;
+  spatialField.connect(enclosure);
+  enclosure.connect(context.destination);
 
   const addSlowMovement = (
     parameter: AudioParam,
@@ -112,7 +117,7 @@ function createCitadelSoundscape(): CitadelSoundscapeGraph {
   addSlowMovement(noiseFilter.frequency, 0.029, 20);
   addSlowMovement(spatialField.pan, 0.011, 0.12);
 
-  return { context, master, sources };
+  return { context, master, enclosure, sources };
 }
 
 function fadeSoundscape(
@@ -134,13 +139,21 @@ function fadeSoundscape(
   gain.linearRampToValueAtTime(target, now + durationSeconds);
 }
 
-export function CitadelSoundscape() {
+export function CitadelSoundscape({ inside }: { inside: boolean }) {
   const graphRef = useRef<CitadelSoundscapeGraph | null>(null);
   const suspendTimerRef = useRef<number | null>(null);
   const soundEnabledRef = useRef(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [soundAvailable, setSoundAvailable] = useState(true);
   const [announcement, setAnnouncement] = useState("");
+
+  useEffect(() => {
+    const graph = graphRef.current;
+    if (!graph || !soundEnabled) return;
+    graph.enclosure.frequency.setTargetAtTime(
+      inside ? 115 : 16000, graph.context.currentTime, 0.19,
+    );
+  }, [inside, soundEnabled]);
 
   const clearSuspendTimer = () => {
     if (suspendTimerRef.current !== null) {
