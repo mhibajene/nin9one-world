@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel integrated experience — Window 018 accepted
+Citadel Experience Window 019 — The Reflecting Hall
 
 ## Repository Version
 
@@ -90,7 +90,13 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. On 14 December 2026 the Founder approved the three proposed moves for [Window 018 — The Procession](https://github.com/mhibajene/nin9one-world/pull/70). Codex recorded the [agreed moves](https://github.com/mhibajene/nin9one-world/blob/30c51b5151653711491153d76294be2ef84e6eca/docs/governance/FOUNDER_DISPOSITION_CITADEL_018.md) as a scope summary. The window stopped at three moves. Hegel gave NO OBJECTION at `30c51b5`. The Founder accepted 018 as presented at `feeba20` on 14 December 2026. No later window or release is authorized.
+None. Window 019 stopped at 3 of 3 moves for [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_019.md). Hegel gave NO OBJECTION on [#71](https://github.com/mhibajene/nin9one-world/pull/71) at `431b3af`. The Founder [accepted 019 as presented](FOUNDER_DISPOSITION_CITADEL_019.md#founder-acceptance) on 14 December 2026 at `8e14d06`. [Physical phone checks](FOUNDER_REVIEW_CITADEL_EXPERIENCE_019.md#physical-phone-checks) await Founder confirmation of the Vercel upgrade. The Founder [authorized merging #71](FOUNDER_DISPOSITION_CITADEL_019.md#merge-authorization) on 14 December 2026. This decision authorizes no further window or release.
+
+The [019 opening decision](FOUNDER_DISPOSITION_CITADEL_019.md) authorizes the pools, aisle and light in the existing Hall from main `c7348cd`. Keep the Landscape Gate open.
+
+### Window 018 closeout
+
+On 14 December 2026 the Founder approved the three proposed moves for [Window 018 — The Procession](https://github.com/mhibajene/nin9one-world/pull/70). Codex recorded the [agreed moves](https://github.com/mhibajene/nin9one-world/blob/30c51b5151653711491153d76294be2ef84e6eca/docs/governance/FOUNDER_DISPOSITION_CITADEL_018.md) as a scope summary. The window stopped at three moves. Hegel gave NO OBJECTION at `30c51b5`. The Founder accepted 018 as presented at `feeba20` on 14 December 2026. Rehearsal #69 and Window 018 merged at `f56bd43` and `c7348cd` respectively.
 
 The Founder deferred physical phone rehearsal until they confirm the Vercel upgrade is complete. Check the doorway and motion in portrait with reduced motion enabled then. The Landscape Gate stays open.
 

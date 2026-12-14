@@ -112,7 +112,7 @@ export function CitadelScene() {
             onActivate={activateLandmark}
           />}
         </CitadelThreshold>
-        <CitadelHall />
+        <CitadelHall motionEnabled={!prefersReducedMotion} />
         <CitadelTraversal
           enabled={!activeLandmark}
           canDrift={!activeLandmark && !attendedLandmarkId}

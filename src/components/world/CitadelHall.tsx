@@ -1,38 +1,35 @@
+import { HallPools } from "./HallPools";
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, type Group } from "three";
 import { materialLanguage as palette } from "@/data/materials/nin9oneMaterialLanguage";
-import { HallLight, hallVertex } from "./HallLight";
+import { HallLight, HallPlinth, hallVertex, mineral } from "./HallLight";
 import { HallRecess } from "./HallRecess";
 import { HallVault } from "./HallVault";
 import { Stone } from "./CitadelThreshold";
-import { hallBays as bays, hallCentre, hallEnd, hallHeight, hallLength } from "@/data/citadelHall";
+import { aisleWidth, hallBays as bays, hallCentre, hallEnd, hallHeight, hallLength } from "@/data/citadelHall";
 
 const gold = palette.celestialGold;
 
 // A broken highlight on the polished aisle without a second scene render.
 const floorShader = `
 varying vec2 v;
-float grain(vec2 p) {
-  return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);
-}
+${mineral}
 void main() {
-  vec2 p = (v-.5)*vec2(36.,${hallLength.toFixed(1)});
-  float n = grain(floor(p*vec2(37.,112.)));
-  float ripple = grain(floor(p*vec2(1.8,78.)));
-  float x = abs(p.x + (ripple-.5)*.43);
-  float falloff = .14 + pow(v.y,1.4);
-  float streak = exp(-x*2.3) + .32*exp(-x*.52);
-  float edge = exp(-abs(x-9.8)*1.5);
-  float pools = pow(.5+.5*cos((p.y+3.)*.6283),3.);
-  float glint = exp(-abs(x-2.34)*9.) + (.18+pools)*exp(-abs(x-6.)*.65);
-  float reflection = exp(-x*.78)*(.24+.76*ripple) + .09*glint;
-  vec2 joint = abs(fract(p/vec2(4.,3.)+.5)-.5);
-  float seam = smoothstep(.001,.005,min(.5-joint.x,.5-joint.y));
-  vec3 c = vec3(.009,.007,.009) * (.3+n*.65);
-  c += vec3(1.,.47,.105) * (falloff*streak+.11*edge)*(.04+n*n*.75)*(.27+ripple);
-  c += vec3(1.,.55,.22)*reflection*falloff*(.035+.25*n*n);
-  gl_FragColor = vec4(c*(.24+.76*seam),1.);
+  vec2 p = (v-.5)*vec2(${aisleWidth.toFixed(1)},${hallLength.toFixed(1)});
+  float grain = stone(p*vec2(.9,.52));
+  float crack = abs(noise2(p*.93+grain*2.)-.48);
+  float vein = exp(-crack*105.)*smoothstep(.49,.76,grain);
+  float x = abs(p.x+.22*(grain-.5));
+  float light = .19 + .81*v.y;
+  float solar = exp(-x*3.6)+.21*exp(-x*.94);
+  float margin = exp(-abs(x-2.32)*7.);
+  vec2 joint = abs(fract(p/vec2(1.5,3.)+.5)-.5);
+  float seam = smoothstep(.0,.008,min(.5-joint.x,.5-joint.y));
+  vec3 c = vec3(.012,.012,.016)*(.38+grain);
+  c += vec3(1.,.51,.17)*(vein*.26+margin*.062);
+  c += vec3(1.,.61,.29)*solar*light*(.13+grain*grain*.95);
+  gl_FragColor = vec4(c*(.48+.52*seam),1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
@@ -56,7 +53,7 @@ function HallBay({ z }: { z: number }) {
         <group key={side} scale-x={side}>
           <Stone at={[12.8,16,0]} size={[1.6,32,2.2]} color={palette.obsidianMatter.low} />
           <Stone at={[12,18,0]} size={[0.035,15,0.22]} color={gold.trace} />
-          <Stone at={[10,0.5,0]} size={[4.7,1,3.5]} />
+          <HallPlinth />
           <Stone at={[8,1.04,0]} size={[0.08,0.06,3.45]} color={gold.body} />
           <mesh position={[7.9,3,0]} scale={[0.07,1.2,0.07]}>
             <octahedronGeometry args={[1]} />
@@ -95,7 +92,7 @@ function SolarWindow() {
   );
 }
 
-export function CitadelHall() {
+export function CitadelHall({ motionEnabled }: { motionEnabled: boolean }) {
   const hall = useRef<Group>(null);
   useFrame(({camera}) => {
     if (hall.current) hall.current.visible = camera.position.z < 3;
@@ -117,12 +114,13 @@ export function CitadelHall() {
         <group key={side} scale-x={side}>
           <Stone at={[18,hallHeight/2,hallCentre]} size={[1,hallHeight,hallLength]} />
           <Stone at={[2.28,0.09,hallCentre]} size={[0.025,0.01,hallLength]} color={gold.trace} />
-          <Stone at={[2.42,0.09,hallCentre]} size={[0.012,0.01,hallLength]} color={gold.signalWarm} />
           <pointLight position={[5,8,-82]} intensity={420} distance={52} color={gold.halo} />
         </group>
       ))}
+      <HallPools motionEnabled={motionEnabled} />
+      <Stone at={[0,-.04,hallCentre]} size={[aisleWidth,.22,hallLength]} />
       <mesh position={[0,0.08,hallCentre]} rotation-x={-Math.PI/2}>
-        <planeGeometry args={[36,hallLength]} />
+        <planeGeometry args={[aisleWidth,hallLength]} />
         <shaderMaterial vertexShader={hallVertex} fragmentShader={floorShader} />
       </mesh>
       <group scale={[1.25,1.95,1]}>

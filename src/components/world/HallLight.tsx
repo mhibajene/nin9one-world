@@ -8,7 +8,7 @@ void main() {
   gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
 }`;
 
-const mineral = `
+export const mineral = `
 float hash(vec2 p) {
   vec3 q = fract(p.xyx * vec3(.1031,.103,.0973));
   q += dot(q, q.yzx+33.33);
@@ -47,6 +47,34 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
+// Reflected cool light falls away from the waterline.
+const bounce = `
+varying vec2 v;
+${mineral}
+void main() {
+  float grit = noise2(v*vec2(18.,6.));
+  float band = exp(-v.y*3.8)*(.52+grit*.48);
+  gl_FragColor = vec4(vec3(.009,.008,.011)+vec3(.064,.124,.14)*band,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+
+export function HallPlinth() {
+  return (
+    <mesh position={[10,.5,0]}>
+      <boxGeometry args={[4.7,1,3.5]} />
+      <shaderMaterial vertexShader={hallVertex} fragmentShader={bounce} />
+    </mesh>
+  );
+}
+
+const sideLight = `
+varying vec2 v;
+void main() {
+  float wash = pow(1.-v.y,3.)*(.57+.43*cos(v.x*60.32-3.14));
+  gl_FragColor = vec4(.55,.84,.93,wash*.37);
+}`;
+
 // Feathered shafts occupy separate depths so the ribs occlude them on approach.
 const shafts = `
 varying vec2 v;
@@ -57,7 +85,7 @@ void main() {
     + .38*exp(-abs(x+.23)*31.) + .21*exp(-abs(x+.09)*89.);
   float fade = smoothstep(0.,.21,t)*smoothstep(0.,.47,v.y)
     * (1.-smoothstep(.34,.5,abs(v.x-.5)));
-  gl_FragColor = vec4(1.,.62,.28,beam*fade*.105);
+  gl_FragColor = vec4(1.,.62,.28,beam*fade*.16*smoothstep(1.,10.,1./gl_FragCoord.w));
 }`;
 
 export function HallLight() {
@@ -67,6 +95,20 @@ export function HallLight() {
         <planeGeometry args={[36,hallHeight]} />
         <shaderMaterial vertexShader={hallVertex} fragmentShader={wall} />
       </mesh>
+      {[-1,1].map(side => (
+        <mesh key={side} position={[side*17.4,12,48]} rotation-y={-side*Math.PI/2}>
+          <planeGeometry args={[96,24]} />
+          <shaderMaterial transparent depthWrite={false} blending={AdditiveBlending}
+            vertexShader={hallVertex} fragmentShader={sideLight} />
+        </mesh>
+      ))}
+      {[[-2,41,-.24],[3,65,.31]].map(([x,z,angle]) => (
+        <mesh key={z} position={[x,22,z]} rotation-z={angle}>
+          <planeGeometry args={[23,46]} />
+          <shaderMaterial transparent depthWrite={false} blending={AdditiveBlending}
+            vertexShader={hallVertex} fragmentShader={shafts} />
+        </mesh>
+      ))}
       {[-1,1].map(side => (
         <mesh key={side} position={[side*5,15,side===1 ? 13 : 18]} rotation-z={side*.35}>
           <planeGeometry args={[17,30]} />
