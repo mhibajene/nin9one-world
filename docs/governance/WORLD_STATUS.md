@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-MONOLITH-FINISH-001 — Move 3 of 3
+None. Window 016 stopped at three moves. The [016 Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_016.md) awaits Hegel review and Founder acceptance. The Landscape Gate stays open.
 
 The [016 opening decision](FOUNDER_DISPOSITION_CITADEL_016.md) covers entrance geometry, solar composition and stone finish from the Window 015 draft at `ddc0791`.
 
