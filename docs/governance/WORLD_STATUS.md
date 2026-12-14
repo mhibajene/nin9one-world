@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 018 — The Procession
+Citadel integrated experience — Window 018 under review
 
 ## Repository Version
 
@@ -90,13 +90,13 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 018 stopped at three moves. The [018 Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_018.md) awaits Hegel review and Founder acceptance.
+None. On 14 December 2026 the Founder approved the three proposed moves for [Window 018 — The Procession](https://github.com/mhibajene/nin9one-world/pull/70). Codex recorded the [agreed moves](https://github.com/mhibajene/nin9one-world/blob/30c51b5151653711491153d76294be2ef84e6eca/docs/governance/FOUNDER_DISPOSITION_CITADEL_018.md) as a scope summary. The window stopped at three moves. Hegel gave NO OBJECTION at `30c51b5`. Founder acceptance and merge remain pending. No later window or release is authorized.
 
-The [018 opening decision](FOUNDER_DISPOSITION_CITADEL_018.md) follows the [desktop rehearsal and frame measurements in #69](https://github.com/mhibajene/nin9one-world/pull/69). Phone rehearsal remains deferred until the Founder confirms the Vercel upgrade. The Landscape Gate stays open.
+The Founder deferred physical phone rehearsal until they confirm the Vercel upgrade is complete. Check the doorway and motion in portrait with reduced motion enabled then. The Landscape Gate stays open.
 
-### Previous closeout at #68
+### Integrated façade closeout
 
-None. On 14 December 2026 the Founder accepted the [integrated façade](CITADEL_FACADE_REVIEW_014_017.md) and authorized merging [#68](https://github.com/mhibajene/nin9one-world/pull/68) and closing #65–#67 as superseded. Hegel’s CHALLENGE at `3864b4d` remains on record. The Founder will test on a physical phone separately. Frame timing remains outstanding before further stone work. The Landscape Gate stays open. No release or new window is authorized.
+The Founder accepted the [integrated façade](CITADEL_FACADE_REVIEW_014_017.md). [#68](https://github.com/mhibajene/nin9one-world/pull/68) merged at `ca2d11e` and #65–#67 closed as superseded. In the 018 review Hegel confirmed this resolved the stack challenge raised at `3864b4d`. The [desktop rehearsal in #69](https://github.com/mhibajene/nin9one-world/pull/69) measures the pre-018 scene. Its 10 ms medians do not establish rendering headroom.
 
 ## Completed
 
