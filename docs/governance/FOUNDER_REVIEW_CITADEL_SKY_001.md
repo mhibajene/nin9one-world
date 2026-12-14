@@ -1,6 +1,6 @@
 # WORLD-SKY-001 — Upper sky boundary
 
-Class B draft, 14 December 2026. Independent challenge pending.
+Class B draft, 14 December 2026. Hegel reviewed `771f20c`. Founder decision pending.
 
 ## What changed
 
@@ -26,12 +26,20 @@ These are desktop viewport checks. Physical phone, performance and participant e
 
 ## Autonomous moves used
 
-One separately authorized correction. No additional 010 or 011 moves.
+One [separately authorized correction](FOUNDER_DISPOSITION_CITADEL_SKY_001.md). No additional 010 or 011 moves.
+
+## Independent review
+
+Hegel, independent World Steward, reviewed [PR #61](https://github.com/mhibajene/nin9one-world/pull/61) at `771f20c`. The Founder relayed this verdict for that revision.
+
+> NO OBJECTION — continue autonomous execution.
+
+Hegel found a bounded backdrop shader change and attributed the disappearance of the line to Codex’s desktop checks. Hegel requested a separate authorization record and flagged the near-black view at full tilt for Founder judgment. The [disposition](FOUNDER_DISPOSITION_CITADEL_SKY_001.md) records the original authorization.
 
 ## Next direction
 
-Hold for review. Keep the correction with the integrated candidate when preparing a new rehearsal. The earlier rehearsal remains evidence for its own revision.
+The dependency order is #59 → #60 → #61. Check each base before integration. The verdict does not cover the parent drafts or authorize a merge. Keep rehearsal evidence separate by revision.
 
 ## Founder decision
 
-After independent review, decide whether to retain this correction. No merge is authorized.
+From the far exterior stop, press Home, then Page Up twice to check the original seam. Continue pressing Page Up to the limit to judge whether the darkness suits the place or whether some sky should remain visible. Press Home to return. No visual adjustment or merge is authorized by this review.

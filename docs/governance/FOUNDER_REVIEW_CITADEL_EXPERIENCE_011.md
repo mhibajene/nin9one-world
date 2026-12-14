@@ -1,6 +1,6 @@
 # Window 011 — Monumental Interior Scale
 
-Class B draft, 14 December 2026. Hegel’s independent challenge is pending.
+Class B draft, 14 December 2026. The [opening disposition](FOUNDER_DISPOSITION_CITADEL_011.md) records the authorized scope. Hegel’s independent challenge is pending.
 
 ## What changed
 
