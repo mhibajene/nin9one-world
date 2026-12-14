@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 010 — Light on the Approach
+Citadel Experience Window 011 — Monumental Interior Scale
 
 ## Repository Version
 
@@ -24,13 +24,15 @@ Exterior → threshold → Citadel Hall
 
 Bounded agent authority remains governed by [`AGENT_AUTONOMY.md`](AGENT_AUTONOMY.md) and the current Founder disposition.
 
-On 14 December 2026 the Founder accepted [Window 009](FOUNDER_REVIEW_CITADEL_EXPERIENCE_009.md), authorized the merge of [PR #58](https://github.com/mhibajene/nin9one-world/pull/58) at `5345f5a` and opened [Window 010](../vision/CITADEL_MATERIAL_STUDIES.md) for up to three moves. Hegel’s 009 verdict applies to `ddace99`.
+On 14 December 2026 the Founder approved Window 011 following the [Window 010 review draft](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md). Stack the Hall work on `9488462` so [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) remains separate. The Founder endorsed the approach light and ripples. Hegel’s 010 challenge and merge authority remain outstanding.
 
-1. WORLD-OBSIDIAN-001 — distinguish the nearest pair of supports.
-2. WORLD-WATER-001 — soften the reflection edges around a continuous central trace.
-3. WORLD-BASIN-001 — separate the rock banks through light and shade.
+Use the [spatial skill](../skills/nin9one-spatial-experience/SKILL.md). The third Founder mockup guides relative scale, with a long aisle, successive pointed arches and a high solar light above a small, quiet destination. The other two inform vertical light and floor reflections. These are presentation references only.
 
-Use the [spatial skill](../skills/nin9one-spatial-experience/SKILL.md). Preserve the Hall, reversible threshold, discovery, gold accents and canon. No external assets, dependencies, general asset pipeline, auto-merge or release. The Landscape Gate remains open. Keep each revision’s evidence separate.
+1. WORLD-HALL-003 — extend the single Hall, raise the solar window and preserve reversible traversal.
+2. WORLD-VAULT-001 — repeated pointed bays and depth at the far end.
+3. WORLD-HALL-LIGHT-001 — overhead light, atmosphere and broken reflections.
+
+Defer the glass trophy and its meaning. No additional room, recording, new dependency, imported asset, canon change, auto-merge or release. The Landscape Gate remains open.
 
 Window 007 closeout package: [`FOUNDER_REVIEW_CITADEL_EXPERIENCE_007.md`](FOUNDER_REVIEW_CITADEL_EXPERIENCE_007.md). The Founder reports and accepts Hegel's challenge to the proposed gate. The independent review text was not supplied; no broader Window 007 verdict is inferred.
 
@@ -48,7 +50,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 010 stopped at 3/3 on `codex/citadel-010-light-on-the-approach`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md) awaits Hegel’s independent challenge and the Founder’s Class B decision. No further moves or merge authorized.
+WORLD-HALL-003 — Move 1 of 3 on `codex/citadel-011-monumental-hall`.
 
 ## Completed
 
