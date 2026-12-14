@@ -12,7 +12,9 @@ The original portrait endpoint left little room around the solar window. In a ce
 
 ## Current experience
 
-Offline Blender studies show the tower above the ridges and the transition from paired columns into a branching vault. They use the runtime geometry data with simplified surfaces and separate lighting. They cannot demonstrate WebGL appearance, feel, timing or performance. The central question for live review is whether the entrance remains legible beneath the taller silhouette and the Hall still feels intimate at its centre.
+The spires stand out against the sun. From across Black Water, the gold mark draws the eye first and the doorway beneath it is faint. On approach, the gold edges of the causeway lead directly to the opening and the fluted supports become distinct. The layered ridges give the landscape depth, though their angular repetition is still conspicuous beside the more detailed facade.
+
+The crossing is the strongest moment. Successive dark frames reveal the solar window before the full height of the Hall comes into view. The window echoes the exterior sun and the mark above the door. Looking up reveals the branching ribs, while the centred view keeps the window close enough for the Hall to feel intimate.
 
 The forms are atmospheric. No new lore, room, music, game systems or dependency. The architectural references informed proportions only. The Blender experiment is one original GLB with 2,416 triangles, repeated twelve times in three material batches. The underlying entrance remains available if the model fails to load.
 
@@ -22,7 +24,9 @@ Base 29bef84 (Window 008, PR #57). Branch codex/citadel-009-monumentality. Final
 
 - Local TypeScript, production build and diff checks passed. Three.js parsed the GLB and Blender reimported it. Checked 5,120 terrain triangles, 120 stone segments and 36 seam transforms offline.
 - Simulated inputs exercised arrow approach, wheel retreat, vertical swipe, tilt and recentring in landscape and portrait with reduced motion on and off. This does not establish device usability.
-- Saved browser permissions denied the local preview, including a Founder-approved retry. No integrated Window 009 browser render was observed. Verify shader compilation, material visibility, entrance contrast, discovery, passage, high-angle framing, gesture handling and frame stability on real devices. The Landscape Gate and participant observation remain outstanding.
+- Earlier attempts were blocked by browser permissions. On 14 December 2026, Codex inspected the live WebGL development preview at `http://127.0.0.1:3149/citadel` from checkout `37343a2` (runtime `938bba0`). The separate Blender studies used simplified surfaces and lighting.
+- Keyboard approach, crossing, retreat, Page Up and Page Down tilt, and Home recentring worked. The Citadel reflection opened and returned to the exterior. At 390 × 844 the centred outer ring occupied about two thirds of the viewport width without clipping. At 1100 × 620 the side supports framed the window and the upward view exposed the branching vault.
+- No console errors appeared during inspection. Three.js warned that it substituted `PCFShadowMap` for deprecated `PCFSoftShadowMap`. Physical touch gestures, sustained frame stability and participant experience remain unverified.
 
 ## Autonomous moves used
 
@@ -32,11 +36,11 @@ Base 29bef84 (Window 008, PR #57). Branch codex/citadel-009-monumentality. Final
 
 ## Next direction
 
-Stop for independent challenge, integrated visual review and Founder disposition. Preserve the actual post-sprint build identity for observation. No next window is open.
+Retain the architectural proportions and the sequence of the Hall reveal. **The Landscape Gate remains open.** Participant observation should check whether visitors find the entrance from a distance and perceive depth in the surrounding terrain. Record the build used for each observation and keep revisions separate. No next window is open.
 
 ## Founder decision
 
-Decide whether the proportions preserve the Hall direction after visual review and independent challenge. Keep the PR unmerged until then.
+After Hegel’s independent review, decide whether to retain these proportions. Keep [PR #58](https://github.com/mhibajene/nin9one-world/pull/58) unmerged pending that review and the Founder’s Class B decision.
 
 ## Independent review
 
