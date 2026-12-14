@@ -1,5 +1,7 @@
 import { useMemo } from "react";
+import { useThree } from "@react-three/fiber";
 import { Color } from "three";
+import { materialLanguage } from "@/data/materials/nin9oneMaterialLanguage";
 
 // Offset each crest in depth so the banks separate on approach.
 const banks = [
@@ -58,19 +60,30 @@ function buildBanks() {
 
 export function CitadelBasin() {
   const banks = useMemo(buildBanks, []);
+  const far = useThree(state => state.camera.far);
+  const skyUniforms = useMemo(() => ({
+    backgroundColor: { value: new Color(materialLanguage.obsidianMatter.base) },
+    farDistance: { value: far },
+  }), [far]);
   return (
     <>
       <mesh position={[0, 48, -235]}>
         <planeGeometry args={[940, 610]} />
         <shaderMaterial
+          uniforms={skyUniforms}
           vertexShader={`
             varying vec2 p;
+            varying vec2 skyUv;
             void main() {
+              skyUv = uv;
               p = position.xy + vec2(0.,48.);
               gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
             }`}
           fragmentShader={`
             varying vec2 p;
+            varying vec2 skyUv;
+            uniform vec3 backgroundColor;
+            uniform float farDistance;
             float hash(vec2 q) {
               vec3 v = fract(q.xyx * .1031);
               v += dot(v, v.yzx + 33.33);
@@ -91,6 +104,13 @@ export function CitadelBasin() {
                 vec3(.62,.27,.071) * (light*light + .45*rim) * (.33+mist);
               gl_FragColor = vec4(sky,1.);
               #include <tonemapping_fragment>
+              // Match the unlit clear colour before the top, sides or far
+              // plane can cut through the sky during a high, off-axis look.
+              float top = smoothstep(.79, .98, skyUv.y);
+              float side = smoothstep(.40, .49, abs(skyUv.x - .5));
+              float depth = 1.0 / (gl_FragCoord.w * farDistance);
+              float fade = max(max(top, side), smoothstep(.88, .98, depth));
+              gl_FragColor.rgb = mix(gl_FragColor.rgb, backgroundColor, fade);
               #include <colorspace_fragment>
             }`}
         />
