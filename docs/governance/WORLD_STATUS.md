@@ -50,7 +50,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-SCALE-001 — Move 1 of 3.
+WORLD-ARCHITECTURE-001 — Move 2 of 3. WORLD-SCALE-001 implemented. Checked the opening projections at desktop and portrait sizes.
 
 ## Completed
 

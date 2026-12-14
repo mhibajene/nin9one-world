@@ -1,5 +1,6 @@
 "use client";
 
+import { CitadelBasin } from "./CitadelBasin";
 import { CitadelApproach } from "./CitadelApproach";
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -564,17 +565,17 @@ function WaterPlane({ motionEnabled }: { motionEnabled: boolean }) {
 
 function CelestialBody() {
   return (
-    <group position={[0, 28, -92]}>
+    <group position={[0, 39, -92]}>
       <mesh>
-        <circleGeometry args={[30, 128]} />
-        <CelestialGoldMaterial color={materialLanguage.celestialGold.body} opacity={0.88} />
+        <circleGeometry args={[40, 128]} />
+        <CelestialGoldMaterial color={materialLanguage.celestialGold.halo} opacity={0.94} />
       </mesh>
       <mesh position={[0, 0, -0.04]}>
-        <circleGeometry args={[38, 128]} />
+        <circleGeometry args={[51, 128]} />
         <meshBasicMaterial color={materialLanguage.celestialGold.halo} transparent opacity={0.18} depthWrite={false} fog={false} />
       </mesh>
       <mesh position={[0, 0, -0.08]}>
-        <circleGeometry args={[55, 128]} />
+        <circleGeometry args={[70, 128]} />
         <meshBasicMaterial color={materialLanguage.celestialGold.reflection} transparent opacity={0.055} depthWrite={false} fog={false} />
       </mesh>
     </group>
@@ -784,61 +785,65 @@ function SolariBanner({ position, rotation, scale, symbolScale, opacity }: Solar
 function CentralCitadel() {
   return (
     <group position={[0, -0.05, -18]}>
-      {citadelMasses.map((mass) => (
-        <mesh key={`${mass.geometry}-${mass.position.join("-")}`} position={mass.position} castShadow receiveShadow={mass.receiveShadow}>
-          {mass.geometry === "cylinder" ? (
-            <cylinderGeometry args={mass.args as [number, number, number, number]} />
-          ) : (
-            <coneGeometry args={mass.args as [number, number, number]} />
-          )}
-          <ObsidianMatterMaterial
-            color={mass.color}
-            roughness={mass.roughness}
-            metalness={mass.metalness}
-          />
-        </mesh>
-      ))}
+      <group scale={[1.42, 1.59, 1]}>
+        {citadelMasses.map((mass) => (
+          <mesh key={`${mass.geometry}-${mass.position.join("-")}`} position={mass.position} castShadow receiveShadow={mass.receiveShadow}>
+            {mass.geometry === "cylinder" ? (
+              <cylinderGeometry args={mass.args as [number, number, number, number]} />
+            ) : (
+              <coneGeometry args={mass.args as [number, number, number]} />
+            )}
+            <ObsidianMatterMaterial
+              color={mass.color}
+              roughness={mass.roughness}
+              metalness={mass.metalness}
+            />
+          </mesh>
+        ))}
 
-      {citadelMasses.map((mass) => (
-        <mesh
-          key={`rim-${mass.geometry}-${mass.position.join("-")}`}
-          position={mass.position}
-          scale={[1.026, 1.012, 1.026]}
-          renderOrder={1}
-        >
-          {mass.geometry === "cylinder" ? (
-            <cylinderGeometry args={mass.args as [number, number, number, number]} />
-          ) : (
-            <coneGeometry args={mass.args as [number, number, number]} />
-          )}
-          <CelestialGoldRimMaterial opacity={mass.position[1] > 20 ? 0.04 : 0.075} />
-        </mesh>
-      ))}
+        {citadelMasses.map((mass) => (
+          <mesh
+            key={`rim-${mass.geometry}-${mass.position.join("-")}`}
+            position={mass.position}
+            scale={[1.026, 1.012, 1.026]}
+            renderOrder={1}
+          >
+            {mass.geometry === "cylinder" ? (
+              <cylinderGeometry args={mass.args as [number, number, number, number]} />
+            ) : (
+              <coneGeometry args={mass.args as [number, number, number]} />
+            )}
+            <CelestialGoldRimMaterial opacity={mass.position[1] > 20 ? 0.04 : 0.075} />
+          </mesh>
+        ))}
 
-      {verticalAccents.map(({ position, radius, height }) => (
-        <mesh key={position.join("-")} position={position} castShadow>
-          <coneGeometry args={[radius, height, 7]} />
-          <ObsidianMatterMaterial
-            color={materialLanguage.obsidianMatter.low}
-            roughness={0.58}
-            metalness={0.35}
-            transparent={position[1] > 16}
-            opacity={position[1] > 16 ? 0.68 : 0.92}
-          />
-        </mesh>
-      ))}
+        {verticalAccents.map(({ position, radius, height }) => (
+          <mesh key={position.join("-")} position={position} castShadow>
+            <coneGeometry args={[radius, height, 7]} />
+            <ObsidianMatterMaterial
+              color={materialLanguage.obsidianMatter.low}
+              roughness={0.58}
+              metalness={0.35}
+              transparent={position[1] > 16}
+              opacity={position[1] > 16 ? 0.68 : 0.92}
+            />
+          </mesh>
+        ))}
 
-      {solariGoldVeins.map((vein) => (
-        <GoldVeinInlay key={`vein-${vein.position.join("-")}`} {...vein} />
-      ))}
+        {solariGoldVeins.map((vein) => (
+          <GoldVeinInlay key={`vein-${vein.position.join("-")}`} {...vein} />
+        ))}
 
-      {illuminatedSeams.map((seam) => (
-        <GoldVeinInlay key={`seam-${seam.position.join("-")}`} {...seam} />
-      ))}
+        {illuminatedSeams.map((seam) => (
+          <GoldVeinInlay key={`seam-${seam.position.join("-")}`} {...seam} />
+        ))}
 
-      {solarMarks.map((mark) => (
-        <SolariSigil key={`mark-${mark.position.join("-")}`} {...mark} />
-      ))}
+        {solarMarks.map((mark) => (
+          <group key={mark.position.join("-")} position={mark.position} scale={[1 / 1.42, 1 / 1.59, 1]}>
+            <SolariSigil {...mark} position={[0, 0, 0]} scale={mark.scale * 1.35} />
+          </group>
+        ))}
+      </group>
 
       {solariObelisks.map((obelisk) => (
         <SolariObelisk key={`obelisk-${obelisk.position.join("-")}`} {...obelisk} />
@@ -1103,6 +1108,7 @@ export function CitadelEnvironment({
 }) {
   return (
     <group>
+      <CitadelBasin />
       <CelestialBody />
       <WaterPlane motionEnabled={reflectionMotionEnabled} />
       <HorizonInterestLayer />

@@ -127,7 +127,7 @@ export function CitadelTraversal({
     const y = math.lerp(1.85, portrait ? 1.1 : 0.85, distant);
     const x = 1.8 * Math.sin(p.intro*0.15) * distant;
     camera.position.set(x,y,z);
-    const elevation = math.lerp(0.07 + 0.15 * math.smoothstep(-z, 5, 27),Math.atan2(21-y,z+18),math.smoothstep(z,14,52));
+    const elevation = math.lerp(0.07 + 0.15 * math.smoothstep(-z, 5, 27),Math.atan2(28-y,z+18),math.smoothstep(z,14,77));
     const turn = math.lerp(0.62,0.16,distant);
     camera.rotation.set(elevation+p.pitch, Math.atan2(x,Math.max(1,z+18))+p.yaw*turn,0,"YXZ");
     if (p.inside !== (z < 3)) {
