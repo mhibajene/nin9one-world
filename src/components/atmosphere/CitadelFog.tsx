@@ -174,17 +174,18 @@ function createParticlePositions(count: number) {
   return positions;
 }
 
-function AmbientParticles() {
+type MotionProps = { motionEnabled: boolean };
+
+function AmbientParticles({ motionEnabled }: MotionProps) {
   const pointsRef = useRef<Points>(null);
   const positions = useMemo(() => createParticlePositions(420), []);
 
   useFrame(({ clock }) => {
-    const elapsed = clock.getElapsedTime();
-
-    if (!pointsRef.current) {
+    if (!motionEnabled || !pointsRef.current) {
       return;
     }
 
+    const elapsed = clock.getElapsedTime();
     pointsRef.current.position.x = Math.sin(elapsed * 0.08) * 1.15;
     pointsRef.current.position.y = Math.sin(elapsed * 0.05) * 0.35;
     pointsRef.current.rotation.y = Math.sin(elapsed * 0.035) * 0.045;
@@ -207,7 +208,7 @@ function AmbientParticles() {
   );
 }
 
-export function CitadelFog() {
+export function CitadelFog({ motionEnabled }: MotionProps) {
   const scene = useThree((state) => state.scene);
 
   useEffect(() => {
@@ -223,7 +224,7 @@ export function CitadelFog() {
     <>
       <HazeCurtains />
       <LowMistBanks />
-      <AmbientParticles />
+      <AmbientParticles motionEnabled={motionEnabled} />
     </>
   );
 }

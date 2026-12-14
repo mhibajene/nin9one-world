@@ -142,7 +142,7 @@ export function CitadelTraversal({
   useFrame(({ camera, size }, delta) => {
     const p = path.current;
     const dt = Math.min(delta, 0.08);
-    if (p.drifting && reduced) p.z = p.target = 92;
+    if (p.drifting && reduced && p.intro === 0) p.z = p.target = 92;
     if (!enabled || !canDrift || reduced) p.drifting = false;
     if (p.drifting) {
       p.intro += dt;

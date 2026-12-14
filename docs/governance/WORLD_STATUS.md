@@ -86,7 +86,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-ORIENTATION-001 — Move 2 of 3 on `codex/citadel-013-look-and-return`.
+WORLD-MOTION-001 — Move 3 of 3 on `codex/citadel-013-look-and-return`.
 
 ## Completed
 

@@ -2,7 +2,7 @@
 
 import { Stars } from "@react-three/drei";
 import { CitadelTraversal } from "./CitadelTraversal";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { CitadelHall } from "@/components/world/CitadelHall";
 import { CitadelThreshold } from "@/components/world/CitadelThreshold";
@@ -22,20 +22,20 @@ import { useLandmarkDiscovery } from "@/systems/discovery/useLandmarkDiscovery";
 
 const movementCueDurationMilliseconds = 8000;
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotionPreference(update: () => void) {
+  const media = window.matchMedia(reducedMotionQuery);
+  media.addEventListener("change", update);
+  return () => media.removeEventListener("change", update);
+}
+
 function usePrefersReducedMotion() {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
-
-    updatePreference();
-    mediaQuery.addEventListener("change", updatePreference);
-
-    return () => mediaQuery.removeEventListener("change", updatePreference);
-  }, []);
-
-  return prefersReducedMotion;
+  return useSyncExternalStore(
+    subscribeToMotionPreference,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => true,
+  );
 }
 
 export function CitadelScene() {
@@ -96,9 +96,9 @@ export function CitadelScene() {
     <div className="citadel-experience">
       <SceneCanvas>
         <CitadelThreshold>
-          <CitadelFog />
+          <CitadelFog motionEnabled={!prefersReducedMotion} />
           <CitadelLighting />
-          <Stars radius={380} depth={180} count={1700} factor={3} saturation={0} fade speed={0.06} />
+          <Stars radius={380} depth={180} count={1700} factor={3} saturation={0} fade speed={prefersReducedMotion ? 0 : 0.06} />
           <CitadelEnvironment
             reflectionMotionEnabled={!prefersReducedMotion}
           />
