@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-LIGHT-019 — Move 3 of 3
+None. Window 019 stopped at 3 of 3 moves for [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_019.md). Hegel review and Founder acceptance are pending. No further window, merge or release is authorized.
 
 The [019 opening decision](FOUNDER_DISPOSITION_CITADEL_019.md) authorizes the pools, aisle and light in the existing Hall from main `c7348cd`. Keep the Landscape Gate open.
 
