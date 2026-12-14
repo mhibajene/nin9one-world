@@ -847,7 +847,7 @@ Move 1 defined on 2026-09-05 under the Founder disposition; observation and the 
 
 ## Upcoming
 
-The [five route checks and device rehearsal](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md) precede visitor observation. Participant evidence remains outstanding.
+The [desktop rehearsal at 12dc07b](../validation/CITADEL_REHEARSAL_12dc07b.md) covered all five route checks and reproduced the sky edge. Physical phone, reduced-motion and uninvolved visitor evidence remain outstanding. Follow the [integrated experience plan](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md) before freezing a candidate.
 
 1. WORLD-READINESS-002: conduct the authorized first-contact observation when uninvolved participants and verified access are available. Preserve the experience throughout the batch.
 2. WORLD-READINESS-003: synthesize the collected evidence and counterexamples for Founder review, recommending only PASS, PASS WITH ONE BOUNDED CORRECTION, or NOT YET. Distinguish missing evidence from observed failure.
