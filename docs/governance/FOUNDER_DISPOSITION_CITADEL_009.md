@@ -4,4 +4,4 @@ On 14 December 2026, the Founder confirmed prior approval for one bounded Blende
 
 This resolves the question Hegel raised when reviewing [PR #58](https://github.com/mhibajene/nin9one-world/pull/58) at `ddace99`. The [Window 008 restriction](FOUNDER_DISPOSITION_CITADEL_008.md) on a general Blender pipeline remains in force. This decision has no canon effect and authorizes no additional assets, dependencies or implementation moves.
 
-Window 009 remains at three moves of three. The Landscape Gate stays open. The Founder’s Class B decision on the [completed experience](FOUNDER_REVIEW_CITADEL_EXPERIENCE_009.md) and permission to merge remain pending.
+The Founder subsequently accepted Window 009 at three moves of three, authorized the merge of PR #58 and opened Window 010 on 14 December 2026. The Landscape Gate remains open.
