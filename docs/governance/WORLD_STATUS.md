@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 011 — Monumental Interior Scale
+Citadel Experience Window 012 — The Expanse
 
 ## Repository Version
 
@@ -31,6 +31,16 @@ On 14 December 2026 the Founder approved Window 011 following the [Window 010 re
 The [Founder’s 14 December decision](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md) amends exterior-first sequencing for separately approved work on the existing Hall during this build period. Additional rooms are outside scope. The Landscape Gate remains open.
 
 Rehearse one continuous route from fresh entry through exterior discovery, the reversible threshold and the Hall viewing stop, then back outside. Target a freeze on 11 January 2027. By 25 January, freeze one identified candidate for uninvolved visitors or return outstanding gaps to the Founder. The schedule grants no new moves, merge or release.
+
+### Window 012 — The Expanse
+
+On 14 December 2026 the Founder approved proceeding with three exterior moves while Hegel catches up on draft reviews. The starting point is [PR #61](https://github.com/mhibajene/nin9one-world/pull/61) at `771f20c`. The earlier drafts retain their own review and acceptance requirements. No verdict is inferred.
+
+1. WORLD-EXPANSE-001 — use geological scale to frame the Citadel.
+2. WORLD-EXPANSE-002 — reveal peripheral silhouettes through movement.
+3. WORLD-EXPANSE-003 — connect the layers through atmospheric distance.
+
+The third exterior mockup guides the scale relationship across Black Water. Treat distant forms as atmospheric. Preserve the causeway as the only route, the repaired sky, the Hall, controls and discovery. No new locations, canon, assets, dependencies, merge or release. The Landscape Gate stays open.
 
 ### Window 011 scope
 
@@ -58,7 +68,9 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. On 14 December 2026 the Founder authorized one bounded upper sky correction on the integrated draft at `10a865b`. [WORLD-SKY-001](FOUNDER_REVIEW_CITADEL_SKY_001.md) stopped after that correction at runtime `439fb50`. Independent review and Class B acceptance remain pending. No merge or further window authorized.
+WORLD-EXPANSE-001 — Move 1 of 3 on `codex/citadel-012-expanse`.
+
+On 14 December 2026 the Founder authorized one bounded upper sky correction on the integrated draft at `10a865b`. [WORLD-SKY-001](FOUNDER_REVIEW_CITADEL_SKY_001.md) stopped after that correction at runtime `439fb50`. Independent review and Class B acceptance remain pending. The correction granted no merge authority.
 
 Window 011 stopped at 3/3 on `codex/citadel-011-monumental-hall`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_011.md) awaits Hegel’s independent challenge and the Founder’s Class B decision. No additional 011 moves or merge authorized.
 
