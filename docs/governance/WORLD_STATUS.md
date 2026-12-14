@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-FACADE-001 — Move 1 of 3
+WORLD-SOLAR-RELIEF-001 — Move 2 of 3
 
 The [015 opening decision](FOUNDER_DISPOSITION_CITADEL_015.md) covers the façade, solar relief and material response on `codex/citadel-015-celestial-facade`. Preserve the entrance scale and passage.
 
