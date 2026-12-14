@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel integrated experience — rehearsal and observation
+Citadel Experience Window 013 — Look and Return
 
 ## Repository Version
 
@@ -41,6 +41,14 @@ The Founder selected faint atmospheric detail at maximum tilt after the sky boun
 The [Founder’s 14 December decision](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md) amends exterior-first sequencing for separately approved work on the existing Hall during this build period. Additional rooms are outside scope. The Landscape Gate remains open.
 
 Rehearse one continuous route from fresh entry through exterior discovery, the reversible threshold and the Hall viewing stop, then back outside. Target a freeze on 11 January 2027. By 25 January, freeze one identified candidate for uninvolved visitors or return outstanding gaps to the Founder. The schedule grants no new moves, merge or release.
+
+### Window 013 — Look and Return
+
+The [opening record](FOUNDER_DISPOSITION_CITADEL_013.md) covers the Founder’s authorization to start and Codex’s selected scope from `b5ab247`.
+
+1. WORLD-TOUCH-001 — exterior and Hall tilt with two fingers, preserving pinch and one-finger travel.
+2. WORLD-ORIENTATION-001 — restore the forward view at the current distance without requiring a keyboard.
+3. WORLD-MOTION-001 — respect reduced motion across the opening and ambient effects.
 
 ### Window 012 — The Expanse
 
@@ -78,7 +86,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Windows 010, 011 and 012 each stopped at three moves. The two sky adjustments each used one separate authorization. No new ticket is active.
+WORLD-TOUCH-001 — Move 1 of 3 on `codex/citadel-013-look-and-return`.
 
 ## Completed
 
