@@ -2,7 +2,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import { MathUtils as math } from "three";
 
-const nearLimit = -24;
+import { hallStop as nearLimit } from "@/data/citadelHall";
 const farLimit = 112;
 
 export function CitadelTraversal({
@@ -141,7 +141,7 @@ export function CitadelTraversal({
     const x = 1.8 * Math.sin(p.intro * 0.15) * distant;
     camera.position.set(x, y, z);
     const elevation = math.lerp(
-      0.07 + 0.19 * interior,
+      0.07 + 0.21 * interior + 0.095 * math.smoothstep(-p.z, 24, -nearLimit),
       Math.atan2(28 - y, z + 18),
       math.smoothstep(z, 14, 77),
     );

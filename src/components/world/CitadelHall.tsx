@@ -5,8 +5,10 @@ import { materialLanguage as palette } from "@/data/materials/nin9oneMaterialLan
 import { HallVault } from "./HallVault";
 import { Stone } from "./CitadelThreshold";
 
+import { hallBays as bays, hallCentre, hallEnd, hallHeight, hallLength } from "@/data/citadelHall";
+
 const gold = palette.celestialGold;
-const bays = [-10,-16,-22,-28,-34,-40];
+
 const vertexShader = `
 varying vec2 v;
 void main() {
@@ -21,7 +23,7 @@ float grain(vec2 p) {
   return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);
 }
 void main() {
-  vec2 p = (v-.5)*vec2(30.,40.);
+  vec2 p = (v-.5)*vec2(36.,96.);
   float n = grain(floor(p*vec2(37.,112.)));
   float ripple = grain(floor(p*vec2(1.8,78.)));
   float x = abs(p.x + (ripple-.5)*.43);
@@ -70,7 +72,7 @@ function HallBay({ z }: { z: number }) {
 
 function SolarWindow() {
   return (
-    <group position={[0,6,-45]}>
+    <group position={[0,29,hallEnd+1.5]}>
       <mesh position-z={0.3}>
         <planeGeometry args={[25,25]} />
         <shaderMaterial transparent blending={AdditiveBlending} depthWrite={false}
@@ -104,29 +106,31 @@ export function CitadelHall() {
     const positions = new Float32Array(1100*3);
     for (let i=0; i<positions.length; i+=3) {
       positions[i] = 10*Math.sin(i*11.18);
-      positions[i+1] = 29*Math.abs(Math.sin(i*0.33));
-      positions[i+2] = -27+18*Math.cos(i*0.891);
+      positions[i+1] = 58*Math.abs(Math.sin(i*0.33));
+      positions[i+2] = hallCentre+(hallLength/2-2)*Math.cos(i*0.891);
     }
     return positions;
   }, []);
   return (
     <group ref={hall}>
-      <Stone at={[0,17,-47]} size={[31,36,1]} color={palette.atmosphericMatter.warmHaze} />
-      <Stone at={[0,35,-27]} size={[31,1,40]} />
+      <Stone at={[0,hallHeight/2,hallEnd]} size={[37,hallHeight,1]} color={palette.atmosphericMatter.warmHaze} />
+      <Stone at={[0,hallHeight,hallCentre]} size={[37,1,hallLength]} />
       {[-1,1].map(side => (
         <group key={side} scale-x={side}>
-          <Stone at={[14,17,-27]} size={[1,36,40]} />
-          <Stone at={[2.28,0.09,-27]} size={[0.025,0.01,38]} color={gold.trace} />
-          <Stone at={[2.42,0.09,-27]} size={[0.012,0.01,38]} color={gold.signalWarm} />
-          <pointLight position={[5,6,-30]} intensity={360} distance={29} color={gold.halo} />
+          <Stone at={[18,hallHeight/2,hallCentre]} size={[1,hallHeight,hallLength]} />
+          <Stone at={[2.28,0.09,hallCentre]} size={[0.025,0.01,hallLength]} color={gold.trace} />
+          <Stone at={[2.42,0.09,hallCentre]} size={[0.012,0.01,hallLength]} color={gold.signalWarm} />
+          <pointLight position={[5,8,-76]} intensity={420} distance={52} color={gold.halo} />
         </group>
       ))}
-      <mesh position={[0,0.08,-28]} rotation-x={-Math.PI/2}>
-        <planeGeometry args={[30,40]} />
+      <mesh position={[0,0.08,hallCentre]} rotation-x={-Math.PI/2}>
+        <planeGeometry args={[36,hallLength]} />
         <shaderMaterial vertexShader={vertexShader} fragmentShader={floorShader} />
       </mesh>
-      <HallVault bays={bays} />
-      {bays.map(z => <HallBay key={z} z={z} />)}
+      <group scale={[1.25,1.95,1]}>
+        <HallVault bays={bays} />
+        {bays.map(z => <HallBay key={z} z={z} />)}
+      </group>
       <SolarWindow />
       <points>
         <bufferGeometry>
