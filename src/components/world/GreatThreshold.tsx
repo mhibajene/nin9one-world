@@ -27,14 +27,14 @@ const courses: Course[] = [
 
 // Sweep a stepped section around two pointed curves in one draw call.
 // The feet spread toward the water, the crown leans back into the tower.
-function portalGeometry() {
+function portalGeometry(section: Course[]) {
   const positions: number[] = [];
   const colours: number[] = [];
   const profile: number[] = [];
   const indices: number[] = [];
   const steps = 48;
   for (const side of [-1, 1]) {
-    courses.forEach(([width, height, depth, finish], row) => {
+    section.forEach(([width, height, depth, finish], row) => {
       const colour = new Color(finish);
       for (let i = 0; i <= steps; i++) {
         const t = i / steps;
@@ -109,7 +109,7 @@ const fragment = `
 `;
 
 export function GreatThreshold() {
-  const geometry = useMemo(portalGeometry, []);
+  const geometry = useMemo(() => portalGeometry(courses), []);
   return (
     <mesh geometry={geometry}>
       <shaderMaterial vertexColors side={DoubleSide} vertexShader={vertex} fragmentShader={fragment} />
@@ -117,6 +117,30 @@ export function GreatThreshold() {
         <torusGeometry args={[1.85,0.095,8,96]} />
         <meshStandardMaterial color={palette.celestialGold.trace} metalness={0.55} roughness={0.39} />
       </mesh>
+    </mesh>
+  );
+}
+
+// Contract the vault in successive bays. Keep a low glint at the foot of
+// each rib so the route remains legible while the Hall is still concealed.
+const passage: Course[] = [[1.91, 8.4, 3.9, stone.base]];
+for (let i = 0; i < 7; i++) {
+  const z = 3.5 - i * 1.9;
+  const h = 8 - i * 0.54;
+  passage.push(
+    [1.98, h, z, stone.upper],
+    [1.85, h - 0.22, z - 0.12, stone.edge],
+    [1.82, h - 0.28, z - 0.16, i === 0 ? "#82512c" : "#392416"],
+    [1.82, h - 0.28, z - 0.22, stone.mid],
+    [1.98, h, z - 0.32, stone.base],
+  );
+}
+
+export function PassageVault() {
+  const geometry = useMemo(() => portalGeometry(passage), []);
+  return (
+    <mesh geometry={geometry}>
+      <meshBasicMaterial vertexColors side={DoubleSide} />
     </mesh>
   );
 }

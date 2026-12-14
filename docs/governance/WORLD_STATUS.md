@@ -78,7 +78,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-RELIEF-001 — Move 2 of 3
+WORLD-PASSAGE-001 — Move 3 of 3
 
 The [Window 014 disposition](FOUNDER_DISPOSITION_CITADEL_014.md) authorizes entrance scale, relief and the dark crossing on `codex/citadel-014-great-threshold` from main `b5ab247`. [Window 013](https://github.com/mhibajene/nin9one-world/pull/64) remains under separate review. The Landscape Gate stays open.
 
