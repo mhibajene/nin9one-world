@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-PIER-LIGHT-017 — Move 3 of 3
+None. Window 017 stopped at three moves. The [017 Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_017.md) awaits Hegel review and Founder acceptance. The Landscape Gate stays open.
 
 The [017 opening decision](FOUNDER_DISPOSITION_CITADEL_017.md) covers uneven pier groups, angular supports and selective illumination around the fixed centreline.
 
