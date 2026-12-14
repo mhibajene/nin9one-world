@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel integrated experience — rehearsal and observation
+Citadel integrated experience — development paused
 
 ## Repository Version
 
@@ -45,6 +45,8 @@ The [Founder’s 14 December decision](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EX
 Rehearse one continuous route from fresh entry through exterior discovery, the reversible threshold and the Hall viewing stop, then back outside. Target a freeze on 11 January 2027. By 25 January, freeze one identified candidate for uninvolved visitors or return outstanding gaps to the Founder. The schedule grants no new moves, merge or release.
 
 ### Window 013 — Look and Return
+
+Window 013 stopped at 3 of 3 moves on `codex/citadel-013-look-and-return`. The [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_013.md) records Hegel’s NO OBJECTION on [#64](https://github.com/mhibajene/nin9one-world/pull/64) at `af046d3`. On 14 December 2026 the Founder [accepted the scope and authorized merging #64](FOUNDER_DISPOSITION_CITADEL_013.md#founder-acceptance). The Founder will test on a physical phone separately. The Landscape Gate remains open.
 
 The [opening record](FOUNDER_DISPOSITION_CITADEL_013.md) covers the Founder’s authorization to start and Codex’s selected scope from `b5ab247`.
 
@@ -88,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 013 stopped at 3 of 3 moves on `codex/citadel-013-look-and-return`. The [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_013.md) records Hegel’s NO OBJECTION on [#64](https://github.com/mhibajene/nin9one-world/pull/64) at `af046d3`. On 14 December 2026 the Founder [accepted the scope and authorized merging #64](FOUNDER_DISPOSITION_CITADEL_013.md#founder-acceptance). The Founder will test on a physical phone separately. The Landscape Gate remains open.
+None. On 14 December 2026 the Founder accepted the [integrated façade](CITADEL_FACADE_REVIEW_014_017.md) and authorized merging [#68](https://github.com/mhibajene/nin9one-world/pull/68) and closing #65–#67 as superseded. Hegel’s CHALLENGE at `3864b4d` remains on record. The Founder will test on a physical phone separately. Frame timing remains outstanding before further stone work. The Landscape Gate stays open. No release or new window is authorized.
 
 ## Completed
 

@@ -1,3 +1,4 @@
+import { GreatThreshold, PassageVault } from "./GreatThreshold";
 import { useFrame } from "@react-three/fiber";
 import { useRef, type ReactNode } from "react";
 import { MathUtils, type Group, type MeshBasicMaterial } from "three";
@@ -22,34 +23,34 @@ export function Stone({
 export function CitadelThreshold({ children }: { children: ReactNode }) {
   const outside = useRef<Group>(null);
   const shade = useRef<MeshBasicMaterial>(null);
+  const veil = useRef<MeshBasicMaterial>(null);
   useFrame(({camera}) => {
     // The passage masks the solid exterior blockout before it leaves view.
     const z = camera.position.z;
     if (outside.current) outside.current.visible = z >= 3;
     if (shade.current) shade.current.opacity = MathUtils.smoothstep(z, 0.6, 3);
+    // Reveal the aisle over the remaining passage, reversible at any speed.
+    if (veil.current) veil.current.opacity = MathUtils.smoothstep(z, -6.6, 1.4);
   });
   return (
     <>
-      <group ref={outside}>{children}</group>
+      <group ref={outside}>{children}<GreatThreshold /></group>
       <Stone at={[0,-0.12,-2]} size={[5,0.4,12]} />
-      <Stone at={[0,5.45,-2]} size={[6,1,12]} />
+      <PassageVault />
       {[-1,1].map(side => (
         <group key={side} scale-x={side}>
-          <Stone at={[2.6,2.5,-2]} size={[1,5,12]} />
-          <Stone at={[3.45,2.9,0]} size={[1.8,6.2,8]} tilt={0.19} color={palette.obsidianMatter.edge} />
           {[4,2,0,-2,-4,-6,-7.9].map((z,i) => (
-            <group key={z} position-z={z}>
-              <Stone at={[2.04,2.5,0]} size={[0.28,5,0.28]} color={palette.obsidianMatter.base} />
-              <Stone at={[1.89,2.5,0.14]} size={[0.034,4.92,0.03]} color={i===0 ? palette.celestialGold.halo : palette.celestialGold.trace} />
-              <Stone at={[1.02,4.85,0]} size={[2.04,0.15,0.3]} color={palette.obsidianMatter.base} />
-              <Stone at={[1.8,0.1,-0.8]} size={[0.035,0.02,1.58]} color={palette.celestialGold.signalMuted} />
-            </group>
+            <Stone key={z} at={[1.55,0.095,z-0.8]} size={[0.028,0.02,1.58]}
+              color={i < 2 || i > 4 ? palette.celestialGold.signalMuted : palette.celestialGold.trace} />
           ))}
-          <Stone at={[1,4.97,4.16]} size={[2,0.035,0.03]} color={palette.celestialGold.halo} />
         </group>
       ))}
-      <mesh position={[0,2.5,0.45]}>
-        <planeGeometry args={[4.3,5]} />
+      <mesh position={[0,3,-6.9]} renderOrder={20}>
+        <planeGeometry args={[4.1,6]} />
+        <meshBasicMaterial ref={veil} transparent depthWrite={false} color={palette.obsidianMatter.base} />
+      </mesh>
+      <mesh position={[0,4,0.45]}>
+        <planeGeometry args={[4.3,8]} />
         <meshBasicMaterial ref={shade} transparent color={palette.obsidianMatter.base} />
       </mesh>
     </>
