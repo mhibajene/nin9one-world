@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. On 14 December 2026 the Founder accepted the [integrated façade](CITADEL_FACADE_REVIEW_014_017.md) and authorized merging [#68](https://github.com/mhibajene/nin9one-world/pull/68) and closing #65–#67 as superseded. Hegel’s CHALLENGE at `3864b4d` remains on record. The Founder will test on a physical phone separately. The [desktop rehearsal and frame timing](../validation/CITADEL_REHEARSAL_ca2d11e.md) cover merged revision `ca2d11e`. Phone performance remains unknown. The Landscape Gate stays open. No release or new window is authorized.
+None. On 14 December 2026 the Founder accepted the [integrated façade](CITADEL_FACADE_REVIEW_014_017.md) and authorized merging [#68](https://github.com/mhibajene/nin9one-world/pull/68) and closing #65–#67 as superseded. Hegel’s CHALLENGE at `3864b4d` remains on record. The Founder [deferred phone testing](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md#physical-phone-rehearsal) until they confirm the Vercel upgrade is complete. The [desktop rehearsal and frame timing](../validation/CITADEL_REHEARSAL_ca2d11e.md) cover merged revision `ca2d11e`. Phone performance remains unknown. The Landscape Gate stays open. No release or new window is authorized.
 
 ## Completed
 

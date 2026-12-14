@@ -46,4 +46,4 @@ No console errors or input failures prevented this visit. In portrait at the far
 
 ## Remaining evidence
 
-Physical touch, reduced motion at OS level, phone frame timing, comfort and uninvolved visitor behaviour are untested here. On the phone, repeat the same five checks, including slow two-finger tilt, pinch and Recentre. Record build, browser, orientation and any unintended travel. A desktop viewport override cannot establish those results. No release or additional work window follows from this rehearsal.
+Physical touch, reduced motion at OS level, phone frame timing, comfort and uninvolved visitor behaviour are untested here. The [phone rehearsal](../governance/FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md#physical-phone-rehearsal) is deferred until the Founder confirms the Vercel upgrade is complete. After confirmation, repeat the same five checks, including slow two-finger tilt, pinch and Recentre. Record build, browser, orientation and any unintended travel. A desktop viewport override cannot establish those results. No release or additional work window follows from this rehearsal.
