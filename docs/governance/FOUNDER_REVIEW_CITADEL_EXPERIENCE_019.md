@@ -65,4 +65,4 @@ Physical performance, OS reduced motion and uninvolved visitor evidence remain u
 
 ## Founder decision
 
-The Founder [accepted Window 019 as presented](FOUNDER_DISPOSITION_CITADEL_019.md#founder-acceptance) on 14 December 2026 at `8e14d06`. Physical phone checks remain outstanding. No merge or release authorized.
+The Founder [accepted Window 019 as presented](FOUNDER_DISPOSITION_CITADEL_019.md#founder-acceptance) on 14 December 2026 at `8e14d06`. Physical phone checks remain outstanding. The Founder subsequently [authorized merging #71](FOUNDER_DISPOSITION_CITADEL_019.md#merge-authorization). No release authorized.

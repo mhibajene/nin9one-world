@@ -10,4 +10,8 @@ Use the second image for peripheral contrast and the first for shafts. These gui
 
 ## Founder acceptance
 
-On 14 December 2026 the Founder said “I’m happy with 019 👍🏾”. Window 019 is accepted as presented at `8e14d06`. The scene is unchanged from Hegel’s review at `431b3af`. This decision covers 019 only. Merge and release remain unauthorized. Physical phone checks await confirmation of the Vercel upgrade and the Landscape Gate stays open.
+On 14 December 2026 the Founder said “I’m happy with 019 👍🏾”. Window 019 is accepted as presented at `8e14d06`. The scene is unchanged from Hegel’s review at `431b3af`. This decision covers 019 only. The acceptance preceded the separate merge decision below. Physical phone checks await confirmation of the Vercel upgrade and the Landscape Gate stays open.
+
+## Merge authorization
+
+On 14 December 2026 the Founder said “approved to merge #71”. This supersedes the opening merge hold for [#71](https://github.com/mhibajene/nin9one-world/pull/71) only. The approval applies to Window 019 at `d4faaf9` with this documentation update. It leaves the Landscape Gate open and grants no release authority.

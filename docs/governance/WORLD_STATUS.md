@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 019 stopped at 3 of 3 moves for [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_019.md). Hegel gave NO OBJECTION on [#71](https://github.com/mhibajene/nin9one-world/pull/71) at `431b3af`. The Founder [accepted 019 as presented](FOUNDER_DISPOSITION_CITADEL_019.md#founder-acceptance) on 14 December 2026 at `8e14d06`. [Physical phone checks](FOUNDER_REVIEW_CITADEL_EXPERIENCE_019.md#physical-phone-checks) await Founder confirmation of the Vercel upgrade. No further window, merge or release is authorized.
+None. Window 019 stopped at 3 of 3 moves for [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_019.md). Hegel gave NO OBJECTION on [#71](https://github.com/mhibajene/nin9one-world/pull/71) at `431b3af`. The Founder [accepted 019 as presented](FOUNDER_DISPOSITION_CITADEL_019.md#founder-acceptance) on 14 December 2026 at `8e14d06`. [Physical phone checks](FOUNDER_REVIEW_CITADEL_EXPERIENCE_019.md#physical-phone-checks) await Founder confirmation of the Vercel upgrade. The Founder [authorized merging #71](FOUNDER_DISPOSITION_CITADEL_019.md#merge-authorization) on 14 December 2026. This decision authorizes no further window or release.
 
 The [019 opening decision](FOUNDER_DISPOSITION_CITADEL_019.md) authorizes the pools, aisle and light in the existing Hall from main `c7348cd`. Keep the Landscape Gate open.
 
