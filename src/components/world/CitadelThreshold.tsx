@@ -1,3 +1,4 @@
+import { GreatThreshold } from "./GreatThreshold";
 import { useFrame } from "@react-three/fiber";
 import { useRef, type ReactNode } from "react";
 import { MathUtils, type Group, type MeshBasicMaterial } from "three";
@@ -30,7 +31,7 @@ export function CitadelThreshold({ children }: { children: ReactNode }) {
   });
   return (
     <>
-      <group ref={outside}>{children}</group>
+      <group ref={outside}>{children}<GreatThreshold /></group>
       <Stone at={[0,-0.12,-2]} size={[5,0.4,12]} />
       <Stone at={[0,5.45,-2]} size={[6,1,12]} />
       {[-1,1].map(side => (
