@@ -1,6 +1,7 @@
 "use client";
 
-import type { Ref } from "react";
+import { useMemo, type Ref } from "react";
+import { useFrame } from "@react-three/fiber";
 import {
   AdditiveBlending,
   BackSide,
@@ -25,6 +26,7 @@ type GlowMaterialProps = {
 
 type BlackWaterMaterialProps = {
   materialRef?: Ref<MeshStandardMaterial>;
+  motionEnabled?: boolean;
 };
 
 export function ObsidianMatterMaterial({
@@ -73,10 +75,35 @@ export function WeatheredRemnantMaterial({
 
 export function BlackWaterMaterial({
   materialRef,
+  motionEnabled = false,
 }: BlackWaterMaterialProps = {}) {
+  const tide = useMemo(() => ({ value: 0 }), []);
+  useFrame(({ clock }) => {
+    tide.value = motionEnabled ? clock.elapsedTime : 0;
+  });
+
   return (
     <meshStandardMaterial
       ref={materialRef}
+      onBeforeCompile={(shader) => {
+        shader.uniforms.tide = tide;
+        shader.vertexShader = "varying vec2 waterPoint;\n" + shader.vertexShader.replace(
+          "#include <begin_vertex>",
+          "#include <begin_vertex>\nwaterPoint = position.xy;",
+        );
+        // Tilt the existing specular response, preserving a still centre.
+        shader.fragmentShader = "varying vec2 waterPoint; uniform float tide;\n" +
+          shader.fragmentShader.replace("#include <normal_fragment_maps>", `
+            #include <normal_fragment_maps>
+            vec2 p = waterPoint;
+            float edge = smoothstep(0.45, 4.0, abs(p.x));
+            float fade = 1.0 - smoothstep(0.35, 1.8, fwidth(p.y));
+            float swell = sin(p.y * 1.9 + tide * 0.54 + sin(p.x * 0.8));
+            float ripple = sin(p.y * 4.7 - tide * 0.73 + 1.6 * swell + p.x * 0.55);
+            vec3 slope = vec3(0.008 * ripple, 0., 0.012 * swell + 0.006 * ripple);
+            normal = normalize(normal + mat3(viewMatrix) * slope * edge * fade);
+          `);
+      }}
       color={materialLanguage.blackWater.surface}
       roughness={materialLanguage.blackWater.roughness}
       metalness={materialLanguage.blackWater.metalness}

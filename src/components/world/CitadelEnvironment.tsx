@@ -456,7 +456,7 @@ function WaterPlane({ motionEnabled }: { motionEnabled: boolean }) {
         receiveShadow
       >
         <planeGeometry args={[620, 780, 1, 1]} />
-        <BlackWaterMaterial materialRef={waterSurfaceMaterialRef} />
+        <BlackWaterMaterial materialRef={waterSurfaceMaterialRef} motionEnabled={motionEnabled} />
       </mesh>
 
       <mesh
