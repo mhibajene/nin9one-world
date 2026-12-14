@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useThree } from "@react-three/fiber";
+import { BasinCliffs } from "./BasinCliffs";
 import { Color } from "three";
 import { materialLanguage } from "@/data/materials/nin9oneMaterialLanguage";
 
@@ -67,6 +68,7 @@ export function CitadelBasin() {
   }), [far]);
   return (
     <>
+      <BasinCliffs />
       <mesh position={[0, 48, -235]}>
         <planeGeometry args={[940, 610]} />
         <shaderMaterial
