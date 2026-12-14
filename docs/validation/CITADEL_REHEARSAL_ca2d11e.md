@@ -28,7 +28,7 @@ Each row is one sample. Duration, median, p95 and longest interval are in millis
 | 3 | Water | 5999.9 | 600 | 10.0 | 11.2 | 12.3 | 0 |
 | 3 | Façade | 6000.1 | 600 | 10.0 | 11.6 | 12.1 | 0 |
 
-The viewport and drawing buffer were both 920 × 560 throughout timing. All nine medians were 10.0 ms. Of 5,395 measured intervals, one exceeded 33⅓ ms. It reached 65.8 ms on the first crossing. Subsequent crossing maxima were 12.1 and 12.0 ms. The cause of the first spike is unknown. The near façade had no consistent median penalty on this setup. The result cannot predict phone performance or establish how much time the stone shader uses. Existing shadow map deprecation warnings appeared in the timing build.
+The viewport and drawing buffer were both 920 × 560 throughout timing. All nine medians were 10.0 ms. This uniform cadence may reflect browser scheduling. It cannot establish spare rendering capacity or describe Window 018. Of 5,395 measured intervals, one exceeded 33⅓ ms. It reached 65.8 ms on the first crossing. Subsequent crossing maxima were 12.1 and 12.0 ms. The cause of the first spike is unknown. The near façade had no consistent median penalty on this setup. The result cannot predict phone performance or establish how much time the stone shader uses. Existing shadow map deprecation warnings appeared in the timing build.
 
 ## Continuous desktop route
 
