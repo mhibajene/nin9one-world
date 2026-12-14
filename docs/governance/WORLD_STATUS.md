@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 012 — The Expanse
+Citadel integrated experience — rehearsal and observation
 
 ## Repository Version
 
@@ -24,7 +24,17 @@ Exterior → threshold → Citadel Hall
 
 Bounded agent authority remains governed by [`AGENT_AUTONOMY.md`](AGENT_AUTONOMY.md) and the current Founder disposition.
 
-On 14 December 2026 the Founder [approved Window 011](FOUNDER_DISPOSITION_CITADEL_011.md) following the [Window 010 review draft](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md). The Hall draft started from `9488462`. The [010 disposition](FOUNDER_DISPOSITION_CITADEL_010.md) records the earlier opening decision. Hegel’s no-objection verdict on `9488462` covers [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) only. The Founder authorized the upper sky correction separately. Class B acceptance remains outstanding.
+On 14 December 2026 the Founder accepted the five stacked Class B changes and authorized merging them in dependency order. This decision supersedes the merge holds in the historical review drafts. It leaves the Landscape Gate open and grants no release or additional implementation window.
+
+| PR | Accepted scope | Hegel review on record |
+| --- | --- | --- |
+| [#59](https://github.com/mhibajene/nin9one-world/pull/59) | [Light on the Approach](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md) | No objection at `9488462` |
+| [#60](https://github.com/mhibajene/nin9one-world/pull/60) | [Monumental Interior Scale](FOUNDER_REVIEW_CITADEL_EXPERIENCE_011.md) | No verdict supplied at acceptance |
+| [#61](https://github.com/mhibajene/nin9one-world/pull/61) | [Upper sky boundary](FOUNDER_REVIEW_CITADEL_SKY_001.md) | No objection at `771f20c` |
+| [#62](https://github.com/mhibajene/nin9one-world/pull/62) | [The Expanse](FOUNDER_REVIEW_CITADEL_EXPERIENCE_012.md) | No objection at `27cdb6f` |
+| [#63](https://github.com/mhibajene/nin9one-world/pull/63) | [Upper atmosphere](FOUNDER_REVIEW_CITADEL_SKY_002.md) | No verdict supplied at acceptance |
+
+The Founder selected faint atmospheric detail at maximum tilt after the sky boundary correction. The [010](FOUNDER_DISPOSITION_CITADEL_010.md), [011](FOUNDER_DISPOSITION_CITADEL_011.md), [first sky](FOUNDER_DISPOSITION_CITADEL_SKY_001.md), [012](FOUNDER_DISPOSITION_CITADEL_012.md) and [second sky](FOUNDER_DISPOSITION_CITADEL_SKY_002.md) dispositions preserve the original scope of each change.
 
 ### Approved 4–6 week integrated experience plan
 
@@ -68,13 +78,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. [WORLD-SKY-002](FOUNDER_DISPOSITION_CITADEL_SKY_002.md) stopped after one bounded adjustment at runtime `3406bbe`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_SKY_002.md) awaits independent challenge and Class B acceptance. No further implementation or merge authorized.
-
-Window 012 stopped at 3/3 on `codex/citadel-012-expanse`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_012.md) records Hegel’s no-objection verdict on `27cdb6f` for PR #62 only. Physical phone assessment of the side openings and doorway, and the Founder’s Class B decision, remain outstanding. No further implementation or merge authorized.
-
-On 14 December 2026 the Founder [authorized one bounded upper sky correction](FOUNDER_DISPOSITION_CITADEL_SKY_001.md) on the integrated draft at `10a865b`. [WORLD-SKY-001](FOUNDER_REVIEW_CITADEL_SKY_001.md) stopped after that correction at runtime `439fb50`. Hegel returned no objection on `771f20c` for PR #61 only. The Founder chose faint detail at full tilt in WORLD-SKY-002. Class B acceptance remains pending. The correction granted no merge authority.
-
-Window 011 stopped at 3/3 on `codex/citadel-011-monumental-hall`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_011.md) awaits Hegel’s independent challenge and the Founder’s Class B decision. No additional 011 moves or merge authorized.
+None. Windows 010, 011 and 012 each stopped at three moves. The two sky adjustments each used one separate authorization. No new ticket is active.
 
 ## Completed
 
@@ -863,7 +867,7 @@ Move 1 defined on 2026-09-05 under the Founder disposition; observation and the 
 
 ## Upcoming
 
-The [desktop rehearsal at 12dc07b](../validation/CITADEL_REHEARSAL_12dc07b.md) covered all five route checks and reproduced the sky edge. Physical phone, reduced-motion and uninvolved visitor evidence remain outstanding. Follow the [integrated experience plan](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md) before freezing a candidate.
+The [desktop rehearsal at 12dc07b](../validation/CITADEL_REHEARSAL_12dc07b.md) covered all five route checks and reproduced the sky edge. Rehearse the integrated revision separately. On a physical phone, check whether the distant forms suggest a second route and whether the doorway leads the eye. Physical phone, reduced-motion and uninvolved visitor evidence remain outstanding. Follow the [integrated experience plan](FOUNDER_DISPOSITION_CITADEL_INTEGRATED_EXPERIENCE.md) before freezing a candidate.
 
 1. WORLD-READINESS-002: conduct the authorized first-contact observation when uninvolved participants and verified access are available. Preserve the experience throughout the batch.
 2. WORLD-READINESS-003: synthesize the collected evidence and counterexamples for Founder review, recommending only PASS, PASS WITH ONE BOUNDED CORRECTION, or NOT YET. Distinguish missing evidence from observed failure.
