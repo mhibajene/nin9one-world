@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 015 — The Celestial Façade
+Citadel Experience Window 016 — The Monolithic Façade
 
 ## Repository Version
 
@@ -90,7 +90,11 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 015 stopped at three moves. The [015 Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_015.md) awaits Hegel review and Founder acceptance.
+WORLD-MONOLITH-001 — Move 1 of 3
+
+The [016 opening decision](FOUNDER_DISPOSITION_CITADEL_016.md) covers entrance geometry, solar composition and stone finish from the Window 015 draft at `ddc0791`.
+
+Window 015 stopped at three moves. The [015 Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_015.md) awaits Hegel review and Founder acceptance.
 
 The [015 opening decision](FOUNDER_DISPOSITION_CITADEL_015.md) covers the façade, solar relief and material response on `codex/citadel-015-celestial-facade`. Preserve the entrance scale and passage.
 
