@@ -24,7 +24,7 @@ Exterior → threshold → Citadel Hall
 
 Bounded agent authority remains governed by [`AGENT_AUTONOMY.md`](AGENT_AUTONOMY.md) and the current Founder disposition.
 
-On 14 December 2026 the Founder approved Window 011 following the [Window 010 review draft](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md). The Hall draft started from `9488462`. The [010 disposition](FOUNDER_DISPOSITION_CITADEL_010.md) records the earlier opening decision. Hegel’s no-objection verdict on `9488462` covers [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) only. The Founder authorized the upper sky correction separately. Class B acceptance remains outstanding.
+On 14 December 2026 the Founder [approved Window 011](FOUNDER_DISPOSITION_CITADEL_011.md) following the [Window 010 review draft](FOUNDER_REVIEW_CITADEL_EXPERIENCE_010.md). The Hall draft started from `9488462`. The [010 disposition](FOUNDER_DISPOSITION_CITADEL_010.md) records the earlier opening decision. Hegel’s no-objection verdict on `9488462` covers [PR #59](https://github.com/mhibajene/nin9one-world/pull/59) only. The Founder authorized the upper sky correction separately. Class B acceptance remains outstanding.
 
 ### Approved 4–6 week integrated experience plan
 
@@ -58,7 +58,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. On 14 December 2026 the Founder authorized one bounded upper sky correction on the integrated draft at `10a865b`. [WORLD-SKY-001](FOUNDER_REVIEW_CITADEL_SKY_001.md) stopped after that correction at runtime `439fb50`. Independent review and Class B acceptance remain pending. No merge or further window authorized.
+None. On 14 December 2026 the Founder [authorized one bounded upper sky correction](FOUNDER_DISPOSITION_CITADEL_SKY_001.md) on the integrated draft at `10a865b`. [WORLD-SKY-001](FOUNDER_REVIEW_CITADEL_SKY_001.md) stopped after that correction at runtime `439fb50`. Hegel returned no objection on `771f20c` for PR #61 only. The full-tilt sky choice and Class B acceptance remain with the Founder. No merge or further window authorized.
 
 Window 011 stopped at 3/3 on `codex/citadel-011-monumental-hall`. The [draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_011.md) awaits Hegel’s independent challenge and the Founder’s Class B decision. No additional 011 moves or merge authorized.
 
