@@ -1,0 +1,98 @@
+import { useMemo } from "react";
+import { Color } from "three";
+
+// Offset each crest in depth so the banks separate on approach.
+const banks = [
+  { z: -134, width: 280, gap: 24, height: 55, shade: "#49352e" },
+  { z: -75, width: 205, gap: 29, height: 39, shade: "#291d1e" },
+  { z: -23, width: 117, gap: 26, height: 21, shade: "#161118" },
+  { z: 32, width: 76, gap: 19, height: 9, shade: "#0c0b10" },
+];
+
+function buildBanks() {
+  const positions: number[] = [];
+  const colors: number[] = [];
+  const indices: number[] = [];
+  for (const [layer, bank] of banks.entries()) {
+    for (const side of [-1, 1]) {
+      const base = new Color(bank.shade);
+      const phase = 17 * side + layer * 5;
+      for (let i = 0; i <= 160; i++) {
+        const t = i / 160;
+        const x = bank.gap + (bank.width - bank.gap) * t;
+        const fold = Math.sin(i * 0.48 + phase);
+        const cut = Math.sin(i * 37.25 + phase);
+        const crest = bank.height * Math.min(1, t * 4.8) *
+          (0.8 + 0.27 * Math.sin(i * 0.13 + phase) + 0.1 * fold + 0.06 * cut);
+        const z = bank.z + bank.height * (0.22 * fold + 0.055 * cut);
+        const n = positions.length / 3;
+        for (const h of [0, 0.38, 1]) {
+          positions.push(side * (x + h * crest * 0.24), h * crest - 0.6, z - h * h * crest);
+          const light = (1.3 - h * 0.7) * (1.05 + 0.24 * cut + 0.17 * fold);
+          colors.push(base.r * light, base.g * light, base.b * light);
+        }
+        if (i === 0) continue;
+        for (const k of [n, n + 1]) {
+          const face = [k - 3, k, k + 1, k + 1, k - 2, k - 3];
+          indices.push(...(side === 1 ? face : face.reverse()));
+        }
+      }
+    }
+  }
+  return {
+    positions: new Float32Array(positions),
+    colors: new Float32Array(colors),
+    indices: new Uint16Array(indices),
+  };
+}
+
+export function CitadelBasin() {
+  const banks = useMemo(buildBanks, []);
+  return (
+    <>
+      <mesh position={[0, 48, -235]}>
+        <planeGeometry args={[940, 610]} />
+        <shaderMaterial
+          vertexShader={`
+            varying vec2 p;
+            void main() {
+              p = position.xy + vec2(0.,48.);
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
+            }`}
+          fragmentShader={`
+            varying vec2 p;
+            float hash(vec2 q) {
+              vec3 v = fract(q.xyx * .1031);
+              v += dot(v, v.yzx + 33.33);
+              return fract((v.x + v.y) * v.z);
+            }
+            float haze(vec2 q) {
+              vec2 i = floor(q), f = fract(q);
+              f = f*f*(3.-2.*f);
+              return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
+                         mix(hash(i+vec2(0,1)),hash(i+1.),f.x), f.y);
+            }
+            void main() {
+              vec2 q = p * vec2(.017,.048);
+              float mist = .56*haze(q)+.28*haze(q*2.7)+.16*haze(q*7.3);
+              float light = exp(-length((p-vec2(0.,38.))*vec2(.007,.013)));
+              float rim = exp(-abs(p.y)*.021) * exp(-abs(p.x)*.004);
+              vec3 sky = vec3(.003,.002,.004) +
+                vec3(.62,.27,.071) * (light*light + .45*rim) * (.33+mist);
+              gl_FragColor = vec4(sky,1.);
+              #include <tonemapping_fragment>
+              #include <colorspace_fragment>
+            }`}
+        />
+      </mesh>
+      <mesh>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[banks.positions, 3]} />
+          <bufferAttribute attach="attributes-color" args={[banks.colors, 3]} />
+          <bufferAttribute attach="index" args={[banks.indices, 1]} />
+        </bufferGeometry>
+        <meshBasicMaterial vertexColors fog={false} />
+      </mesh>
+    </>
+  );
+}

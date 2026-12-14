@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 008 — Closed after independent review
+Citadel Experience Window 009 — Monumentality
 
 ## Repository Version
 
@@ -26,9 +26,13 @@ Bounded agent authority remains governed by [`AGENT_AUTONOMY.md`](AGENT_AUTONOMY
 
 Citadel Experience Window 007: Closed at Move 3 of 3.
 
-Current authority under the [14 December Founder decision](FOUNDER_DISPOSITION_CITADEL_008.md) covers three moves. Spatial skill active. Auto-merge closed. Landscape Gate unmet, no participant evidence recorded. Observation deferred until after this sprint.
+Founder disposition, 14 December 2026. Window 008 closed through PR #57 at 29bef84 after [independent review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_008.md). The Founder endorsed the Hall and approved Window 009 on the same three-move budget.
 
-Current accepted exterior foundation: the completed Window 007 implementation at `69a5480`, closed through PR #55 at `5e54427` and accepted by the current Founder disposition. Acceptance as a foundation is not exterior PASS.
+1. WORLD-SCALE-001 — landscape depth and comparative scale.
+2. WORLD-ARCHITECTURE-001 — facade depth and one bounded Blender support experiment.
+3. WORLD-HALL-002 — vertical relief and branching structure in the existing Hall.
+
+Use the active [spatial skill](../skills/nin9one-spatial-experience/SKILL.md). Architectural photographs inform scale only. Preserve canon, discovery, the reversible threshold and a single Hall. No recording, new dependency, general asset pipeline, auto-merge, release or further window. Landscape Gate remains open. Post-sprint observation must identify the actual build and preserve separate evidence for each revision.
 
 Window 007 closeout package: [`FOUNDER_REVIEW_CITADEL_EXPERIENCE_007.md`](FOUNDER_REVIEW_CITADEL_EXPERIENCE_007.md). The Founder reports and accepts Hegel's challenge to the proposed gate. The independent review text was not supplied; no broader Window 007 verdict is inferred.
 
@@ -46,7 +50,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 008 closed at 3 of 3. [Independent challenge and Founder disposition](FOUNDER_REVIEW_CITADEL_EXPERIENCE_008.md) recorded. Window 009 is approved for activation after integration. Auto-merge remains closed.
+None. Window 009 stopped at 3/3 on codex/citadel-009-monumentality. The [Draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_009.md) records the live inspection of runtime `938bba0` and Hegel’s no-objection verdict on `ddace99`. The Founder [confirmed prior approval for the bounded Blender experiment](FOUNDER_DISPOSITION_CITADEL_009.md). The Landscape Gate remains open. Hold PR #58 for the Founder’s Class B decision. No further implementation authorized.
 
 ## Completed
 
@@ -826,6 +830,12 @@ Move 1 defined on 2026-09-05 under the Founder disposition; observation and the 
 - WORLD-TRAVERSAL-001 — 62523c6
 - WORLD-THRESHOLD-001 — 4ab5d8a
 - WORLD-HALL-001 — 352ed04
+
+### Window 009 — branch implementation pending review
+
+- WORLD-SCALE-001 — 7c1b02f
+- WORLD-ARCHITECTURE-001 — 4ca2992
+- WORLD-HALL-002 — 938bba0
 
 ## Upcoming
 

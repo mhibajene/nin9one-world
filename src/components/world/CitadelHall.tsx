@@ -2,6 +2,7 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, type Group } from "three";
 import { materialLanguage as palette } from "@/data/materials/nin9oneMaterialLanguage";
+import { HallVault } from "./HallVault";
 import { Stone } from "./CitadelThreshold";
 
 const gold = palette.celestialGold;
@@ -53,13 +54,8 @@ function HallBay({ z }: { z: number }) {
     <group position-z={z}>
       {[-1,1].map(side => (
         <group key={side} scale-x={side}>
-          <mesh position={[9,10,0]} rotation={[0,0.38,0.09]}>
-            <cylinderGeometry args={[0.7,1.85,21,6]} />
-            <meshStandardMaterial color="#30242a" flatShading metalness={0.48} roughness={0.48} />
-          </mesh>
-          <Stone at={[8.4,9,0.9]} size={[0.035,18,0.04]} tilt={0.09} color={gold.trace} />
-          <Stone at={[5.1,13,0]} size={[1.12,20,1.7]} tilt={0.46} color={palette.obsidianMatter.low} />
-          <Stone at={[4.54,12.8,0.86]} size={[0.055,20,0.05]} tilt={0.46} color={gold.signalMuted} />
+          <Stone at={[12.8,16,0]} size={[1.6,32,2.2]} color={palette.obsidianMatter.low} />
+          <Stone at={[12,18,0]} size={[0.035,15,0.22]} color={gold.trace} />
           <Stone at={[10,0.5,0]} size={[4.7,1,3.5]} />
           <Stone at={[8,1.04,0]} size={[0.08,0.06,3.45]} color={gold.body} />
           <mesh position={[7.9,3,0]} scale={[0.07,1.2,0.07]}>
@@ -108,18 +104,18 @@ export function CitadelHall() {
     const positions = new Float32Array(1100*3);
     for (let i=0; i<positions.length; i+=3) {
       positions[i] = 10*Math.sin(i*11.18);
-      positions[i+1] = 15*Math.abs(Math.sin(i*0.33));
+      positions[i+1] = 29*Math.abs(Math.sin(i*0.33));
       positions[i+2] = -27+18*Math.cos(i*0.891);
     }
     return positions;
   }, []);
   return (
     <group ref={hall}>
-      <Stone at={[0,11,-47]} size={[31,24,1]} color={palette.atmosphericMatter.warmHaze} />
-      <Stone at={[0,23,-27]} size={[31,1,40]} />
+      <Stone at={[0,17,-47]} size={[31,36,1]} color={palette.atmosphericMatter.warmHaze} />
+      <Stone at={[0,35,-27]} size={[31,1,40]} />
       {[-1,1].map(side => (
         <group key={side} scale-x={side}>
-          <Stone at={[14,11,-27]} size={[1,24,40]} />
+          <Stone at={[14,17,-27]} size={[1,36,40]} />
           <Stone at={[2.28,0.09,-27]} size={[0.025,0.01,38]} color={gold.trace} />
           <Stone at={[2.42,0.09,-27]} size={[0.012,0.01,38]} color={gold.signalWarm} />
           <pointLight position={[5,6,-30]} intensity={360} distance={29} color={gold.halo} />
@@ -129,6 +125,7 @@ export function CitadelHall() {
         <planeGeometry args={[30,40]} />
         <shaderMaterial vertexShader={vertexShader} fragmentShader={floorShader} />
       </mesh>
+      <HallVault bays={bays} />
       {bays.map(z => <HallBay key={z} z={z} />)}
       <SolarWindow />
       <points>

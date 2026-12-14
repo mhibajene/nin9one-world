@@ -151,7 +151,7 @@ export function CitadelScene() {
       )}
 
       <CitadelSoundscape inside={inside} />
-      <p className="sr-only" aria-live="polite">{inside ? "Inside the Citadel. Down arrow to retreat." : "Citadel exterior. Use arrow keys to move and look."}</p>
+      <p className="sr-only" aria-live="polite">{inside ? "Inside the Citadel. Page Up and Page Down tilt the view. Home centres it. Down arrow to retreat." : "Citadel exterior. Use arrow keys to move and look."}</p>
 
       <p className="sr-only" aria-live="polite">
         {activeLandmark
