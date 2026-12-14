@@ -1,6 +1,6 @@
 # Citadel Window 009 — Monumentality
 
-Class B draft, 14 December 2026. Three moves used. Hegel reviewed `ddace99`. Founder disposition pending.
+Class B draft, 14 December 2026. Three moves used. Hegel reviewed `ddace99`. Class B acceptance pending.
 
 ## What changed
 
@@ -40,7 +40,7 @@ Retain the architectural proportions and the sequence of the Hall reveal. **The 
 
 ## Founder decision
 
-Keep [PR #58](https://github.com/mhibajene/nin9one-world/pull/58) unmerged pending confirmation of the Blender experiment’s scope and the Founder’s Class B decision on the proportions.
+The Founder [confirmed prior approval for the one-off Blender support experiment](FOUNDER_DISPOSITION_CITADEL_009.md), resolving Hegel’s question. Keep [PR #58](https://github.com/mhibajene/nin9one-world/pull/58) unmerged pending the Founder’s Class B decision on the proportions.
 
 ## Independent review
 

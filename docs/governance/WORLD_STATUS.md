@@ -50,7 +50,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. Window 009 stopped at 3/3 on codex/citadel-009-monumentality. The [Draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_009.md) records the live inspection of runtime `938bba0` and Hegel’s no-objection verdict on `ddace99`. The Landscape Gate remains open. Hold PR #58 for Founder confirmation of the Blender experiment and Class B disposition. No further implementation authorized.
+None. Window 009 stopped at 3/3 on codex/citadel-009-monumentality. The [Draft Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_009.md) records the live inspection of runtime `938bba0` and Hegel’s no-objection verdict on `ddace99`. The Founder [confirmed prior approval for the bounded Blender experiment](FOUNDER_DISPOSITION_CITADEL_009.md). The Landscape Gate remains open. Hold PR #58 for the Founder’s Class B decision. No further implementation authorized.
 
 ## Completed
 
