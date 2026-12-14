@@ -1,3 +1,4 @@
+import { facadeStone } from "./facadeStone";
 import { useMemo } from "react";
 import { BufferGeometry, Color, Float32BufferAttribute, DoubleSide } from "three";
 
@@ -56,11 +57,32 @@ function buildPiers() {
   return geometry;
 }
 
+const pierVertex = `
+  varying vec3 p, tint;
+  void main() {
+    p = position;
+    tint = color;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
+  }
+`;
+
+const pierFragment = `
+  ${facadeStone}
+  varying vec3 p, tint;
+  void main() {
+    vec3 finish = obsidian(p, tint);
+    float haze = smoothstep(40.,155.,distance(cameraPosition,p));
+    gl_FragColor = vec4(mix(finish,vec3(.002),.85*haze),1.);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }
+`;
+
 export function FacadePiers() {
   const geometry = useMemo(buildPiers, []);
   return (
     <mesh geometry={geometry}>
-      <meshBasicMaterial vertexColors side={DoubleSide} />
+      <shaderMaterial vertexColors side={DoubleSide} vertexShader={pierVertex} fragmentShader={pierFragment} />
     </mesh>
   );
 }

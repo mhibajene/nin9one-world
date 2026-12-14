@@ -1,3 +1,4 @@
+import { facadeStone } from "./facadeStone";
 import { SolarRelief } from "./SolarRelief";
 import { FacadePiers } from "./FacadePiers";
 import { useMemo } from "react";
@@ -76,6 +77,7 @@ const vertex = `
 `;
 
 const fragment = `
+  ${facadeStone}
   varying vec3 stone, point;
   varying vec2 course;
   float line(float d, float width) {
@@ -87,9 +89,8 @@ const fragment = `
     float y = point.y;
     float r = length(point.xy - vec2(0.,11.716));
     float grain = fract(sin(dot(floor(point.xy*105.), vec2(17.3,91.7))) * 4721.91);
-    float vein = sin(y*4. + point.x*8. + sin(point.x*15. + y*2.) + .3*sin(y*23.));
     float light = .44 + 1.7*exp(-y*.32) + 1.2*exp(-abs(r-2.)*.9);
-    vec3 base = stone * light * (.68+.5*grain+.23*vein);
+    vec3 base = obsidian(point, stone * light);
     float ridge = line(x-1.86,.076) + .48*line(x-5.12,.042) + .19*line(x-10.98,.035);
     float fillet = line(x-2.25,.03) + line(x-6.8,.035) + line(x-9.2,.04);
     float braid = line(abs(x-8.)-.39*abs(sin(33.*course.y*3.14159)),.045);

@@ -14,7 +14,7 @@ function sunburst() {
     const length = i % 2 ? (outer + 1.84) / 2 : outer;
     const n = positions.length / 3;
     for (const [radius, offset, depth] of [
-      [1.8, -.052, 0], [1.8, .052, 0], [1.8, 0, .13], [length, 0, -.12],
+      [1.8, -.064, 0], [1.8, .064, 0], [1.8, 0, .13], [length, 0, -.035],
     ]) {
       positions.push(radius*x - offset*y, radius*y + offset*x, depth);
     }
@@ -43,7 +43,7 @@ const fragment = `
     vec3 light = normalize(vec3(-.55,.76,.68));
     vec3 n = normalize(N * mat3(viewMatrix));
     float h = max(0.,dot(n,normalize(light + view)));
-    float edge = pow(1.-abs(dot(view,n)),3.);
+    float edge = pow(1.-clamp(abs(dot(view,n)),0.,1.),3.);
     float cut = .93 + .07*sin(185.*world.y+sin(80.*world.x)*3.);
     vec3 c = vec3(1.,.52,.16)*(.065+.53*max(0.,dot(n,light))+.32*edge)*cut;
     c += vec3(1.,.76,.45)*(pow(h,12.)+.9*pow(h,65.));
@@ -59,7 +59,7 @@ export function SolarRelief() {
     <group position={[0,11.716,4.74]}>
       <mesh geometry={rays}>
         <meshStandardMaterial side={DoubleSide} flatShading color={palette.celestialGold.signalMuted}
-          emissive={palette.celestialGold.trace} emissiveIntensity={.4} metalness={.62} roughness={.36} />
+          emissive={palette.celestialGold.trace} emissiveIntensity={1.45} metalness={.62} roughness={.36} />
       </mesh>
       {[.48, 1.23, 1.82, 1.96].map(radius => (
         <mesh key={radius} position-z={.09}>
