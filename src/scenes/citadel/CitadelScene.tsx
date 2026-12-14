@@ -2,7 +2,7 @@
 
 import { Stars } from "@react-three/drei";
 import { CitadelTraversal } from "./CitadelTraversal";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { CitadelHall } from "@/components/world/CitadelHall";
 import { CitadelThreshold } from "@/components/world/CitadelThreshold";
@@ -22,25 +22,27 @@ import { useLandmarkDiscovery } from "@/systems/discovery/useLandmarkDiscovery";
 
 const movementCueDurationMilliseconds = 8000;
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotionPreference(update: () => void) {
+  const media = window.matchMedia(reducedMotionQuery);
+  media.addEventListener("change", update);
+  return () => media.removeEventListener("change", update);
+}
+
 function usePrefersReducedMotion() {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
-
-    updatePreference();
-    mediaQuery.addEventListener("change", updatePreference);
-
-    return () => mediaQuery.removeEventListener("change", updatePreference);
-  }, []);
-
-  return prefersReducedMotion;
+  return useSyncExternalStore(
+    subscribeToMotionPreference,
+    () => window.matchMedia(reducedMotionQuery).matches,
+    () => true,
+  );
 }
 
 export function CitadelScene() {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [movementCueVisible, setMovementCueVisible] = useState(true);
+  const centreRef = useRef<(() => void) | null>(null);
+  const [offAxis, setOffAxis] = useState(false);
   const [inside, setInside] = useState(false);
   const [near, setNear] = useState(false);
   const hideCue = useCallback(() => setMovementCueVisible(false), []);
@@ -94,9 +96,9 @@ export function CitadelScene() {
     <div className="citadel-experience">
       <SceneCanvas>
         <CitadelThreshold>
-          <CitadelFog />
+          <CitadelFog motionEnabled={!prefersReducedMotion} />
           <CitadelLighting />
-          <Stars radius={380} depth={180} count={1700} factor={3} saturation={0} fade speed={0.06} />
+          <Stars radius={380} depth={180} count={1700} factor={3} saturation={0} fade speed={prefersReducedMotion ? 0 : 0.06} />
           <CitadelEnvironment
             reflectionMotionEnabled={!prefersReducedMotion}
           />
@@ -116,18 +118,36 @@ export function CitadelScene() {
           canDrift={!activeLandmark && !attendedLandmarkId}
           reduced={prefersReducedMotion}
           onMove={hideCue}
+          centreRef={centreRef}
+          onOffAxis={setOffAxis}
           onInside={setInside}
           onNear={setNear}
         />
       </SceneCanvas>
 
-      {movementCueVisible && !activeLandmark && (
+      {offAxis && !activeLandmark && (
+        <button
+          type="button"
+          className="centre-view"
+          aria-label="Recentre view"
+          aria-keyshortcuts="Home"
+          onClick={() => centreRef.current?.()}
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="8" cy="8" r="5" />
+            <path d="M8 0v5m0 6v5M0 8h5m6 0h5" />
+          </svg>
+          Recentre
+        </button>
+      )}
+
+      {movementCueVisible && !offAxis && !activeLandmark && (
         <p className="movement-cue" aria-hidden="true">
           <span className="movement-cue__desktop">
             Drag to look · Scroll or ↑ ↓ to move
           </span>
           <span className="movement-cue__touch">
-            Swipe ↑ ↓ to move · ↔ to look
+            Swipe ↑ ↓ to move · ↔ to look<br />Two fingers ↑ ↓ to tilt
           </span>
         </p>
       )}
@@ -151,7 +171,7 @@ export function CitadelScene() {
       )}
 
       <CitadelSoundscape inside={inside} />
-      <p className="sr-only" aria-live="polite">{inside ? "Inside the Citadel. Page Up and Page Down tilt the view. Home centres it. Down arrow to retreat." : "Citadel exterior. Use arrow keys to move and look."}</p>
+      <p className="sr-only" aria-live="polite">{inside ? "Inside the Citadel. Page Up and Page Down tilt the view. Home centres it. Down arrow to retreat." : "Citadel exterior. Use arrow keys to move and look. Page Up and Page Down tilt the view. Home centres it."}</p>
 
       <p className="sr-only" aria-live="polite">
         {activeLandmark
