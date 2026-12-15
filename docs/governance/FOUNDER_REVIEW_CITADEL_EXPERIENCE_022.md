@@ -16,7 +16,7 @@ Look low on the left a few steps into the Hall. Gold glints interrupt the pale l
 
 ## Repository state
 
-Local branch `codex/citadel-022-submerged-seam` at runtime `8736662` follows accepted 021 (`eeb6655`). Main remains at 019. PR #72 stays draft. The separate 020 lighting study is excluded.
+PR #72 merged into main at `0a60be3`. The rebased 022 runtime at `10f60ee` matches the tested source at `8736662`. The separate 020 lighting study is excluded.
 
 Codex checked the production build, typecheck and five existing tests. In muted desktop Chrome on M1 with reduced motion emulated, start at the far limit and issue 24, 28, 29 and 36 cumulative forward key taps. Compare 021 and 022 at 960 × 560 and 390 × 844. At 28 taps the differences above five channel values were confined to the lower left in both views. At the stop no pixels exceeded that threshold. Retreat ten taps from the midpoint and return ten. Both views matched the original midpoint within the same tolerance.
 
@@ -32,4 +32,4 @@ Review the ordinary walk before adding any other detail. After Vercel confirmati
 
 ## Founder decisions
 
-Does the seam reward a second look while leaving the solar window in charge? Founder acceptance of 022 and independent review are pending. No merge or release authorized.
+Does the seam reward a second look while leaving the solar window in charge? The Founder accepted 022 and requested a draft for Hegel. Independent review is pending. No merge or release authorized.
