@@ -32,4 +32,4 @@ On a physical phone after Vercel confirmation, compare fresh arrival, early inpu
 
 ## Founder decisions
 
-Does the first crossing feel continuous while preserving the dark doorway? Founder acceptance and Hegel review are pending. No merge or release authorized.
+Founder accepted 021 on 15 December 2026. Hegel review is pending. No merge or release authorized.
