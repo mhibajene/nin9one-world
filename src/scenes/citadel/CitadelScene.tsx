@@ -102,7 +102,11 @@ export function CitadelScene() {
           <CitadelEnvironment
             reflectionMotionEnabled={!prefersReducedMotion}
           />
-          {!near && <LandmarkInteraction
+          {/* Keep the exterior shader light count stable through the doorway.
+              The actual targets and all their responses still unmount. */}
+          {near ? citadelLandmarks.filter(landmark => landmark.enabled).map(landmark => (
+            <pointLight key={landmark.id} position={landmark.scene.responsePosition} intensity={0} />
+          )) : <LandmarkInteraction
             landmarks={citadelLandmarks}
             discoveryState={discoveryState}
             attendedLandmarkId={attendedLandmarkId}

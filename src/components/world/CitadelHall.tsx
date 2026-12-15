@@ -1,3 +1,4 @@
+import { prepareHall } from "./prepareHall";
 import { HallPools } from "./HallPools";
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -94,8 +95,23 @@ function SolarWindow() {
 
 export function CitadelHall({ motionEnabled }: { motionEnabled: boolean }) {
   const hall = useRef<Group>(null);
-  useFrame(({camera}) => {
-    if (hall.current) hall.current.visible = camera.position.z < 3;
+  const pending = useRef<ReturnType<typeof prepareHall> | null>(null);
+  const finished = useRef(false);
+  useFrame(({camera, scene, gl}) => {
+    if (!hall.current) return;
+    hall.current.visible = camera.position.z < 3;
+    if (finished.current) return;
+    if (hall.current.visible) {
+      // Fast entry always takes priority over speculative work.
+      finished.current = true;
+      pending.current = null;
+    } else if (!pending.current) {
+      // Leave the first exterior frame alone.
+      pending.current = prepareHall(hall.current, scene, gl, camera);
+    } else if (pending.current.next().done) {
+      finished.current = true;
+      pending.current = null;
+    }
   });
   const dust = useMemo(() => {
     const positions = new Float32Array(1100*3);
