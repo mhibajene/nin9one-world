@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-SEAM-022 · [Window 022](FOUNDER_DISPOSITION_CITADEL_022.md) · One local Hall material study. The Founder accepted [Window 021](FOUNDER_DISPOSITION_CITADEL_021.md) after WORLD-ENTRY-021, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_021.md) recorded. Independent review pending. The submerged seam is authorized separately. The Landscape Gate remains open. No merge or release authorized.
+None. [Window 022](FOUNDER_DISPOSITION_CITADEL_022.md) stopped after WORLD-SEAM-022, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_022.md) ready for Founder and independent review. Local study only on [accepted 021](FOUNDER_DISPOSITION_CITADEL_021.md). PR #72 remains unmerged. The Landscape Gate remains open. No further move, merge or release authorized.
 
 ### Window 019 closeout
 
