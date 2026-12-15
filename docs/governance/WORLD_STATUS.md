@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 021 — First Hall entry
+Citadel Experience Window 022 — Submerged seam
 
 ## Repository Version
 
@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None in this branch. The Founder accepted [Window 021](FOUNDER_DISPOSITION_CITADEL_021.md) after WORLD-ENTRY-021, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_021.md) recorded. Independent review pending. The submerged seam is authorized separately. The Landscape Gate remains open. No merge or release authorized.
+WORLD-SEAM-022 · [Window 022](FOUNDER_DISPOSITION_CITADEL_022.md) · One local Hall material study. The Founder accepted [Window 021](FOUNDER_DISPOSITION_CITADEL_021.md) after WORLD-ENTRY-021, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_021.md) recorded. Independent review pending. The submerged seam is authorized separately. The Landscape Gate remains open. No merge or release authorized.
 
 ### Window 019 closeout
 
