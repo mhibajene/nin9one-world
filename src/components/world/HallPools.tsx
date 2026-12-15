@@ -1,3 +1,4 @@
+import { hallSeam } from "./HallSeam";
 import { useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import { hallCentre, hallLength, aisleWidth, hallBays } from "@/data/citadelHall";
@@ -17,6 +18,7 @@ const water = `
 varying vec3 surface;
 uniform float time;
 ${mineral}
+${hallSeam}
 void main() {
   vec2 p = surface.xz;
   vec2 ray = p - cameraPosition.xz;
@@ -37,6 +39,17 @@ void main() {
   vec3 c = vec3(.006,.012,.015)*(.6+swell*.65);
   c += vec3(.045,.084,.094)*pier*(.28+fleck*2.)*(.55+wave*detail);
   c += vec3(1.,.48,.14)*((.046+fleck*1.45)*(lamp+edge*.38)+fleck*.063);
+  // A shallow shelf falls away from the dry edge. Let the existing
+  // reflected light break over the mineral as the wavelets pass.
+  float footprint = fwidth(p.y);
+  if (p.x < 0. && x < 7. && abs(p.y+45.) < 10.) {
+    float depth = smoothstep(0.,2.,x-${(aisleWidth/2).toFixed(1)});
+    vec3 below = refract(normalize(surface-cameraPosition),vec3(0.,1.,0.),.75);
+    vec2 bed = p + depth*(below.xz*.48 + vec2(.43,-.91)*ripple);
+    vec3 vein = mineralSeam(bed,footprint);
+    c += vein*mix(vec3(.74,.78,.74),vec3(.19,.39,.43),depth);
+    c += vec3(1.,.49,.13)*fleck*vein.r*1.5;
+  }
   gl_FragColor = vec4(c,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
