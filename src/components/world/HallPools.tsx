@@ -56,9 +56,15 @@ void main() {
 }`;
 
 export function HallPools({ motionEnabled }: { motionEnabled: boolean }) {
-  const uniforms = useMemo(() => ({ time: { value: 0 } }), []);
+  // Pass uniforms at construction. Fiber copies individual uniform props,
+  // which would leave the clock advanced here detached from both pools.
+  const parameters = useMemo(() => ({
+    uniforms: { time: { value: 0 } },
+    vertexShader: vertex,
+    fragmentShader: water,
+  }), []);
   useFrame(({ camera }, delta) => {
-    if (motionEnabled && camera.position.z < 3) uniforms.time.value += Math.min(delta, .08);
+    if (motionEnabled && camera.position.z < 3) parameters.uniforms.time.value += Math.min(delta, .08);
   });
   const width = 18 - aisleWidth / 2;
   return (
@@ -66,7 +72,7 @@ export function HallPools({ motionEnabled }: { motionEnabled: boolean }) {
       {[-1, 1].map(side => (
         <mesh key={side} position={[side * (18 - width / 2), .005, hallCentre]} rotation-x={-Math.PI/2}>
           <planeGeometry args={[width, hallLength]} />
-          <shaderMaterial uniforms={uniforms} vertexShader={vertex} fragmentShader={water} />
+          <shaderMaterial args={[parameters]} />
         </mesh>
       ))}
     </>
