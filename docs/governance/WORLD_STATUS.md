@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-ENTRY-021 — [First Hall entry](FOUNDER_DISPOSITION_CITADEL_021.md) · one performance move on accepted 019.
+None. [Window 021](FOUNDER_DISPOSITION_CITADEL_021.md) stopped after WORLD-ENTRY-021, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_021.md) and independent review pending. The Landscape Gate remains open. No further move, merge or release authorized.
 
 ### Window 019 closeout
 
