@@ -34,27 +34,42 @@ void main() {
   float fleck = noise2(p*9.);
   float fault = abs(stone(q*1.85+mass*3.)-.51);
   float vein = exp(-fault*49.) * smoothstep(.44,.74,mass) * (.17+fleck);
-  float crown = exp(-length((p-vec2(0.,29.))*vec2(.16,.105)));
-  float foot = exp(-length(p*vec2(.19,.13)));
+  float crown = exp(-length((p-vec2(0.,29.))*vec2(.26,.17)));
+  float foot = exp(-length(p*vec2(.24,.16)));
   float rim = exp(-abs(abs(p.x)-8.)*.55) * exp(-p.y*.062);
   vec3 amber = vec3(1.,.46,.14);
   vec3 c = vec3(.009,.007,.01)*(.18+mass);
-  c += amber*(.055+vein*1.85)*(crown+foot+rim)*(.28+mass);
-  c += amber*(.31*crown+.25*foot);
+  c += amber*(.027+vein*1.23)*(crown+foot+.42*rim)*(.28+mass);
+  c += amber*(.21*crown+.19*foot);
   c += vec3(1.6,.97,.46)*exp(-length((p-vec2(0.,1.))*vec2(.86,.51)));
   gl_FragColor = vec4(c,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
 
-// Reflected cool light falls away from the waterline.
+// Use the same world-space falloff at the wall, plinth and reflected bay.
+// Leave the middle stretch around the seam just bright enough to read.
+export const bayLight = `
+float bayLightAt(float z) {
+  return .3 + .7*smoothstep(-.72,.96,cos((z+43.)*.21));
+}`;
+
+const waterlineVertex = `
+varying vec2 v;
+void main() {
+  vec4 world = modelMatrix * vec4(position,1.);
+  v = world.zy;
+  gl_Position = projectionMatrix * viewMatrix * world;
+}`;
+
 const bounce = `
+${bayLight}
 varying vec2 v;
 ${mineral}
 void main() {
-  float grit = noise2(v*vec2(18.,6.));
-  float band = exp(-v.y*3.8)*(.52+grit*.48);
-  gl_FragColor = vec4(vec3(.009,.008,.011)+vec3(.064,.124,.14)*band,1.);
+  float grit = noise2(v*vec2(4.,3.));
+  float band = exp(-v.y*2.9)*(.46+grit*.54)*bayLightAt(v.x);
+  gl_FragColor = vec4(vec3(.004,.004,.006)+vec3(.046,.091,.12)*band,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
@@ -63,16 +78,17 @@ export function HallPlinth() {
   return (
     <mesh position={[10,.5,0]}>
       <boxGeometry args={[4.7,1,3.5]} />
-      <shaderMaterial vertexShader={hallVertex} fragmentShader={bounce} />
+      <shaderMaterial vertexShader={waterlineVertex} fragmentShader={bounce} />
     </mesh>
   );
 }
 
 const sideLight = `
+${bayLight}
 varying vec2 v;
 void main() {
-  float wash = pow(1.-v.y,3.)*(.57+.43*cos(v.x*60.32-3.14));
-  gl_FragColor = vec4(.55,.84,.93,wash*.37);
+  float wash = pow(max(0.,1.-v.y/24.),3.)*bayLightAt(v.x);
+  gl_FragColor = vec4(.55,.84,.93,wash*.27);
 }`;
 
 // Feathered shafts occupy separate depths so the ribs occlude them on approach.
@@ -81,11 +97,11 @@ varying vec2 v;
 void main() {
   float t = 1.-v.y;
   float x = (v.x-.5)/(t+.14);
-  float beam = exp(-abs(x)*6.) + .62*exp(-abs(x-.15)*47.)
-    + .38*exp(-abs(x+.23)*31.) + .21*exp(-abs(x+.09)*89.);
+  float beam = exp(-abs(x)*16.) + .54*exp(-abs(x-.09)*67.)
+    + .29*exp(-abs(x+.13)*46.) + .18*exp(-abs(x+.05)*95.);
   float fade = smoothstep(0.,.21,t)*smoothstep(0.,.47,v.y)
     * (1.-smoothstep(.34,.5,abs(v.x-.5)));
-  gl_FragColor = vec4(1.,.62,.28,beam*fade*.16*smoothstep(1.,10.,1./gl_FragCoord.w));
+  gl_FragColor = vec4(1.,.62,.28,beam*fade*.195*smoothstep(1.,10.,1./gl_FragCoord.w));
 }`;
 
 export function HallLight() {
@@ -99,7 +115,7 @@ export function HallLight() {
         <mesh key={side} position={[side*17.4,12,48]} rotation-y={-side*Math.PI/2}>
           <planeGeometry args={[96,24]} />
           <shaderMaterial transparent depthWrite={false} blending={AdditiveBlending}
-            vertexShader={hallVertex} fragmentShader={sideLight} />
+            vertexShader={waterlineVertex} fragmentShader={sideLight} />
         </mesh>
       ))}
       {[[-2,41,-.24],[3,65,.31]].map(([x,z,angle]) => (

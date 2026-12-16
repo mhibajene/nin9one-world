@@ -11,3 +11,7 @@ Initially a local study. No 020 lighting, new route, room, sound, lore, dependen
 On 15 December 2026 the Founder wrote “Happy with 022 👍🏾 You can merge #72 and open a draft PR for 022 for Hegel to review.”
 
 The Founder accepted 022 and authorized a draft for independent review. The merge authorization applied to [#72](https://github.com/mhibajene/nin9one-world/pull/72) only. It merged at `0a60be3`. No 022 merge, release or further window authorized.
+
+## Merge authorization
+
+On 16 December 2026 the Founder wrote “happy to merge” in response to the recommendation to merge #73. Hegel gave NO OBJECTION at `006eade`. [#73](https://github.com/mhibajene/nin9one-world/pull/73) merged at `69f8e7a`. The Landscape Gate remains open.

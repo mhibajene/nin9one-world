@@ -2,7 +2,7 @@ import { hallSeam } from "./HallSeam";
 import { useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import { hallCentre, hallLength, aisleWidth, hallBays } from "@/data/citadelHall";
-import { mineral } from "./HallLight";
+import { bayLight, mineral } from "./HallLight";
 
 const vertex = `
 varying vec3 surface;
@@ -18,6 +18,7 @@ const water = `
 varying vec3 surface;
 uniform float time;
 ${mineral}
+${bayLight}
 ${hallSeam}
 void main() {
   vec2 p = surface.xz;
@@ -36,9 +37,10 @@ void main() {
   float lamp = exp(-bay*2.8)*exp(-abs(x-3.1)*.42);
   float edge = exp(-abs(x-${(aisleWidth/2).toFixed(1)})*5.);
   float fleck = smoothstep(.12,.52,ripple);
-  vec3 c = vec3(.006,.012,.015)*(.6+swell*.65);
-  c += vec3(.045,.084,.094)*pier*(.28+fleck*2.)*(.55+wave*detail);
-  c += vec3(1.,.48,.14)*((.046+fleck*1.45)*(lamp+edge*.38)+fleck*.063);
+  vec3 c = vec3(.004,.008,.011)*(.6+swell*.65);
+  c += vec3(.034,.065,.081)*pier*bayLightAt(z)*(.24+fleck*1.8)*(.55+wave*detail);
+  float glint = fleck*(.28+.72*swell);
+  c += vec3(1.,.48,.14)*((.022+glint*1.3)*(lamp+edge*.31)+glint*.038);
   // A shallow shelf falls away from the dry edge. Let the existing
   // reflected light break over the mineral as the wavelets pass.
   float footprint = fwidth(p.y);

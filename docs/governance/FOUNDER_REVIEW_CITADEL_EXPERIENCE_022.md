@@ -26,10 +26,27 @@ A fixed-camera check found identical frames with motion enabled on 021 and the i
 
 WORLD-SEAM-022 · One of three. Stop here. The study preserves canon and the existing route.
 
-## Next autonomous direction
+## Independent review and follow-up
 
-Review the ordinary walk before adding any other detail. After Vercel confirmation, check portrait on a physical phone with reduced motion on. Check the first crossing and whether the seam separates from the reflected light. Phone performance and visitor response remain unverified. The Landscape Gate stays open.
+### Hegel review of #73 at `006eade`
+
+The Founder relayed Hegel’s verdict on 16 December 2026.
+
+> NO OBJECTION — continue autonomous execution.
+
+Hegel found the seam stays on the existing aisle and left pool, adds no route or room and leaves its meaning open. The review applies to 022 only.
+
+### Physical phone rehearsal after Vercel confirmation
+
+1. Walk in portrait. Does the seam suggest a side path or compete with the solar window?
+2. Does the cyan tint fit the obsidian and gold?
+3. With reduced motion enabled, do both pools stay still?
+4. Check the first crossing for a hitch. Separately measure the initial exterior frame against the earlier desktop range of roughly 140–180 ms.
+
+### Later Codex timing evidence
+
+The local 023 comparison sampled 022 with both pools moving on M1 desktop Chrome. At the seam and steps, median frame intervals were 16.7–16.9 ms across landscape and portrait. Each sample covered 120 settled intervals. Startup, first crossing and physical phone performance remain unmeasured for 022.
 
 ## Founder decisions
 
-Does the seam reward a second look while leaving the solar window in charge? The Founder accepted 022 and requested a draft for Hegel. Independent review is pending. No merge or release authorized.
+The Founder accepted 022 and [authorized merging #73](FOUNDER_DISPOSITION_CITADEL_022.md#merge-authorization). It merged at `69f8e7a`. The Landscape Gate remains open.

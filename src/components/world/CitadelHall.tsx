@@ -46,7 +46,7 @@ void main() {
   float r = length(p);
   float a = atan(p.y,p.x);
   float rays = .78+.12*cos(41.*a)+.1*sin(83.*a);
-  float shine = exp(-r*5.)*rays + .25*exp(-abs(r-.31)*18.);
+  float shine = exp(-r*7.5)*rays + .25*exp(-abs(r-.31)*18.);
   shine += .6*exp(-abs(p.x)*160.)*exp(-abs(p.y)*3.);
   gl_FragColor = vec4(1.,.51,.16,shine*(1.-smoothstep(.7,1.,r)));
 }`;
@@ -134,7 +134,7 @@ export function CitadelHall({ motionEnabled }: { motionEnabled: boolean }) {
         <group key={side} scale-x={side}>
           <Stone at={[18,hallHeight/2,hallCentre]} size={[1,hallHeight,hallLength]} />
           <Stone at={[2.28,0.09,hallCentre]} size={[0.025,0.01,hallLength]} color={gold.trace} />
-          <pointLight position={[5,8,-82]} intensity={420} distance={52} color={gold.halo} />
+          <pointLight position={[5,8,-82]} intensity={315} distance={52} color={gold.halo} />
         </group>
       ))}
       <HallPools motionEnabled={motionEnabled} />
