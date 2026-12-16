@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. [Window 024](FOUNDER_DISPOSITION_CITADEL_024.md) stopped after WORLD-LIGHT-024, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_024.md) ready for local comparison. No further move, PR, merge or release authorized for 024.
+None. [Window 024](FOUNDER_DISPOSITION_CITADEL_024.md) stopped after WORLD-LIGHT-024, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_024.md) accepted by the Founder. Independent review pending. Window 025 is authorized separately for local comparison. No PR, merge or release authorized for 024.
 
 [Window 023](FOUNDER_DISPOSITION_CITADEL_023.md) stopped after WORLD-SHADOW-023, one of three moves. [Standalone draft authorized](FOUNDER_DISPOSITION_CITADEL_023.md#draft-authorization). [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_023.md) ready. Founder acceptance and Hegel review pending. No further move, merge or release authorized for 023.
 

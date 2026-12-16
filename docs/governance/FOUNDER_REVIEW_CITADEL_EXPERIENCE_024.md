@@ -39,4 +39,4 @@ Keep 025 on hold. Physical phone rehearsal awaits Vercel confirmation. Landscape
 
 ## Founder decisions
 
-Does the crossing add enough to keep alongside the seam? Acceptance and independent review remain pending. No PR, merge or release authorized.
+The Founder accepted 024 on 16 December 2026 and said “The light feels natural.” Independent review remains pending. No PR, merge or release authorized.
