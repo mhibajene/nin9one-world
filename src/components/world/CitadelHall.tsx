@@ -1,3 +1,4 @@
+import { crossingLight, HallCrossing, lightMote } from "./HallCrossing";
 import { hallSeam } from "./HallSeam";
 import { prepareHall } from "./prepareHall";
 import { HallPools } from "./HallPools";
@@ -18,6 +19,7 @@ const floorShader = `
 varying vec2 v;
 ${mineral}
 ${hallSeam}
+${crossingLight}
 void main() {
   vec2 p = (v-.5)*vec2(${aisleWidth.toFixed(1)},${hallLength.toFixed(1)});
   float grain = stone(p*vec2(.9,.52));
@@ -33,6 +35,7 @@ void main() {
   c += vec3(1.,.51,.17)*(vein*.26+margin*.062);
   c += vec3(1.,.61,.29)*solar*light*(.13+grain*grain*.95);
   vec2 worldXZ = vec2(p.x, ${hallCentre.toFixed(1)} - p.y);
+  c += vec3(1.,.62,.26)*crossingAt(worldXZ)*(.13+.61*grain*grain+.28*vein);
   c += mineralSeam(worldXZ, fwidth(p.y));
   gl_FragColor = vec4(c*(.48+.52*seam),1.);
   #include <tonemapping_fragment>
@@ -124,6 +127,7 @@ export function CitadelHall({ motionEnabled }: { motionEnabled: boolean }) {
       positions[i+1] = 58*Math.abs(Math.sin(i*0.33));
       positions[i+2] = hallCentre+(hallLength/2-2)*Math.cos(i*0.891);
     }
+    for (let i=0; i<48; i++) positions.set(lightMote(i),i*3);
     return positions;
   }, []);
   return (
@@ -148,6 +152,7 @@ export function CitadelHall({ motionEnabled }: { motionEnabled: boolean }) {
         {bays.map(z => <HallBay key={z} z={z} />)}
       </group>
       <HallLight />
+      <HallCrossing />
       <HallRecess />
       <SolarWindow />
       <points>

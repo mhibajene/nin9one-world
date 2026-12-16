@@ -1,3 +1,4 @@
+import { crossingLight } from "./HallCrossing";
 import { hallSeam } from "./HallSeam";
 import { useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -20,6 +21,7 @@ uniform float time;
 ${mineral}
 ${bayLight}
 ${hallSeam}
+${crossingLight}
 void main() {
   vec2 p = surface.xz;
   vec2 ray = p - cameraPosition.xz;
@@ -41,6 +43,8 @@ void main() {
   c += vec3(.034,.065,.081)*pier*bayLightAt(z)*(.24+fleck*1.8)*(.55+wave*detail);
   float glint = fleck*(.28+.72*swell);
   c += vec3(1.,.48,.14)*((.022+glint*1.3)*(lamp+edge*.31)+glint*.038);
+  float crossing = crossingAt(p + vec2(0.,ripple*1.25));
+  c += vec3(1.,.6,.23)*crossing*(.06+.92*fleck);
   // A shallow shelf falls away from the dry edge. Let the existing
   // reflected light break over the mineral as the wavelets pass.
   float footprint = fwidth(p.y);

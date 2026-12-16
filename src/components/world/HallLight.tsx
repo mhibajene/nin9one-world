@@ -118,13 +118,11 @@ export function HallLight() {
             vertexShader={waterlineVertex} fragmentShader={sideLight} />
         </mesh>
       ))}
-      {[[-2,41,-.24],[3,65,.31]].map(([x,z,angle]) => (
-        <mesh key={z} position={[x,22,z]} rotation-z={angle}>
-          <planeGeometry args={[23,46]} />
-          <shaderMaterial transparent depthWrite={false} blending={AdditiveBlending}
-            vertexShader={hallVertex} fragmentShader={shafts} />
-        </mesh>
-      ))}
+      <mesh position={[-2,22,41]} rotation-z={-.24}>
+        <planeGeometry args={[23,46]} />
+        <shaderMaterial transparent depthWrite={false} blending={AdditiveBlending}
+          vertexShader={hallVertex} fragmentShader={shafts} />
+      </mesh>
       {[-1,1].map(side => (
         <mesh key={side} position={[side*5,15,side===1 ? 13 : 18]} rotation-z={side*.35}>
           <planeGeometry args={[17,30]} />
