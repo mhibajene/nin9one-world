@@ -39,4 +39,4 @@ Keep 025 on hold. Physical phone rehearsal awaits Vercel confirmation. Landscape
 
 ## Founder decisions
 
-The Founder accepted 024 on 16 December 2026 and said “The light feels natural.” Independent review remains pending. No PR, merge or release authorized.
+The Founder accepted 024 on 16 December 2026 and said “The light feels natural.” Independent review remains pending. The Founder authorized a [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) with 025. No merge or release authorized.

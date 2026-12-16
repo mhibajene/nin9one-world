@@ -41,7 +41,7 @@ Compare the nearest piers and the solar rings before changing anything else. At 
 
 ## Founder decisions
 
-Do the darker pier bases still give the entrance enough depth? Founder acceptance of 023 remains pending.
+The Founder [approved the merge](FOUNDER_DISPOSITION_CITADEL_023.md#merge-authorization) on 17 December 2026.
 
 ### Hegel review at `bccace3`
 

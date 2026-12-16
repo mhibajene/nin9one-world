@@ -43,4 +43,4 @@ Stop for comparison. Investigate the shared entry hitch separately. The planned 
 
 ## Founder decisions
 
-Does the illuminated stone make the landing feel complete while the recess stays mysterious? Founder acceptance and independent review are pending. Local only. No PR, merge or release authorized.
+Does the illuminated stone make the landing feel complete while the recess stays mysterious? Founder acceptance and independent review are pending. The Founder authorized a [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) with 024. No merge or release authorized.
