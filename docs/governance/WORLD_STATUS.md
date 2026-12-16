@@ -90,7 +90,9 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. The Founder authorized one [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) for Hegel against main at `683d741`. Review pending. The Landscape Gate remains open. No further move, merge or release authorized.
+WORLD-TRACE-026 · [Local Hall entry investigation](FOUNDER_DISPOSITION_CITADEL_026.md).
+
+The Founder authorized one [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) for Hegel against main at `683d741`. Review pending. The Landscape Gate remains open. No merge or release authorized.
 
 [Window 025](FOUNDER_DISPOSITION_CITADEL_025.md) stopped after WORLD-ARRIVAL-025, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_025.md) includes the [17 December local phone check](FOUNDER_REVIEW_CITADEL_EXPERIENCE_025.md#founder-phone-check). The Founder reported expected behavior. The Vercel rehearsal remains pending.
 
