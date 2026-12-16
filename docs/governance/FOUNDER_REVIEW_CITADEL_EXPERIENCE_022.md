@@ -49,4 +49,4 @@ The local 023 comparison sampled 022 with both pools moving on M1 desktop Chrome
 
 ## Founder decisions
 
-The Founder accepted 022 and requested a draft for Hegel. No merge or release authorized. The Landscape Gate remains open.
+The Founder accepted 022 and [authorized merging #73](FOUNDER_DISPOSITION_CITADEL_022.md#merge-authorization). It merged at `69f8e7a`. The Landscape Gate remains open.

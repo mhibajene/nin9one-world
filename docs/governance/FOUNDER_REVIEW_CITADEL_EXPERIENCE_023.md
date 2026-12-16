@@ -16,7 +16,7 @@ From the entrance the aisle holds the centre. In portrait the pale fracture stil
 
 ## Repository state
 
-Local branch `codex/citadel-023-hall-in-shadow` at runtime `271b297` against 022 at `006eade`. PR #73 remains a separate draft. Build, typecheck, five tests and diff checks passed. No new lights, geometry, passes or dependencies.
+The local comparison used 023 at `271b297` against 022 at `006eade`. After #73 merged at `69f8e7a`, Codex verified that rebased runtime `93b8269` matches the tested source. Build, typecheck, five tests and diff checks passed. No new lights, geometry, passes or dependencies.
 
 Codex compared production builds in muted desktop Chrome on M1 Metal. With reduced motion emulated, reset to the far limit and advance 24, 28 and 36 cumulative forward taps for entrance, seam and steps. Checked retreat and re-entry. The exterior retreat images matched across builds. At rest, two captures with reduced motion enabled matched in each framing. With motion on the water changed. Both builds returned a favicon 404.
 
