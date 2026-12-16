@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 023 — The Hall in Shadow
+Citadel Experience Window 024 — Walking Through Light
 
 ## Repository Version
 
@@ -90,7 +90,9 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. [Window 023](FOUNDER_DISPOSITION_CITADEL_023.md) stopped after WORLD-SHADOW-023, one of three moves. [Standalone draft authorized](FOUNDER_DISPOSITION_CITADEL_023.md#draft-authorization). [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_023.md) ready. Founder acceptance and Hegel review pending. No further move, merge or release authorized for 023.
+WORLD-LIGHT-024 · [Window 024](FOUNDER_DISPOSITION_CITADEL_024.md) · Local comparison only.
+
+[Window 023](FOUNDER_DISPOSITION_CITADEL_023.md) stopped after WORLD-SHADOW-023, one of three moves. [Standalone draft authorized](FOUNDER_DISPOSITION_CITADEL_023.md#draft-authorization). [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_023.md) ready. Founder acceptance and Hegel review pending. No further move, merge or release authorized for 023.
 
 [Window 022](FOUNDER_DISPOSITION_CITADEL_022.md) stopped after WORLD-SEAM-022, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_022.md) accepted by the Founder. [Merge authorized](FOUNDER_DISPOSITION_CITADEL_022.md#merge-authorization) and completed at `69f8e7a`. Hegel gave NO OBJECTION on [#73](https://github.com/mhibajene/nin9one-world/pull/73) at `006eade`. [Phone checks](FOUNDER_REVIEW_CITADEL_EXPERIENCE_022.md#physical-phone-rehearsal-after-vercel-confirmation) await Vercel confirmation. [Window 021](FOUNDER_DISPOSITION_CITADEL_021.md) merged in [#72](https://github.com/mhibajene/nin9one-world/pull/72) at `0a60be3`. The Landscape Gate remains open.
 
