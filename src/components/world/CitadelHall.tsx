@@ -1,3 +1,4 @@
+import { hallSeam } from "./HallSeam";
 import { prepareHall } from "./prepareHall";
 import { HallPools } from "./HallPools";
 import { useMemo, useRef } from "react";
@@ -16,6 +17,7 @@ const gold = palette.celestialGold;
 const floorShader = `
 varying vec2 v;
 ${mineral}
+${hallSeam}
 void main() {
   vec2 p = (v-.5)*vec2(${aisleWidth.toFixed(1)},${hallLength.toFixed(1)});
   float grain = stone(p*vec2(.9,.52));
@@ -30,6 +32,8 @@ void main() {
   vec3 c = vec3(.012,.012,.016)*(.38+grain);
   c += vec3(1.,.51,.17)*(vein*.26+margin*.062);
   c += vec3(1.,.61,.29)*solar*light*(.13+grain*grain*.95);
+  vec2 worldXZ = vec2(p.x, ${hallCentre.toFixed(1)} - p.y);
+  c += mineralSeam(worldXZ, fwidth(p.y));
   gl_FragColor = vec4(c*(.48+.52*seam),1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
