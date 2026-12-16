@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-SHADOW-023 · [Window 023](FOUNDER_DISPOSITION_CITADEL_023.md) · Local lighting comparison only.
+None. [Window 023](FOUNDER_DISPOSITION_CITADEL_023.md) stopped after WORLD-SHADOW-023, one of three moves. Local comparison only. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_023.md) pending. No further move, PR, merge or release authorized for 023.
 
 [Window 022](FOUNDER_DISPOSITION_CITADEL_022.md) stopped after WORLD-SEAM-022, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_022.md) accepted by the Founder. [Draft authorized for Hegel review](FOUNDER_DISPOSITION_CITADEL_022.md#founder-acceptance). Independent review pending. [Window 021](FOUNDER_DISPOSITION_CITADEL_021.md) merged in [#72](https://github.com/mhibajene/nin9one-world/pull/72) at `0a60be3`. The Landscape Gate remains open. No merge or release authorized.
 
