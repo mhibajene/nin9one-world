@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Window 024 — Walking Through Light
+Citadel Experience Window 025 — The Arrival
 
 ## Repository Version
 
@@ -90,7 +90,9 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. [Window 024](FOUNDER_DISPOSITION_CITADEL_024.md) stopped after WORLD-LIGHT-024, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_024.md) accepted by the Founder. Independent review pending. Window 025 is authorized separately for local comparison. No PR, merge or release authorized for 024.
+WORLD-ARRIVAL-025 · [Window 025](FOUNDER_DISPOSITION_CITADEL_025.md) · Local comparison only.
+
+[Window 024](FOUNDER_DISPOSITION_CITADEL_024.md) stopped after WORLD-LIGHT-024, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_024.md) accepted by the Founder. Independent review pending. Window 025 is authorized separately for local comparison. No PR, merge or release authorized for 024.
 
 [Window 023](FOUNDER_DISPOSITION_CITADEL_023.md) stopped after WORLD-SHADOW-023, one of three moves. [Standalone draft authorized](FOUNDER_DISPOSITION_CITADEL_023.md#draft-authorization). [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_023.md) ready. Founder acceptance and Hegel review pending. No further move, merge or release authorized for 023.
 
