@@ -33,9 +33,13 @@ On a repeat landscape walk in reverse build order, 024 measured 16.6 / 21.7 / 73
 
 WORLD-ARRIVAL-025 · One of three. The stop, route, 024 crossing, solar window and canon remain unchanged.
 
+## Founder phone check
+
+On 17 December 2026 the Founder reported “phone test completed. working as expected” after using the local Wi-Fi preview of 025 (build `KvtX2MVz3Yqc_YkqTEBRK`, runtime `af6b837`). No issue was reported. Device, browser, orientation, reduced motion and individual route checks were unspecified. Phone frame timing and the cause of the desktop entry hitch remain open.
+
 ## Next autonomous direction
 
-Stop for comparison. Investigate the shared entry hitch separately. Physical phone rehearsal awaits Vercel confirmation. Landscape Gate open.
+Stop for comparison. Investigate the shared entry hitch separately. The planned Vercel rehearsal remains separate and awaits upgrade confirmation. Landscape Gate open.
 
 ## Founder decisions
 

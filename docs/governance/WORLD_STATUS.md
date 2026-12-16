@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. [Window 025](FOUNDER_DISPOSITION_CITADEL_025.md) stopped after WORLD-ARRIVAL-025, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_025.md) ready for local comparison. No further move, PR, merge or release authorized for 025.
+None. [Window 025](FOUNDER_DISPOSITION_CITADEL_025.md) stopped after WORLD-ARRIVAL-025, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_025.md) includes the [17 December local phone check](FOUNDER_REVIEW_CITADEL_EXPERIENCE_025.md#founder-phone-check). The Founder reported expected behavior. The Vercel rehearsal remains pending. No further move, PR, merge or release authorized for 025.
 
 [Window 024](FOUNDER_DISPOSITION_CITADEL_024.md) stopped after WORLD-LIGHT-024, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_024.md) accepted by the Founder. Independent review pending. Window 025 is authorized separately for local comparison. No PR, merge or release authorized for 024.
 
