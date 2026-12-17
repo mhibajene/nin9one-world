@@ -41,7 +41,11 @@ void main() {
   vec3 c = vec3(.009,.007,.01)*(.18+mass);
   c += amber*(.027+vein*1.23)*(crown+foot+.42*rim)*(.28+mass);
   c += amber*(.21*crown+.19*foot);
-  c += vec3(1.6,.97,.46)*exp(-length((p-vec2(0.,1.))*vec2(.86,.51)));
+  // Keep a dark margin inside the last arch. Let the stone break up the glow.
+  vec2 landing = vec2(p.x + .13*(mass-.5), p.y-1.5);
+  float spill = exp(-length(landing*vec2(1.55,.46)));
+  float core = exp(-length(landing*vec2(4.8,.69)));
+  c += vec3(.93,.47,.16)*spill*(.62+.64*mass) + vec3(.62,.4,.2)*core;
   gl_FragColor = vec4(c,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -118,13 +122,11 @@ export function HallLight() {
             vertexShader={waterlineVertex} fragmentShader={sideLight} />
         </mesh>
       ))}
-      {[[-2,41,-.24],[3,65,.31]].map(([x,z,angle]) => (
-        <mesh key={z} position={[x,22,z]} rotation-z={angle}>
-          <planeGeometry args={[23,46]} />
-          <shaderMaterial transparent depthWrite={false} blending={AdditiveBlending}
-            vertexShader={hallVertex} fragmentShader={shafts} />
-        </mesh>
-      ))}
+      <mesh position={[-2,22,41]} rotation-z={-.24}>
+        <planeGeometry args={[23,46]} />
+        <shaderMaterial transparent depthWrite={false} blending={AdditiveBlending}
+          vertexShader={hallVertex} fragmentShader={shafts} />
+      </mesh>
       {[-1,1].map(side => (
         <mesh key={side} position={[side*5,15,side===1 ? 13 : 18]} rotation-z={side*.35}>
           <planeGeometry args={[17,30]} />

@@ -37,8 +37,22 @@ WORLD-SHADOW-023 · One of three. Stop after this local study. Canon and the rou
 
 ## Next autonomous direction
 
-Compare the nearest piers and the solar rings before changing anything else. Keep 024 and 025 on hold. Phone rehearsal awaits Vercel confirmation. The Landscape Gate remains open.
+Compare the nearest piers and the solar rings before changing anything else. At the time of the 023 review, 024 and 025 were on hold. The Founder subsequently authorized separate local comparisons. Phone rehearsal awaits Vercel confirmation. The Landscape Gate remains open.
 
 ## Founder decisions
 
-Do the darker pier bases still give the entrance enough depth? Founder acceptance and independent review of 023 remain pending.
+The Founder [approved the merge](FOUNDER_DISPOSITION_CITADEL_023.md#merge-authorization) on 17 December 2026.
+
+### Hegel review at `bccace3`
+
+The Founder relayed Hegel’s verdict on 17 December 2026.
+
+> NO OBJECTION — continue autonomous execution.
+
+The verdict covers Window 023 only. Hegel flagged the depth of the nearest pier bases at entry, especially in portrait. He also confirmed that the earlier #73 verdict covers the merged version.
+
+### Codex portrait follow-up
+
+Desktop Chrome at 390 × 844 with reduced motion emulated. The nearest bases nearly disappear, but narrow blue reflections separate the piers from the water. The aisle stays legible, the left seam is visible on approach and the solar rings remain distinct at the stop. Codex recommends retaining the current light pending a physical phone check.
+
+Phone headroom and first-entry timing on this revision remain unverified. The later [025 comparison](FOUNDER_REVIEW_CITADEL_EXPERIENCE_025.md) found an early hitch in both 024 and 025. Those measurements cannot establish 023 crossing performance.
