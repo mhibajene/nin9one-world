@@ -11,3 +11,5 @@ Initial scope was local only. No changes to #74, geometry, traversal, sound or c
 On 17 December 2026 the Founder wrote “Happy to merge #74 and consolidate 024–025 into a single draft PR for Hegel to review 👍🏾”.
 
 This authorizes the merge of #74 and one combined draft for 024 and 025 against main at `683d741`. Hegel’s earlier verdict covers 023 only. No merge of the combined draft, new window or release is authorized.
+
+On 17 December the Founder [authorized merging #75](FOUNDER_DISPOSITION_CITADEL_027.md). It merged at `923442b`.

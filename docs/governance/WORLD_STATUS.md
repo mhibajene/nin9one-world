@@ -10,7 +10,7 @@ Phase 1 — Citadel Foundation was founder-approved and closed on 2026-07-19.
 
 ## Active Lane
 
-Citadel Experience Windows 024–025 — Walking Through Light and The Arrival
+Citadel Experience Window 027 — Hall Entry Optimization
 
 ## Repository Version
 
@@ -90,11 +90,15 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-None. The Founder authorized one [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) for Hegel against main at `683d741`. Review pending. The Landscape Gate remains open. No further move, merge or release authorized.
+None. [Window 027](FOUNDER_DISPOSITION_CITADEL_027.md) stopped after WORLD-ENTRY-027, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_027.md) and [measurements](../validation/CITADEL_ENTRY_027.md) ready for review. Founder acceptance and Hegel review pending. No further move, merge or release authorized.
+
+[Local Hall entry investigation](FOUNDER_DISPOSITION_CITADEL_026.md) complete. [Window 026 findings](FOUNDER_REVIEW_CITADEL_EXPERIENCE_026.md) and [measurements](../validation/CITADEL_ENTRY_026.md) recorded. Runtime unchanged.
+
+The Founder authorized one [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) for Hegel against main at `683d741`. Hegel gave NO OBJECTION on [#75](https://github.com/mhibajene/nin9one-world/pull/75) at `69de74f`. The Founder [approved merging #75](FOUNDER_DISPOSITION_CITADEL_027.md). It merged at `923442b`. The Landscape Gate remains open.
 
 [Window 025](FOUNDER_DISPOSITION_CITADEL_025.md) stopped after WORLD-ARRIVAL-025, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_025.md) includes the [17 December local phone check](FOUNDER_REVIEW_CITADEL_EXPERIENCE_025.md#founder-phone-check). The Founder reported expected behavior. The Vercel rehearsal remains pending.
 
-[Window 024](FOUNDER_DISPOSITION_CITADEL_024.md) stopped after WORLD-LIGHT-024, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_024.md) accepted by the Founder. Independent review pending.
+[Window 024](FOUNDER_DISPOSITION_CITADEL_024.md) stopped after WORLD-LIGHT-024, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_024.md) accepted by the Founder. Hegel reviewed 024 and 025 together on #75.
 
 [Window 023](FOUNDER_DISPOSITION_CITADEL_023.md) stopped after WORLD-SHADOW-023, one of three moves. [Standalone draft authorized](FOUNDER_DISPOSITION_CITADEL_023.md#draft-authorization). [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_023.md) ready. Hegel gave NO OBJECTION on [#74](https://github.com/mhibajene/nin9one-world/pull/74) at `bccace3`. The Founder [authorized merging #74](FOUNDER_DISPOSITION_CITADEL_023.md#merge-authorization). It merged at `683d741`.
 

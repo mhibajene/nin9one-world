@@ -10,4 +10,4 @@ Initial scope was local only. Leave #74 untouched. No 025, new room, route, cano
 
 On 16 December 2026 the Founder wrote “Happy with 024 👍🏾 The light feels natural. Let’s proceed with 025 as a local comparison while we wait for Hegel to review #74.”
 
-This accepts 024 and opens a separate local comparison. The Founder subsequently authorized a [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) for 024 and 025. No merge or release authorized.
+This accepts 024 and opens a separate local comparison. The Founder subsequently authorized a [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) for 024 and 025. The Founder later [approved merging #75](FOUNDER_DISPOSITION_CITADEL_027.md).
