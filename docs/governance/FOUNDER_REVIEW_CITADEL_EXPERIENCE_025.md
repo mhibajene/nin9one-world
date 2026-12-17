@@ -43,4 +43,22 @@ Stop for comparison. Investigate the shared entry hitch separately. The planned 
 
 ## Founder decisions
 
-Does the illuminated stone make the landing feel complete while the recess stays mysterious? Founder acceptance and independent review are pending. The Founder authorized a [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) with 024. No merge or release authorized.
+Does the illuminated stone make the landing feel complete while the recess stays mysterious? Founder acceptance remains pending. The Founder authorized a [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) with 024. No merge or release authorized.
+
+### Hegel review of #75 at `69de74f`
+
+The Founder relayed Hegel’s verdict on 17 December 2026.
+
+> NO OBJECTION — continue autonomous execution.
+
+Hegel reviewed both windows together. The following visual questions remain useful for the next portrait walk.
+
+- Do the darker pier bases still give the entrance enough depth? The Founder approved merging #74. The nearest bases nearly disappeared in Codex’s 023 desktop portrait check. No specific Founder answer about depth was recorded.
+- Does the diagonal shaft read as light falling across stone, or as a boundary?
+- At the stop, does the lit recess feel like a destination or invite an attempt to keep walking?
+
+### Separate Codex investigation
+
+The 021 and 024–025 timing methods differ. A regression has not been established. Local investigation 026 found that first-use shader work contributed to a delay during a shortened desktop rehearsal. Continuous exterior walks showed no comparable spike. The original 51–74 ms peaks remain partly unexplained. No experimental fix is included in #75.
+
+See the [026 measurements](../validation/CITADEL_ENTRY_026.md).

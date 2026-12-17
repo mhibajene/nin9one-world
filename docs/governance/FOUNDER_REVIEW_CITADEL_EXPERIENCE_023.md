@@ -41,7 +41,7 @@ Compare the nearest piers and the solar rings before changing anything else. At 
 
 ## Founder decisions
 
-The Founder [approved the merge](FOUNDER_DISPOSITION_CITADEL_023.md#merge-authorization) on 17 December 2026.
+Do the darker pier bases still give the entrance enough depth? The Founder gave no separate answer on depth. The Founder [approved the merge](FOUNDER_DISPOSITION_CITADEL_023.md#merge-authorization) on 17 December 2026.
 
 ### Hegel review at `bccace3`
 
