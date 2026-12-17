@@ -90,7 +90,7 @@ Founder Review packages receive a Grokbot challenge using [`GROKBOT_WORLD_STEWAR
 
 ## Active Ticket
 
-WORLD-ENTRY-027 · [Hall Entry Optimization](FOUNDER_DISPOSITION_CITADEL_027.md).
+None. [Window 027](FOUNDER_DISPOSITION_CITADEL_027.md) stopped after WORLD-ENTRY-027, one of three moves. [Founder Review](FOUNDER_REVIEW_CITADEL_EXPERIENCE_027.md) and [measurements](../validation/CITADEL_ENTRY_027.md) ready for review. Founder acceptance and Hegel review pending. No further move, merge or release authorized.
 
 [Local Hall entry investigation](FOUNDER_DISPOSITION_CITADEL_026.md) complete. [Window 026 findings](FOUNDER_REVIEW_CITADEL_EXPERIENCE_026.md) and [measurements](../validation/CITADEL_ENTRY_026.md) recorded. Runtime unchanged.
 
