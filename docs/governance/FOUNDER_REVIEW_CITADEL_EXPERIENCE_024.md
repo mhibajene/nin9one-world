@@ -39,4 +39,4 @@ Keep 025 on hold. Physical phone rehearsal awaits Vercel confirmation. Landscape
 
 ## Founder decisions
 
-The Founder accepted 024 on 16 December 2026 and said “The light feels natural.” Hegel gave NO OBJECTION on [#75](https://github.com/mhibajene/nin9one-world/pull/75) at `69de74f`. In portrait, check whether the warm shaft reads as reflected light or a boundary. The Founder authorized a [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) with 025. No merge or release authorized.
+The Founder accepted 024 on 16 December 2026 and said “The light feels natural.” Hegel gave NO OBJECTION on [#75](https://github.com/mhibajene/nin9one-world/pull/75) at `69de74f`. In portrait, check whether the warm shaft reads as reflected light or a boundary. The Founder authorized a [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) with 025. The Founder later [approved merging #75](FOUNDER_DISPOSITION_CITADEL_027.md).

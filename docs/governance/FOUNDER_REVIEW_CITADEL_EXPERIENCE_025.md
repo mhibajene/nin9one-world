@@ -43,7 +43,7 @@ Stop for comparison. Investigate the shared entry hitch separately. The planned 
 
 ## Founder decisions
 
-Does the illuminated stone make the landing feel complete while the recess stays mysterious? Founder acceptance remains pending. The Founder authorized a [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) with 024. No merge or release authorized.
+Does the illuminated stone make the landing feel complete while the recess stays mysterious? The Founder authorized a [combined draft](FOUNDER_DISPOSITION_CITADEL_025.md#combined-draft-authorization) with 024. The Founder later [approved merging #75](FOUNDER_DISPOSITION_CITADEL_027.md).
 
 ### Hegel review of #75 at `69de74f`
 
